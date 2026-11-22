@@ -1,0 +1,4637 @@
+[
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "ai-ml-01-01",
+    "category": "ai-ml",
+    "is_synthetic": true,
+    "title": "Junior Machine Learning Engineer",
+    "company": "Nectarmere Products",
+    "description": "The team supports distributed fulfillment operations. Build training pipelines and compare new models against simple, reproducible baselines. Investigate drift in feature distributions and define when a model needs retraining. Pair with an experienced teammate and own a small improvement.",
+    "location": "Berlin, Germany",
+    "work_mode": "hybrid",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "PyTorch",
+      "SQL",
+      "scikit-learn"
+    ],
+    "preferred_skills": [
+      "Docker",
+      "Feast"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "ai-ml-01-02",
+    "category": "ai-ml",
+    "is_synthetic": true,
+    "title": "Machine Learning Engineer",
+    "company": "Praxwillow Systems",
+    "description": "Track calibration and error rates across cohorts before promoting a model. The team supports subscription billing. Build training pipelines and compare new models against simple, reproducible baselines. Own delivery from initial requirements through rollout and handoff.",
+    "location": "Chennai, India",
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "PyTorch",
+      "SQL",
+      "scikit-learn"
+    ],
+    "preferred_skills": [
+      "Feast",
+      "Docker",
+      "MLflow"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "ai-ml-01-03",
+    "category": "ai-ml",
+    "is_synthetic": true,
+    "title": "Senior Machine Learning Engineer",
+    "company": "Bramblevane Labs",
+    "description": "The team supports document review for equipment leasing. Investigate drift in feature distributions and define when a model needs retraining. Build training pipelines and compare new models against simple, reproducible baselines. Set technical direction for the work and mentor less experienced teammates.",
+    "location": "London, United Kingdom",
+    "work_mode": "hybrid",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "PyTorch",
+      "SQL",
+      "scikit-learn"
+    ],
+    "preferred_skills": [
+      "Feast",
+      "MLflow"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "ai-ml-01-04",
+    "category": "ai-ml",
+    "is_synthetic": true,
+    "title": "Machine Learning Engineer",
+    "company": "Thistlevault Technologies",
+    "description": "Build training pipelines and compare new models against simple, reproducible baselines. The team supports factory quality and reporting. Track calibration and error rates across cohorts before promoting a model. Agree on a scoped deliverable and leave clear handoff notes.",
+    "location": "Mumbai, India",
+    "work_mode": null,
+    "employment_type": "contract",
+    "required_skills": [
+      "Python",
+      "PyTorch",
+      "SQL",
+      "scikit-learn"
+    ],
+    "preferred_skills": [
+      "MLflow",
+      "Feast",
+      "Docker"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "ai-ml-01-05",
+    "category": "ai-ml",
+    "is_synthetic": true,
+    "title": "Machine Learning Engineer Intern",
+    "company": "Larkcinder Software",
+    "description": "The team supports invoice and procurement operations. Investigate drift in feature distributions and define when a model needs retraining. Track calibration and error rates across cohorts before promoting a model. Work on a scoped project with weekly mentor reviews.",
+    "location": "Chennai, India",
+    "work_mode": "hybrid",
+    "employment_type": "internship",
+    "required_skills": [
+      "Python",
+      "PyTorch",
+      "SQL",
+      "scikit-learn"
+    ],
+    "preferred_skills": [
+      "Feast",
+      "Docker"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "ai-ml-02-01",
+    "category": "ai-ml",
+    "is_synthetic": true,
+    "title": "Junior Applied NLP Engineer",
+    "company": "Nectarmere Products",
+    "description": "The team supports distributed fulfillment operations. Design annotation guidelines and audit examples where reviewers disagree. Train text classifiers and extraction models on noisy operational documents. Pair with an experienced teammate and own a small improvement.",
+    "location": "Pune, India",
+    "work_mode": "onsite",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "Transformers",
+      "PyTorch",
+      "spaCy"
+    ],
+    "preferred_skills": [
+      "ONNX",
+      "MLflow"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "ai-ml-02-02",
+    "category": "ai-ml",
+    "is_synthetic": true,
+    "title": "Applied NLP Engineer",
+    "company": "Elmquartz Analytics",
+    "description": "Train text classifiers and extraction models on noisy operational documents. The team supports merchandising and replenishment. Design annotation guidelines and audit examples where reviewers disagree. Own delivery from initial requirements through rollout and handoff.",
+    "location": "Bengaluru, India",
+    "work_mode": "hybrid",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "Transformers",
+      "PyTorch",
+      "spaCy"
+    ],
+    "preferred_skills": [
+      "FastAPI",
+      "ONNX",
+      "MLflow"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "ai-ml-02-03",
+    "category": "ai-ml",
+    "is_synthetic": true,
+    "title": "Senior Applied NLP Engineer",
+    "company": "Avenquill Systems",
+    "description": "The team supports regional freight planning. Optimize tokenization and batch inference while tracking quality on long inputs. Design annotation guidelines and audit examples where reviewers disagree. Set technical direction for the work and mentor less experienced teammates.",
+    "location": "Bengaluru, India",
+    "work_mode": "hybrid",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "Transformers",
+      "PyTorch",
+      "spaCy"
+    ],
+    "preferred_skills": [
+      "MLflow",
+      "ONNX"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "ai-ml-02-04",
+    "category": "ai-ml",
+    "is_synthetic": true,
+    "title": "Applied NLP Engineer",
+    "company": "Bramblevane Labs",
+    "description": "Design annotation guidelines and audit examples where reviewers disagree. The team supports document review for equipment leasing. Optimize tokenization and batch inference while tracking quality on long inputs. Agree on a scoped deliverable and leave clear handoff notes.",
+    "location": "Pune, India",
+    "work_mode": "remote",
+    "employment_type": "contract",
+    "required_skills": [
+      "Python",
+      "Transformers",
+      "PyTorch",
+      "spaCy"
+    ],
+    "preferred_skills": [
+      "ONNX",
+      "FastAPI",
+      "MLflow"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "ai-ml-02-05",
+    "category": "ai-ml",
+    "is_synthetic": true,
+    "title": "Applied NLP Engineer Intern",
+    "company": "Praxwillow Systems",
+    "description": "The team supports subscription billing. Optimize tokenization and batch inference while tracking quality on long inputs. Train text classifiers and extraction models on noisy operational documents. Work on a scoped project with weekly mentor reviews.",
+    "location": "Mumbai, India",
+    "work_mode": "remote",
+    "employment_type": "internship",
+    "required_skills": [
+      "Python",
+      "Transformers",
+      "PyTorch",
+      "spaCy"
+    ],
+    "preferred_skills": [
+      "MLflow",
+      "ONNX"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "ai-ml-03-01",
+    "category": "ai-ml",
+    "is_synthetic": true,
+    "title": "Junior Computer Vision Engineer",
+    "company": "Praxwillow Systems",
+    "description": "The team supports subscription billing. Measure the effect of quantization on throughput and detection accuracy. Develop object detection models for cameras operating under variable lighting. Pair with an experienced teammate and own a small improvement.",
+    "location": "Bengaluru, India",
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "OpenCV",
+      "PyTorch",
+      "NumPy"
+    ],
+    "preferred_skills": [
+      "C++",
+      "ONNX"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "ai-ml-03-02",
+    "category": "ai-ml",
+    "is_synthetic": true,
+    "title": "Computer Vision Engineer",
+    "company": "Rillcoral Analytics",
+    "description": "Slice evaluation results by camera and capture conditions to find brittle behavior. The team supports property operations and tenant support. Develop object detection models for cameras operating under variable lighting. Own delivery from initial requirements through rollout and handoff.",
+    "location": "Hyderabad, India",
+    "work_mode": "hybrid",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "OpenCV",
+      "PyTorch",
+      "NumPy"
+    ],
+    "preferred_skills": [
+      "TensorRT",
+      "C++",
+      "ONNX"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "ai-ml-03-03",
+    "category": "ai-ml",
+    "is_synthetic": true,
+    "title": "Senior Computer Vision Engineer",
+    "company": "Mallowrift Labs",
+    "description": "The team supports metering and demand forecasting. Measure the effect of quantization on throughput and detection accuracy. Slice evaluation results by camera and capture conditions to find brittle behavior. Set technical direction for the work and mentor less experienced teammates.",
+    "location": "Chennai, India",
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "OpenCV",
+      "PyTorch",
+      "NumPy"
+    ],
+    "preferred_skills": [
+      "ONNX",
+      "TensorRT"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "ai-ml-03-04",
+    "category": "ai-ml",
+    "is_synthetic": true,
+    "title": "Computer Vision Engineer",
+    "company": "Junivale Systems",
+    "description": "Slice evaluation results by camera and capture conditions to find brittle behavior. The team supports specialty retail inventory. Measure the effect of quantization on throughput and detection accuracy. Agree on a scoped deliverable and leave clear handoff notes.",
+    "location": null,
+    "work_mode": "onsite",
+    "employment_type": "contract",
+    "required_skills": [
+      "Python",
+      "OpenCV",
+      "PyTorch",
+      "NumPy"
+    ],
+    "preferred_skills": [
+      "TensorRT",
+      "C++",
+      "ONNX"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "ai-ml-03-05",
+    "category": "ai-ml",
+    "is_synthetic": true,
+    "title": "Computer Vision Engineer Intern",
+    "company": "Nectarmere Products",
+    "description": "The team supports distributed fulfillment operations. Develop object detection models for cameras operating under variable lighting. Measure the effect of quantization on throughput and detection accuracy. Work on a scoped project with weekly mentor reviews.",
+    "location": "Delhi NCR, India",
+    "work_mode": "hybrid",
+    "employment_type": "internship",
+    "required_skills": [
+      "Python",
+      "OpenCV",
+      "PyTorch",
+      "NumPy"
+    ],
+    "preferred_skills": [
+      "ONNX",
+      "TensorRT"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "ai-ml-04-01",
+    "category": "ai-ml",
+    "is_synthetic": true,
+    "title": "Junior MLOps Engineer",
+    "company": "Nectarmere Products",
+    "description": "The team supports distributed fulfillment operations. Add metrics for inference latency and failed predictions to the on-call dashboard. Automate model promotion with approval gates and a tested rollback path. Pair with an experienced teammate and own a small improvement.",
+    "location": "Bengaluru, India",
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "Docker",
+      "Kubernetes",
+      "MLflow"
+    ],
+    "preferred_skills": [
+      "GitHub Actions",
+      "Terraform"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "ai-ml-04-02",
+    "category": "ai-ml",
+    "is_synthetic": true,
+    "title": "MLOps Engineer",
+    "company": "Junivale Systems",
+    "description": "Automate model promotion with approval gates and a tested rollback path. The team supports specialty retail inventory. Add metrics for inference latency and failed predictions to the on-call dashboard. Own delivery from initial requirements through rollout and handoff.",
+    "location": "Mumbai, India",
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "Docker",
+      "Kubernetes",
+      "MLflow"
+    ],
+    "preferred_skills": [
+      "GitHub Actions",
+      "Terraform",
+      "Prometheus"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "ai-ml-04-03",
+    "category": "ai-ml",
+    "is_synthetic": true,
+    "title": "Senior MLOps Engineer",
+    "company": "Thistlevault Technologies",
+    "description": "The team supports factory quality and reporting. Pin model artifacts and feature snapshots so release evaluations can be replayed. Add metrics for inference latency and failed predictions to the on-call dashboard. Set technical direction for the work and mentor less experienced teammates.",
+    "location": "Toronto, Canada",
+    "work_mode": "hybrid",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "Docker",
+      "Kubernetes",
+      "MLflow"
+    ],
+    "preferred_skills": [
+      "Prometheus",
+      "Terraform"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "ai-ml-04-04",
+    "category": "ai-ml",
+    "is_synthetic": true,
+    "title": "MLOps Engineer",
+    "company": "Fennelroost Networks",
+    "description": "Add metrics for inference latency and failed predictions to the on-call dashboard. The team supports customer messaging and account workflows. Pin model artifacts and feature snapshots so release evaluations can be replayed. Agree on a scoped deliverable and leave clear handoff notes.",
+    "location": "Pune, India",
+    "work_mode": "onsite",
+    "employment_type": "contract",
+    "required_skills": [
+      "Python",
+      "Docker",
+      "Kubernetes",
+      "MLflow"
+    ],
+    "preferred_skills": [
+      "Prometheus",
+      "Terraform",
+      "GitHub Actions"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "ai-ml-04-05",
+    "category": "ai-ml",
+    "is_synthetic": true,
+    "title": "MLOps Engineer Intern",
+    "company": "Hushmarsh Data Works",
+    "description": "The team supports supplier onboarding. Pin model artifacts and feature snapshots so release evaluations can be replayed. Automate model promotion with approval gates and a tested rollback path. Work on a scoped project with weekly mentor reviews.",
+    "location": "Hyderabad, India",
+    "work_mode": "remote",
+    "employment_type": "internship",
+    "required_skills": [
+      "Python",
+      "Docker",
+      "Kubernetes",
+      "MLflow"
+    ],
+    "preferred_skills": [
+      "GitHub Actions",
+      "Terraform"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "ai-ml-05-01",
+    "category": "ai-ml",
+    "is_synthetic": true,
+    "title": "Junior AI Evaluation Engineer",
+    "company": "Praxwillow Systems",
+    "description": "The team supports subscription billing. Build evaluation suites that catch regressions on underspecified user inputs. Work with reviewers to turn disagreement cases into repeatable acceptance tests. Pair with an experienced teammate and own a small improvement.",
+    "location": "Pune, India",
+    "work_mode": "hybrid",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "pytest",
+      "SQL",
+      "Pandas"
+    ],
+    "preferred_skills": [
+      "Hugging Face",
+      "FastAPI"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "ai-ml-05-02",
+    "category": "ai-ml",
+    "is_synthetic": true,
+    "title": "AI Evaluation Engineer",
+    "company": "Driftmora Software",
+    "description": "Build evaluation suites that catch regressions on underspecified user inputs. The team supports site maintenance scheduling. Report quality and cost together so feature owners can compare candidate releases. Own delivery from initial requirements through rollout and handoff.",
+    "location": "Singapore",
+    "work_mode": "onsite",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "pytest",
+      "SQL",
+      "Pandas"
+    ],
+    "preferred_skills": [
+      "FastAPI",
+      "Hugging Face",
+      "DuckDB"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "ai-ml-05-03",
+    "category": "ai-ml",
+    "is_synthetic": true,
+    "title": "Senior AI Evaluation Engineer",
+    "company": "Junivale Systems",
+    "description": "The team supports specialty retail inventory. Work with reviewers to turn disagreement cases into repeatable acceptance tests. Build evaluation suites that catch regressions on underspecified user inputs. Set technical direction for the work and mentor less experienced teammates.",
+    "location": null,
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "pytest",
+      "SQL",
+      "Pandas"
+    ],
+    "preferred_skills": [
+      "Hugging Face",
+      "DuckDB"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "ai-ml-05-04",
+    "category": "ai-ml",
+    "is_synthetic": true,
+    "title": "AI Evaluation Engineer",
+    "company": "Sundrift Fern Software",
+    "description": "Report quality and cost together so feature owners can compare candidate releases. The team supports parcel pickup and returns. Build evaluation suites that catch regressions on underspecified user inputs. Agree on a scoped deliverable and leave clear handoff notes.",
+    "location": "Toronto, Canada",
+    "work_mode": "remote",
+    "employment_type": "contract",
+    "required_skills": [
+      "Python",
+      "pytest",
+      "SQL",
+      "Pandas"
+    ],
+    "preferred_skills": [
+      "FastAPI",
+      "Hugging Face",
+      "DuckDB"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "ai-ml-05-05",
+    "category": "ai-ml",
+    "is_synthetic": true,
+    "title": "AI Evaluation Engineer Intern",
+    "company": "Fennelroost Networks",
+    "description": "The team supports customer messaging and account workflows. Work with reviewers to turn disagreement cases into repeatable acceptance tests. Report quality and cost together so feature owners can compare candidate releases. Work on a scoped project with weekly mentor reviews.",
+    "location": "Bengaluru, India",
+    "work_mode": "onsite",
+    "employment_type": "internship",
+    "required_skills": [
+      "Python",
+      "pytest",
+      "SQL",
+      "Pandas"
+    ],
+    "preferred_skills": [
+      "Hugging Face",
+      "FastAPI"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "python-backend-01-01",
+    "category": "python-backend",
+    "is_synthetic": true,
+    "title": "Junior Python API Engineer",
+    "company": "Kestrelmoss Technologies",
+    "description": "The team supports facilities and asset maintenance. Document API compatibility rules and review migration plans with client teams. Design versioned REST endpoints and write integration tests for authorization and validation. Pair with an experienced teammate and own a small improvement.",
+    "location": "London, United Kingdom",
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "pytest"
+    ],
+    "preferred_skills": [
+      "Docker",
+      "Redis"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "python-backend-01-02",
+    "category": "python-backend",
+    "is_synthetic": true,
+    "title": "Python API Engineer",
+    "company": "Nectarmere Products",
+    "description": "Profile database-backed requests and remove redundant queries from the request path. The team supports distributed fulfillment operations. Design versioned REST endpoints and write integration tests for authorization and validation. Own delivery from initial requirements through rollout and handoff.",
+    "location": "London, United Kingdom",
+    "work_mode": "onsite",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "pytest"
+    ],
+    "preferred_skills": [
+      "OpenTelemetry",
+      "Redis",
+      "Docker"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "python-backend-01-03",
+    "category": "python-backend",
+    "is_synthetic": true,
+    "title": "Senior Python API Engineer",
+    "company": "Orchardquill Works",
+    "description": "The team supports equipment servicing and dispatch. Design versioned REST endpoints and write integration tests for authorization and validation. Profile database-backed requests and remove redundant queries from the request path. Set technical direction for the work and mentor less experienced teammates.",
+    "location": "Toronto, Canada",
+    "work_mode": "onsite",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "pytest"
+    ],
+    "preferred_skills": [
+      "OpenTelemetry",
+      "Redis"
+    ],
+    "is_active": false
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "python-backend-01-04",
+    "category": "python-backend",
+    "is_synthetic": true,
+    "title": "Python API Engineer",
+    "company": "Cilverbay Signal Works",
+    "description": "Design versioned REST endpoints and write integration tests for authorization and validation. The team supports energy usage reporting. Document API compatibility rules and review migration plans with client teams. Agree on a scoped deliverable and leave clear handoff notes.",
+    "location": "Bengaluru, India",
+    "work_mode": "hybrid",
+    "employment_type": "contract",
+    "required_skills": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "pytest"
+    ],
+    "preferred_skills": [
+      "Redis",
+      "OpenTelemetry",
+      "Docker"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "python-backend-01-05",
+    "category": "python-backend",
+    "is_synthetic": true,
+    "title": "Python API Engineer Intern",
+    "company": "Praxwillow Systems",
+    "description": "The team supports subscription billing. Profile database-backed requests and remove redundant queries from the request path. Document API compatibility rules and review migration plans with client teams. Work on a scoped project with weekly mentor reviews.",
+    "location": null,
+    "work_mode": "remote",
+    "employment_type": "internship",
+    "required_skills": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "pytest"
+    ],
+    "preferred_skills": [
+      "Docker",
+      "Redis"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "python-backend-02-01",
+    "category": "python-backend",
+    "is_synthetic": true,
+    "title": "Junior Django Backend Developer",
+    "company": "Hushmarsh Data Works",
+    "description": "The team supports supplier onboarding. Improve slow admin screens by inspecting query plans and adding appropriate indexes. Move long-running workflows into retryable background jobs with clear status reporting. Pair with an experienced teammate and own a small improvement.",
+    "location": "Bengaluru, India",
+    "work_mode": "hybrid",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "Django",
+      "PostgreSQL",
+      "Celery"
+    ],
+    "preferred_skills": [
+      "Sentry",
+      "Redis"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "python-backend-02-02",
+    "category": "python-backend",
+    "is_synthetic": true,
+    "title": "Django Backend Developer",
+    "company": "Rillcoral Analytics",
+    "description": "Build audit trails for support staff who need to reconstruct state changes. The team supports property operations and tenant support. Move long-running workflows into retryable background jobs with clear status reporting. Own delivery from initial requirements through rollout and handoff.",
+    "location": "Toronto, Canada",
+    "work_mode": "hybrid",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "Django",
+      "PostgreSQL",
+      "Celery"
+    ],
+    "preferred_skills": [
+      "Redis",
+      "Sentry",
+      "pytest"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "python-backend-02-03",
+    "category": "python-backend",
+    "is_synthetic": true,
+    "title": "Senior Django Backend Developer",
+    "company": "Avenquill Systems",
+    "description": "The team supports regional freight planning. Improve slow admin screens by inspecting query plans and adding appropriate indexes. Build audit trails for support staff who need to reconstruct state changes. Set technical direction for the work and mentor less experienced teammates.",
+    "location": "Pune, India",
+    "work_mode": "onsite",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "Django",
+      "PostgreSQL",
+      "Celery"
+    ],
+    "preferred_skills": [
+      "Redis",
+      "Sentry"
+    ],
+    "is_active": false
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "python-backend-02-04",
+    "category": "python-backend",
+    "is_synthetic": true,
+    "title": "Django Backend Developer",
+    "company": "Driftmora Software",
+    "description": "Move long-running workflows into retryable background jobs with clear status reporting. The team supports site maintenance scheduling. Build audit trails for support staff who need to reconstruct state changes. Agree on a scoped deliverable and leave clear handoff notes.",
+    "location": "London, United Kingdom",
+    "work_mode": "onsite",
+    "employment_type": "contract",
+    "required_skills": [
+      "Python",
+      "Django",
+      "PostgreSQL",
+      "Celery"
+    ],
+    "preferred_skills": [
+      "pytest",
+      "Sentry",
+      "Redis"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "python-backend-02-05",
+    "category": "python-backend",
+    "is_synthetic": true,
+    "title": "Django Backend Developer Intern",
+    "company": "Orchardquill Works",
+    "description": "The team supports equipment servicing and dispatch. Move long-running workflows into retryable background jobs with clear status reporting. Improve slow admin screens by inspecting query plans and adding appropriate indexes. Work on a scoped project with weekly mentor reviews.",
+    "location": "Pune, India",
+    "work_mode": "onsite",
+    "employment_type": "internship",
+    "required_skills": [
+      "Python",
+      "Django",
+      "PostgreSQL",
+      "Celery"
+    ],
+    "preferred_skills": [
+      "Sentry",
+      "pytest"
+    ],
+    "is_active": false
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "python-backend-03-01",
+    "category": "python-backend",
+    "is_synthetic": true,
+    "title": "Junior Python Integration Engineer",
+    "company": "Cilverbay Signal Works",
+    "description": "The team supports energy usage reporting. Define backoff and idempotency for webhook retries and duplicate deliveries. Build reconciliation commands for events that fail after crossing service boundaries. Pair with an experienced teammate and own a small improvement.",
+    "location": "Delhi NCR, India",
+    "work_mode": "onsite",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "HTTP",
+      "Pydantic",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "OpenAPI",
+      "pytest"
+    ],
+    "is_active": false
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "python-backend-03-02",
+    "category": "python-backend",
+    "is_synthetic": true,
+    "title": "Python Integration Engineer",
+    "company": "Ivoryfen Computing",
+    "description": "Build reconciliation commands for events that fail after crossing service boundaries. The team supports warehouse exception handling. Define backoff and idempotency for webhook retries and duplicate deliveries. Own delivery from initial requirements through rollout and handoff.",
+    "location": "Chennai, India",
+    "work_mode": "hybrid",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "HTTP",
+      "Pydantic",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "pytest",
+      "RabbitMQ",
+      "OpenAPI"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "python-backend-03-03",
+    "category": "python-backend",
+    "is_synthetic": true,
+    "title": "Senior Python Integration Engineer",
+    "company": "Bramblevane Labs",
+    "description": "The team supports document review for equipment leasing. Build reconciliation commands for events that fail after crossing service boundaries. Implement partner connectors with contract tests for version and schema changes. Set technical direction for the work and mentor less experienced teammates.",
+    "location": "Chennai, India",
+    "work_mode": "onsite",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "HTTP",
+      "Pydantic",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "pytest",
+      "OpenAPI"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "python-backend-03-04",
+    "category": "python-backend",
+    "is_synthetic": true,
+    "title": "Python Integration Engineer",
+    "company": "Sundrift Fern Software",
+    "description": "Implement partner connectors with contract tests for version and schema changes. The team supports parcel pickup and returns. Define backoff and idempotency for webhook retries and duplicate deliveries. Agree on a scoped deliverable and leave clear handoff notes.",
+    "location": "Toronto, Canada",
+    "work_mode": "hybrid",
+    "employment_type": "contract",
+    "required_skills": [
+      "Python",
+      "HTTP",
+      "Pydantic",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "OpenAPI",
+      "pytest",
+      "RabbitMQ"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "python-backend-03-05",
+    "category": "python-backend",
+    "is_synthetic": true,
+    "title": "Python Integration Engineer Intern",
+    "company": "Driftmora Software",
+    "description": "The team supports site maintenance scheduling. Implement partner connectors with contract tests for version and schema changes. Build reconciliation commands for events that fail after crossing service boundaries. Work on a scoped project with weekly mentor reviews.",
+    "location": "Chennai, India",
+    "work_mode": "hybrid",
+    "employment_type": "internship",
+    "required_skills": [
+      "Python",
+      "HTTP",
+      "Pydantic",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "RabbitMQ",
+      "OpenAPI"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "python-backend-04-01",
+    "category": "python-backend",
+    "is_synthetic": true,
+    "title": "Junior Python Platform Engineer",
+    "company": "Cilverbay Signal Works",
+    "description": "The team supports energy usage reporting. Add diagnostics for runtime dependency and configuration mismatches. Create Python packaging and release templates that teams can adopt incrementally. Pair with an experienced teammate and own a small improvement.",
+    "location": "Delhi NCR, India",
+    "work_mode": "onsite",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "Linux",
+      "Docker",
+      "Git"
+    ],
+    "preferred_skills": [
+      "Prometheus",
+      "GitHub Actions"
+    ],
+    "is_active": false
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "python-backend-04-02",
+    "category": "python-backend",
+    "is_synthetic": true,
+    "title": "Python Platform Engineer",
+    "company": "Hushmarsh Data Works",
+    "description": "Improve local test environments so developers can reproduce CI failures quickly. The team supports supplier onboarding. Add diagnostics for runtime dependency and configuration mismatches. Own delivery from initial requirements through rollout and handoff.",
+    "location": "Singapore",
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "Linux",
+      "Docker",
+      "Git"
+    ],
+    "preferred_skills": [
+      "GitHub Actions",
+      "Prometheus",
+      "Terraform"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "python-backend-04-03",
+    "category": "python-backend",
+    "is_synthetic": true,
+    "title": "Senior Python Platform Engineer",
+    "company": "Ivoryfen Computing",
+    "description": "The team supports warehouse exception handling. Improve local test environments so developers can reproduce CI failures quickly. Create Python packaging and release templates that teams can adopt incrementally. Set technical direction for the work and mentor less experienced teammates.",
+    "location": "Toronto, Canada",
+    "work_mode": "hybrid",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "Linux",
+      "Docker",
+      "Git"
+    ],
+    "preferred_skills": [
+      "GitHub Actions",
+      "Prometheus"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "python-backend-04-04",
+    "category": "python-backend",
+    "is_synthetic": true,
+    "title": "Python Platform Engineer",
+    "company": "Avenquill Systems",
+    "description": "Create Python packaging and release templates that teams can adopt incrementally. The team supports regional freight planning. Add diagnostics for runtime dependency and configuration mismatches. Agree on a scoped deliverable and leave clear handoff notes.",
+    "location": "Chennai, India",
+    "work_mode": "onsite",
+    "employment_type": "contract",
+    "required_skills": [
+      "Python",
+      "Linux",
+      "Docker",
+      "Git"
+    ],
+    "preferred_skills": [
+      "Terraform",
+      "GitHub Actions",
+      "Prometheus"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "python-backend-04-05",
+    "category": "python-backend",
+    "is_synthetic": true,
+    "title": "Python Platform Engineer Intern",
+    "company": "Fennelroost Networks",
+    "description": "The team supports customer messaging and account workflows. Add diagnostics for runtime dependency and configuration mismatches. Improve local test environments so developers can reproduce CI failures quickly. Work on a scoped project with weekly mentor reviews.",
+    "location": "London, United Kingdom",
+    "work_mode": "hybrid",
+    "employment_type": "internship",
+    "required_skills": [
+      "Python",
+      "Linux",
+      "Docker",
+      "Git"
+    ],
+    "preferred_skills": [
+      "Prometheus",
+      "GitHub Actions"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "python-backend-05-01",
+    "category": "python-backend",
+    "is_synthetic": true,
+    "title": "Junior Backend Reliability Engineer",
+    "company": "Ivoryfen Computing",
+    "description": "The team supports warehouse exception handling. Trace intermittent request failures through service and database logs. Replace ad hoc retry logic with explicit policies that protect downstream services. Pair with an experienced teammate and own a small improvement.",
+    "location": "Delhi NCR, India",
+    "work_mode": "hybrid",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "PostgreSQL",
+      "Redis",
+      "pytest"
+    ],
+    "preferred_skills": [
+      "OpenTelemetry",
+      "Grafana"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "python-backend-05-02",
+    "category": "python-backend",
+    "is_synthetic": true,
+    "title": "Backend Reliability Engineer",
+    "company": "Hushmarsh Data Works",
+    "description": "Trace intermittent request failures through service and database logs. The team supports supplier onboarding. Test circuit breakers and timeout budgets under realistic dependency failures. Own delivery from initial requirements through rollout and handoff.",
+    "location": "Singapore",
+    "work_mode": "hybrid",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "PostgreSQL",
+      "Redis",
+      "pytest"
+    ],
+    "preferred_skills": [
+      "Grafana",
+      "Kubernetes",
+      "OpenTelemetry"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "python-backend-05-03",
+    "category": "python-backend",
+    "is_synthetic": true,
+    "title": "Senior Backend Reliability Engineer",
+    "company": "Bramblevane Labs",
+    "description": "The team supports document review for equipment leasing. Replace ad hoc retry logic with explicit policies that protect downstream services. Trace intermittent request failures through service and database logs. Set technical direction for the work and mentor less experienced teammates.",
+    "location": "Pune, India",
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "PostgreSQL",
+      "Redis",
+      "pytest"
+    ],
+    "preferred_skills": [
+      "Kubernetes",
+      "OpenTelemetry"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "python-backend-05-04",
+    "category": "python-backend",
+    "is_synthetic": true,
+    "title": "Backend Reliability Engineer",
+    "company": "Sundrift Fern Software",
+    "description": "Replace ad hoc retry logic with explicit policies that protect downstream services. The team supports parcel pickup and returns. Test circuit breakers and timeout budgets under realistic dependency failures. Agree on a scoped deliverable and leave clear handoff notes.",
+    "location": "Singapore",
+    "work_mode": "remote",
+    "employment_type": "contract",
+    "required_skills": [
+      "Python",
+      "PostgreSQL",
+      "Redis",
+      "pytest"
+    ],
+    "preferred_skills": [
+      "OpenTelemetry",
+      "Kubernetes",
+      "Grafana"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "python-backend-05-05",
+    "category": "python-backend",
+    "is_synthetic": true,
+    "title": "Backend Reliability Engineer Intern",
+    "company": "Quivermint Digital",
+    "description": "The team supports municipal service requests. Test circuit breakers and timeout budgets under realistic dependency failures. Trace intermittent request failures through service and database logs. Work on a scoped project with weekly mentor reviews.",
+    "location": "Hyderabad, India",
+    "work_mode": "remote",
+    "employment_type": "internship",
+    "required_skills": [
+      "Python",
+      "PostgreSQL",
+      "Redis",
+      "pytest"
+    ],
+    "preferred_skills": [
+      "Kubernetes",
+      "OpenTelemetry"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "full-stack-01-01",
+    "category": "full-stack",
+    "is_synthetic": true,
+    "title": "Junior Product Full-Stack Engineer",
+    "company": "Hushmarsh Data Works",
+    "description": "The team supports supplier onboarding. Ship an account workflow across database, API, and frontend with end-to-end tests. Review loading, empty, and recovery states with design before rolling out a new feature. Pair with an experienced teammate and own a small improvement.",
+    "location": "Delhi NCR, India",
+    "work_mode": "onsite",
+    "employment_type": "full-time",
+    "required_skills": [
+      "TypeScript",
+      "React",
+      "Node.js",
+      "PostgreSQL"
+    ],
+    "preferred_skills": [
+      "Playwright",
+      "Next.js"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "full-stack-01-02",
+    "category": "full-stack",
+    "is_synthetic": true,
+    "title": "Product Full-Stack Engineer",
+    "company": "Junivale Systems",
+    "description": "Track slow user journeys and move avoidable client work onto the server. The team supports specialty retail inventory. Review loading, empty, and recovery states with design before rolling out a new feature. Own delivery from initial requirements through rollout and handoff.",
+    "location": "Pune, India",
+    "work_mode": "hybrid",
+    "employment_type": "full-time",
+    "required_skills": [
+      "TypeScript",
+      "React",
+      "Node.js",
+      "PostgreSQL"
+    ],
+    "preferred_skills": [
+      "Playwright",
+      "OpenAPI",
+      "Next.js"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "full-stack-01-03",
+    "category": "full-stack",
+    "is_synthetic": true,
+    "title": "Senior Product Full-Stack Engineer",
+    "company": "Glimmercairn Digital",
+    "description": "The team supports regional transit operations. Track slow user journeys and move avoidable client work onto the server. Ship an account workflow across database, API, and frontend with end-to-end tests. Set technical direction for the work and mentor less experienced teammates.",
+    "location": "Mumbai, India",
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "TypeScript",
+      "React",
+      "Node.js",
+      "PostgreSQL"
+    ],
+    "preferred_skills": [
+      "OpenAPI",
+      "Playwright"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "full-stack-01-04",
+    "category": "full-stack",
+    "is_synthetic": true,
+    "title": "Product Full-Stack Engineer",
+    "company": "Larkcinder Software",
+    "description": "Review loading, empty, and recovery states with design before rolling out a new feature. The team supports invoice and procurement operations. Track slow user journeys and move avoidable client work onto the server. Agree on a scoped deliverable and leave clear handoff notes.",
+    "location": "Bengaluru, India",
+    "work_mode": "remote",
+    "employment_type": "contract",
+    "required_skills": [
+      "TypeScript",
+      "React",
+      "Node.js",
+      "PostgreSQL"
+    ],
+    "preferred_skills": [
+      "OpenAPI",
+      "Playwright",
+      "Next.js"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "full-stack-01-05",
+    "category": "full-stack",
+    "is_synthetic": true,
+    "title": "Product Full-Stack Engineer Intern",
+    "company": "Kestrelmoss Technologies",
+    "description": "The team supports facilities and asset maintenance. Review loading, empty, and recovery states with design before rolling out a new feature. Ship an account workflow across database, API, and frontend with end-to-end tests. Work on a scoped project with weekly mentor reviews.",
+    "location": "London, United Kingdom",
+    "work_mode": "onsite",
+    "employment_type": "internship",
+    "required_skills": [
+      "TypeScript",
+      "React",
+      "Node.js",
+      "PostgreSQL"
+    ],
+    "preferred_skills": [
+      "OpenAPI",
+      "Playwright"
+    ],
+    "is_active": false
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "full-stack-02-01",
+    "category": "full-stack",
+    "is_synthetic": true,
+    "title": "Junior Python and React Full-Stack Developer",
+    "company": "Kestrelmoss Technologies",
+    "description": "The team supports facilities and asset maintenance. Add contract tests so API response changes do not break existing screens. Create bulk operations with progress reporting and useful error states for operators. Pair with an experienced teammate and own a small improvement.",
+    "location": "Hyderabad, India",
+    "work_mode": "hybrid",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "FastAPI",
+      "React",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "Playwright",
+      "TypeScript"
+    ],
+    "is_active": false
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "full-stack-02-02",
+    "category": "full-stack",
+    "is_synthetic": true,
+    "title": "Python and React Full-Stack Developer",
+    "company": "Nectarmere Products",
+    "description": "Build data-entry screens with predictable validation across client and API. The team supports distributed fulfillment operations. Create bulk operations with progress reporting and useful error states for operators. Own delivery from initial requirements through rollout and handoff.",
+    "location": "Hyderabad, India",
+    "work_mode": "hybrid",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "FastAPI",
+      "React",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "Docker",
+      "TypeScript",
+      "Playwright"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "full-stack-02-03",
+    "category": "full-stack",
+    "is_synthetic": true,
+    "title": "Senior Python and React Full-Stack Developer",
+    "company": "Bramblevane Labs",
+    "description": "The team supports document review for equipment leasing. Add contract tests so API response changes do not break existing screens. Build data-entry screens with predictable validation across client and API. Set technical direction for the work and mentor less experienced teammates.",
+    "location": "London, United Kingdom",
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "FastAPI",
+      "React",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "TypeScript",
+      "Docker"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "full-stack-02-04",
+    "category": "full-stack",
+    "is_synthetic": true,
+    "title": "Python and React Full-Stack Developer",
+    "company": "Fennelroost Networks",
+    "description": "Create bulk operations with progress reporting and useful error states for operators. The team supports customer messaging and account workflows. Build data-entry screens with predictable validation across client and API. Agree on a scoped deliverable and leave clear handoff notes.",
+    "location": "London, United Kingdom",
+    "work_mode": "hybrid",
+    "employment_type": null,
+    "required_skills": [
+      "Python",
+      "FastAPI",
+      "React",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "Docker",
+      "TypeScript",
+      "Playwright"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "full-stack-02-05",
+    "category": "full-stack",
+    "is_synthetic": true,
+    "title": "Python and React Full-Stack Developer Intern",
+    "company": "Glimmercairn Digital",
+    "description": "The team supports regional transit operations. Create bulk operations with progress reporting and useful error states for operators. Add contract tests so API response changes do not break existing screens. Work on a scoped project with weekly mentor reviews.",
+    "location": "Pune, India",
+    "work_mode": "hybrid",
+    "employment_type": "internship",
+    "required_skills": [
+      "Python",
+      "FastAPI",
+      "React",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "Playwright",
+      "Docker"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "full-stack-03-01",
+    "category": "full-stack",
+    "is_synthetic": true,
+    "title": "Junior Internal Tools Engineer",
+    "company": "Thistlevault Technologies",
+    "description": "The team supports factory quality and reporting. Build audit views and export options for teams that review operational decisions. Replace manual spreadsheet workflows with role-specific operations screens. Pair with an experienced teammate and own a small improvement.",
+    "location": "Pune, India",
+    "work_mode": "onsite",
+    "employment_type": "full-time",
+    "required_skills": [
+      "TypeScript",
+      "React",
+      "PostgreSQL",
+      "REST"
+    ],
+    "preferred_skills": [
+      "Docker",
+      "SQLAlchemy"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "full-stack-03-02",
+    "category": "full-stack",
+    "is_synthetic": true,
+    "title": "Internal Tools Engineer",
+    "company": "Hushmarsh Data Works",
+    "description": "Build audit views and export options for teams that review operational decisions. The team supports supplier onboarding. Gather feedback from operators and streamline the most time-consuming tasks. Own delivery from initial requirements through rollout and handoff.",
+    "location": "Delhi NCR, India",
+    "work_mode": "hybrid",
+    "employment_type": null,
+    "required_skills": [
+      "TypeScript",
+      "React",
+      "PostgreSQL",
+      "REST"
+    ],
+    "preferred_skills": [
+      "Docker",
+      "SQLAlchemy",
+      "Storybook"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "full-stack-03-03",
+    "category": "full-stack",
+    "is_synthetic": true,
+    "title": "Senior Internal Tools Engineer",
+    "company": "Kestrelmoss Technologies",
+    "description": "The team supports facilities and asset maintenance. Replace manual spreadsheet workflows with role-specific operations screens. Gather feedback from operators and streamline the most time-consuming tasks. Set technical direction for the work and mentor less experienced teammates.",
+    "location": "Chennai, India",
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "TypeScript",
+      "React",
+      "PostgreSQL",
+      "REST"
+    ],
+    "preferred_skills": [
+      "Storybook",
+      "SQLAlchemy"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "full-stack-03-04",
+    "category": "full-stack",
+    "is_synthetic": true,
+    "title": "Internal Tools Engineer",
+    "company": "Bramblevane Labs",
+    "description": "Gather feedback from operators and streamline the most time-consuming tasks. The team supports document review for equipment leasing. Replace manual spreadsheet workflows with role-specific operations screens. Agree on a scoped deliverable and leave clear handoff notes.",
+    "location": "Chennai, India",
+    "work_mode": "onsite",
+    "employment_type": "contract",
+    "required_skills": [
+      "TypeScript",
+      "React",
+      "PostgreSQL",
+      "REST"
+    ],
+    "preferred_skills": [
+      "Docker",
+      "Storybook",
+      "SQLAlchemy"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "full-stack-03-05",
+    "category": "full-stack",
+    "is_synthetic": true,
+    "title": "Internal Tools Engineer Intern",
+    "company": "Fennelroost Networks",
+    "description": "The team supports customer messaging and account workflows. Gather feedback from operators and streamline the most time-consuming tasks. Build audit views and export options for teams that review operational decisions. Work on a scoped project with weekly mentor reviews.",
+    "location": "Toronto, Canada",
+    "work_mode": "remote",
+    "employment_type": "internship",
+    "required_skills": [
+      "TypeScript",
+      "React",
+      "PostgreSQL",
+      "REST"
+    ],
+    "preferred_skills": [
+      "Docker",
+      "SQLAlchemy"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "full-stack-04-01",
+    "category": "full-stack",
+    "is_synthetic": true,
+    "title": "Junior Commerce Full-Stack Developer",
+    "company": "Ivoryfen Computing",
+    "description": "The team supports warehouse exception handling. Build inventory and checkout features that handle retries without double submission. Instrument errors in the purchase flow so support can identify recoverable failures. Pair with an experienced teammate and own a small improvement.",
+    "location": "Bengaluru, India",
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "TypeScript",
+      "Next.js",
+      "Node.js",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "OpenTelemetry",
+      "Playwright"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "full-stack-04-02",
+    "category": "full-stack",
+    "is_synthetic": true,
+    "title": "Commerce Full-Stack Developer",
+    "company": "Fennelroost Networks",
+    "description": "Build inventory and checkout features that handle retries without double submission. The team supports customer messaging and account workflows. Test how pricing changes propagate through storefront and fulfillment views. Own delivery from initial requirements through rollout and handoff.",
+    "location": "London, United Kingdom",
+    "work_mode": "hybrid",
+    "employment_type": "full-time",
+    "required_skills": [
+      "TypeScript",
+      "Next.js",
+      "Node.js",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "OpenTelemetry",
+      "Redis",
+      "Playwright"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "full-stack-04-03",
+    "category": "full-stack",
+    "is_synthetic": true,
+    "title": "Senior Commerce Full-Stack Developer",
+    "company": "Nectarmere Products",
+    "description": "The team supports distributed fulfillment operations. Instrument errors in the purchase flow so support can identify recoverable failures. Build inventory and checkout features that handle retries without double submission. Set technical direction for the work and mentor less experienced teammates.",
+    "location": "Singapore",
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "TypeScript",
+      "Next.js",
+      "Node.js",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "Redis",
+      "Playwright"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "full-stack-04-04",
+    "category": "full-stack",
+    "is_synthetic": true,
+    "title": "Commerce Full-Stack Developer",
+    "company": "Sundrift Fern Software",
+    "description": "Instrument errors in the purchase flow so support can identify recoverable failures. The team supports parcel pickup and returns. Test how pricing changes propagate through storefront and fulfillment views. Agree on a scoped deliverable and leave clear handoff notes.",
+    "location": "Berlin, Germany",
+    "work_mode": "hybrid",
+    "employment_type": "contract",
+    "required_skills": [
+      "TypeScript",
+      "Next.js",
+      "Node.js",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "Redis",
+      "OpenTelemetry",
+      "Playwright"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "full-stack-04-05",
+    "category": "full-stack",
+    "is_synthetic": true,
+    "title": "Commerce Full-Stack Developer Intern",
+    "company": "Hushmarsh Data Works",
+    "description": "The team supports supplier onboarding. Test how pricing changes propagate through storefront and fulfillment views. Instrument errors in the purchase flow so support can identify recoverable failures. Work on a scoped project with weekly mentor reviews.",
+    "location": "Hyderabad, India",
+    "work_mode": "hybrid",
+    "employment_type": "internship",
+    "required_skills": [
+      "TypeScript",
+      "Next.js",
+      "Node.js",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "OpenTelemetry",
+      "Redis"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "full-stack-05-01",
+    "category": "full-stack",
+    "is_synthetic": true,
+    "title": "Junior Analytics Product Engineer",
+    "company": "Kestrelmoss Technologies",
+    "description": "The team supports facilities and asset maintenance. Agree on metric definitions with analysts and test the numbers shown to customers. Build filterable reports backed by parameterized queries and predictable time ranges. Pair with an experienced teammate and own a small improvement.",
+    "location": "Berlin, Germany",
+    "work_mode": "hybrid",
+    "employment_type": "full-time",
+    "required_skills": [
+      "TypeScript",
+      "React",
+      "Python",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "D3.js",
+      "FastAPI"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "full-stack-05-02",
+    "category": "full-stack",
+    "is_synthetic": true,
+    "title": "Analytics Product Engineer",
+    "company": "Orchardquill Works",
+    "description": "Add accessible summaries alongside charts and handle incomplete data explicitly. The team supports equipment servicing and dispatch. Agree on metric definitions with analysts and test the numbers shown to customers. Own delivery from initial requirements through rollout and handoff.",
+    "location": "Chennai, India",
+    "work_mode": "hybrid",
+    "employment_type": "full-time",
+    "required_skills": [
+      "TypeScript",
+      "React",
+      "Python",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "D3.js",
+      "FastAPI",
+      "DuckDB"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "full-stack-05-03",
+    "category": "full-stack",
+    "is_synthetic": true,
+    "title": "Senior Analytics Product Engineer",
+    "company": "Thistlevault Technologies",
+    "description": "The team supports factory quality and reporting. Agree on metric definitions with analysts and test the numbers shown to customers. Add accessible summaries alongside charts and handle incomplete data explicitly. Set technical direction for the work and mentor less experienced teammates.",
+    "location": "Berlin, Germany",
+    "work_mode": "onsite",
+    "employment_type": "full-time",
+    "required_skills": [
+      "TypeScript",
+      "React",
+      "Python",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "D3.js",
+      "DuckDB"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "full-stack-05-04",
+    "category": "full-stack",
+    "is_synthetic": true,
+    "title": "Analytics Product Engineer",
+    "company": "Hushmarsh Data Works",
+    "description": "Build filterable reports backed by parameterized queries and predictable time ranges. The team supports supplier onboarding. Agree on metric definitions with analysts and test the numbers shown to customers. Agree on a scoped deliverable and leave clear handoff notes.",
+    "location": "Hyderabad, India",
+    "work_mode": "hybrid",
+    "employment_type": "contract",
+    "required_skills": [
+      "TypeScript",
+      "React",
+      "Python",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "D3.js",
+      "FastAPI",
+      "DuckDB"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "full-stack-05-05",
+    "category": "full-stack",
+    "is_synthetic": true,
+    "title": "Analytics Product Engineer Intern",
+    "company": "Ivoryfen Computing",
+    "description": "The team supports warehouse exception handling. Build filterable reports backed by parameterized queries and predictable time ranges. Add accessible summaries alongside charts and handle incomplete data explicitly. Work on a scoped project with weekly mentor reviews.",
+    "location": "Delhi NCR, India",
+    "work_mode": "remote",
+    "employment_type": "internship",
+    "required_skills": [
+      "TypeScript",
+      "React",
+      "Python",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "DuckDB",
+      "D3.js"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "data-engineering-01-01",
+    "category": "data-engineering",
+    "is_synthetic": true,
+    "title": "Junior Data Pipeline Engineer",
+    "company": "Driftmora Software",
+    "description": "The team supports site maintenance scheduling. Build incremental pipelines with reprocessing support for late upstream data. Document pipeline dependencies so analysts can trace changes to source systems. Pair with an experienced teammate and own a small improvement.",
+    "location": "Bengaluru, India",
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "SQL",
+      "Apache Airflow",
+      "PostgreSQL"
+    ],
+    "preferred_skills": [
+      "Great Expectations",
+      "dbt"
+    ],
+    "is_active": false
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "data-engineering-01-02",
+    "category": "data-engineering",
+    "is_synthetic": true,
+    "title": "Data Pipeline Engineer",
+    "company": "Ivoryfen Computing",
+    "description": "Build incremental pipelines with reprocessing support for late upstream data. The team supports warehouse exception handling. Add row-count, freshness, and uniqueness checks to nightly data loads. Own delivery from initial requirements through rollout and handoff.",
+    "location": null,
+    "work_mode": "hybrid",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "SQL",
+      "Apache Airflow",
+      "PostgreSQL"
+    ],
+    "preferred_skills": [
+      "AWS",
+      "Great Expectations",
+      "dbt"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "data-engineering-01-03",
+    "category": "data-engineering",
+    "is_synthetic": true,
+    "title": "Senior Data Pipeline Engineer",
+    "company": "Larkcinder Software",
+    "description": "The team supports invoice and procurement operations. Document pipeline dependencies so analysts can trace changes to source systems. Build incremental pipelines with reprocessing support for late upstream data. Set technical direction for the work and mentor less experienced teammates.",
+    "location": "Pune, India",
+    "work_mode": "onsite",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "SQL",
+      "Apache Airflow",
+      "PostgreSQL"
+    ],
+    "preferred_skills": [
+      "dbt",
+      "Great Expectations"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "data-engineering-01-04",
+    "category": "data-engineering",
+    "is_synthetic": true,
+    "title": "Data Pipeline Engineer",
+    "company": "Nectarmere Products",
+    "description": "Add row-count, freshness, and uniqueness checks to nightly data loads. The team supports distributed fulfillment operations. Build incremental pipelines with reprocessing support for late upstream data. Agree on a scoped deliverable and leave clear handoff notes.",
+    "location": "Bengaluru, India",
+    "work_mode": "remote",
+    "employment_type": "contract",
+    "required_skills": [
+      "Python",
+      "SQL",
+      "Apache Airflow",
+      "PostgreSQL"
+    ],
+    "preferred_skills": [
+      "Great Expectations",
+      "dbt",
+      "AWS"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "data-engineering-01-05",
+    "category": "data-engineering",
+    "is_synthetic": true,
+    "title": "Data Pipeline Engineer Intern",
+    "company": "Kestrelmoss Technologies",
+    "description": "The team supports facilities and asset maintenance. Document pipeline dependencies so analysts can trace changes to source systems. Add row-count, freshness, and uniqueness checks to nightly data loads. Work on a scoped project with weekly mentor reviews.",
+    "location": "Chennai, India",
+    "work_mode": "remote",
+    "employment_type": "internship",
+    "required_skills": [
+      "Python",
+      "SQL",
+      "Apache Airflow",
+      "PostgreSQL"
+    ],
+    "preferred_skills": [
+      "Great Expectations",
+      "AWS"
+    ],
+    "is_active": false
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "data-engineering-02-01",
+    "category": "data-engineering",
+    "is_synthetic": true,
+    "title": "Junior Streaming Data Engineer",
+    "company": "Ivoryfen Computing",
+    "description": "The team supports warehouse exception handling. Build streaming aggregations that handle event time and out-of-order data. Measure consumer lag and investigate partition imbalance under peak load. Pair with an experienced teammate and own a small improvement.",
+    "location": "Toronto, Canada",
+    "work_mode": null,
+    "employment_type": "full-time",
+    "required_skills": [
+      "Apache Kafka",
+      "Python",
+      "SQL",
+      "Apache Flink"
+    ],
+    "preferred_skills": [
+      "Schema Registry",
+      "Prometheus"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "data-engineering-02-02",
+    "category": "data-engineering",
+    "is_synthetic": true,
+    "title": "Streaming Data Engineer",
+    "company": "Driftmora Software",
+    "description": "Define compatibility checks for producers that change event schemas. The team supports site maintenance scheduling. Measure consumer lag and investigate partition imbalance under peak load. Own delivery from initial requirements through rollout and handoff.",
+    "location": "Singapore",
+    "work_mode": "hybrid",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Apache Kafka",
+      "Python",
+      "SQL",
+      "Apache Flink"
+    ],
+    "preferred_skills": [
+      "Kubernetes",
+      "Schema Registry",
+      "Prometheus"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "data-engineering-02-03",
+    "category": "data-engineering",
+    "is_synthetic": true,
+    "title": "Senior Streaming Data Engineer",
+    "company": "Junivale Systems",
+    "description": "The team supports specialty retail inventory. Define compatibility checks for producers that change event schemas. Build streaming aggregations that handle event time and out-of-order data. Set technical direction for the work and mentor less experienced teammates.",
+    "location": "Berlin, Germany",
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Apache Kafka",
+      "Python",
+      "SQL",
+      "Apache Flink"
+    ],
+    "preferred_skills": [
+      "Schema Registry",
+      "Prometheus"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "data-engineering-02-04",
+    "category": "data-engineering",
+    "is_synthetic": true,
+    "title": "Streaming Data Engineer",
+    "company": "Nectarmere Products",
+    "description": "Build streaming aggregations that handle event time and out-of-order data. The team supports distributed fulfillment operations. Define compatibility checks for producers that change event schemas. Agree on a scoped deliverable and leave clear handoff notes.",
+    "location": "Hyderabad, India",
+    "work_mode": "remote",
+    "employment_type": "contract",
+    "required_skills": [
+      "Apache Kafka",
+      "Python",
+      "SQL",
+      "Apache Flink"
+    ],
+    "preferred_skills": [
+      "Prometheus",
+      "Schema Registry",
+      "Kubernetes"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "data-engineering-02-05",
+    "category": "data-engineering",
+    "is_synthetic": true,
+    "title": "Streaming Data Engineer Intern",
+    "company": "Rillcoral Analytics",
+    "description": "The team supports property operations and tenant support. Measure consumer lag and investigate partition imbalance under peak load. Define compatibility checks for producers that change event schemas. Work on a scoped project with weekly mentor reviews.",
+    "location": "Mumbai, India",
+    "work_mode": "hybrid",
+    "employment_type": "internship",
+    "required_skills": [
+      "Apache Kafka",
+      "Python",
+      "SQL",
+      "Apache Flink"
+    ],
+    "preferred_skills": [
+      "Schema Registry",
+      "Prometheus"
+    ],
+    "is_active": false
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "data-engineering-03-01",
+    "category": "data-engineering",
+    "is_synthetic": true,
+    "title": "Junior Analytics Engineer",
+    "company": "Avenquill Systems",
+    "description": "The team supports regional freight planning. Translate business rules into tested transformation models with documented grain. Reconcile published metrics against source data during reporting changes. Pair with an experienced teammate and own a small improvement.",
+    "location": "Chennai, India",
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "SQL",
+      "dbt",
+      "Python",
+      "Git"
+    ],
+    "preferred_skills": [
+      "BigQuery",
+      "Snowflake"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "data-engineering-03-02",
+    "category": "data-engineering",
+    "is_synthetic": true,
+    "title": "Analytics Engineer",
+    "company": "Larkcinder Software",
+    "description": "Translate business rules into tested transformation models with documented grain. The team supports invoice and procurement operations. Review slow warehouse queries and improve incremental materialization. Own delivery from initial requirements through rollout and handoff.",
+    "location": "Bengaluru, India",
+    "work_mode": "hybrid",
+    "employment_type": "full-time",
+    "required_skills": [
+      "SQL",
+      "dbt",
+      "Python",
+      "Git"
+    ],
+    "preferred_skills": [
+      "Looker",
+      "Snowflake",
+      "BigQuery"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "data-engineering-03-03",
+    "category": "data-engineering",
+    "is_synthetic": true,
+    "title": "Senior Analytics Engineer",
+    "company": "Bramblevane Labs",
+    "description": "The team supports document review for equipment leasing. Reconcile published metrics against source data during reporting changes. Translate business rules into tested transformation models with documented grain. Set technical direction for the work and mentor less experienced teammates.",
+    "location": "Pune, India",
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "SQL",
+      "dbt",
+      "Python",
+      "Git"
+    ],
+    "preferred_skills": [
+      "Looker",
+      "Snowflake"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "data-engineering-03-04",
+    "category": "data-engineering",
+    "is_synthetic": true,
+    "title": "Analytics Engineer",
+    "company": "Driftmora Software",
+    "description": "Reconcile published metrics against source data during reporting changes. The team supports site maintenance scheduling. Review slow warehouse queries and improve incremental materialization. Agree on a scoped deliverable and leave clear handoff notes.",
+    "location": null,
+    "work_mode": "onsite",
+    "employment_type": "contract",
+    "required_skills": [
+      "SQL",
+      "dbt",
+      "Python",
+      "Git"
+    ],
+    "preferred_skills": [
+      "Looker",
+      "Snowflake",
+      "BigQuery"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "data-engineering-03-05",
+    "category": "data-engineering",
+    "is_synthetic": true,
+    "title": "Analytics Engineer Intern",
+    "company": "Orchardquill Works",
+    "description": "The team supports equipment servicing and dispatch. Review slow warehouse queries and improve incremental materialization. Translate business rules into tested transformation models with documented grain. Work on a scoped project with weekly mentor reviews.",
+    "location": "Delhi NCR, India",
+    "work_mode": "onsite",
+    "employment_type": "internship",
+    "required_skills": [
+      "SQL",
+      "dbt",
+      "Python",
+      "Git"
+    ],
+    "preferred_skills": [
+      "Looker",
+      "BigQuery"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "data-engineering-04-01",
+    "category": "data-engineering",
+    "is_synthetic": true,
+    "title": "Junior Lakehouse Engineer",
+    "company": "Elmquartz Analytics",
+    "description": "The team supports merchandising and replenishment. Build repeatable partition maintenance and compaction workflows for large tables. Measure the impact of schema evolution on older data consumers. Pair with an experienced teammate and own a small improvement.",
+    "location": "London, United Kingdom",
+    "work_mode": "hybrid",
+    "employment_type": null,
+    "required_skills": [
+      "Python",
+      "Apache Spark",
+      "SQL",
+      "Parquet"
+    ],
+    "preferred_skills": [
+      "AWS",
+      "Trino"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "data-engineering-04-02",
+    "category": "data-engineering",
+    "is_synthetic": true,
+    "title": "Lakehouse Engineer",
+    "company": "Sundrift Fern Software",
+    "description": "Measure the impact of schema evolution on older data consumers. The team supports parcel pickup and returns. Build repeatable partition maintenance and compaction workflows for large tables. Own delivery from initial requirements through rollout and handoff.",
+    "location": "Delhi NCR, India",
+    "work_mode": "onsite",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "Apache Spark",
+      "SQL",
+      "Parquet"
+    ],
+    "preferred_skills": [
+      "AWS",
+      "Trino",
+      "Apache Iceberg"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "data-engineering-04-03",
+    "category": "data-engineering",
+    "is_synthetic": true,
+    "title": "Senior Lakehouse Engineer",
+    "company": "Quivermint Digital",
+    "description": "The team supports municipal service requests. Measure the impact of schema evolution on older data consumers. Investigate small-file overhead and tune ingestion batch sizes. Set technical direction for the work and mentor less experienced teammates.",
+    "location": "Toronto, Canada",
+    "work_mode": "onsite",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "Apache Spark",
+      "SQL",
+      "Parquet"
+    ],
+    "preferred_skills": [
+      "AWS",
+      "Trino"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "data-engineering-04-04",
+    "category": "data-engineering",
+    "is_synthetic": true,
+    "title": "Lakehouse Engineer",
+    "company": "Fennelroost Networks",
+    "description": "Investigate small-file overhead and tune ingestion batch sizes. The team supports customer messaging and account workflows. Build repeatable partition maintenance and compaction workflows for large tables. Agree on a scoped deliverable and leave clear handoff notes.",
+    "location": "Mumbai, India",
+    "work_mode": null,
+    "employment_type": "contract",
+    "required_skills": [
+      "Python",
+      "Apache Spark",
+      "SQL",
+      "Parquet"
+    ],
+    "preferred_skills": [
+      "AWS",
+      "Trino",
+      "Apache Iceberg"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "data-engineering-04-05",
+    "category": "data-engineering",
+    "is_synthetic": true,
+    "title": "Lakehouse Engineer Intern",
+    "company": "Mallowrift Labs",
+    "description": "The team supports metering and demand forecasting. Build repeatable partition maintenance and compaction workflows for large tables. Investigate small-file overhead and tune ingestion batch sizes. Work on a scoped project with weekly mentor reviews.",
+    "location": "Bengaluru, India",
+    "work_mode": null,
+    "employment_type": "internship",
+    "required_skills": [
+      "Python",
+      "Apache Spark",
+      "SQL",
+      "Parquet"
+    ],
+    "preferred_skills": [
+      "Trino",
+      "AWS"
+    ],
+    "is_active": false
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "data-engineering-05-01",
+    "category": "data-engineering",
+    "is_synthetic": true,
+    "title": "Junior Data Quality Engineer",
+    "company": "Praxwillow Systems",
+    "description": "The team supports subscription billing. Define alert thresholds for anomalous volumes and missing source extracts. Create reproducible incident queries to explain data-quality failures. Pair with an experienced teammate and own a small improvement.",
+    "location": "London, United Kingdom",
+    "work_mode": "onsite",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "SQL",
+      "pytest",
+      "Great Expectations"
+    ],
+    "preferred_skills": [
+      "dbt",
+      "Apache Airflow"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "data-engineering-05-02",
+    "category": "data-engineering",
+    "is_synthetic": true,
+    "title": "Data Quality Engineer",
+    "company": "Mallowrift Labs",
+    "description": "Test business invariants before new datasets are released to downstream teams. The team supports metering and demand forecasting. Define alert thresholds for anomalous volumes and missing source extracts. Own delivery from initial requirements through rollout and handoff.",
+    "location": "Delhi NCR, India",
+    "work_mode": null,
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "SQL",
+      "pytest",
+      "Great Expectations"
+    ],
+    "preferred_skills": [
+      "Apache Airflow",
+      "dbt",
+      "DuckDB"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "data-engineering-05-03",
+    "category": "data-engineering",
+    "is_synthetic": true,
+    "title": "Senior Data Quality Engineer",
+    "company": "Driftmora Software",
+    "description": "The team supports site maintenance scheduling. Create reproducible incident queries to explain data-quality failures. Define alert thresholds for anomalous volumes and missing source extracts. Set technical direction for the work and mentor less experienced teammates.",
+    "location": "Pune, India",
+    "work_mode": "onsite",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Python",
+      "SQL",
+      "pytest",
+      "Great Expectations"
+    ],
+    "preferred_skills": [
+      "dbt",
+      "DuckDB"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "data-engineering-05-04",
+    "category": "data-engineering",
+    "is_synthetic": true,
+    "title": "Data Quality Engineer",
+    "company": "Orchardquill Works",
+    "description": "Create reproducible incident queries to explain data-quality failures. The team supports equipment servicing and dispatch. Test business invariants before new datasets are released to downstream teams. Agree on a scoped deliverable and leave clear handoff notes.",
+    "location": "Mumbai, India",
+    "work_mode": "hybrid",
+    "employment_type": "contract",
+    "required_skills": [
+      "Python",
+      "SQL",
+      "pytest",
+      "Great Expectations"
+    ],
+    "preferred_skills": [
+      "DuckDB",
+      "dbt",
+      "Apache Airflow"
+    ],
+    "is_active": false
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "data-engineering-05-05",
+    "category": "data-engineering",
+    "is_synthetic": true,
+    "title": "Data Quality Engineer Intern",
+    "company": "Quivermint Digital",
+    "description": "The team supports municipal service requests. Test business invariants before new datasets are released to downstream teams. Create reproducible incident queries to explain data-quality failures. Work on a scoped project with weekly mentor reviews.",
+    "location": "Berlin, Germany",
+    "work_mode": "hybrid",
+    "employment_type": "internship",
+    "required_skills": [
+      "Python",
+      "SQL",
+      "pytest",
+      "Great Expectations"
+    ],
+    "preferred_skills": [
+      "DuckDB",
+      "Apache Airflow"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "devops-cloud-01-01",
+    "category": "devops-cloud",
+    "is_synthetic": true,
+    "title": "Junior Cloud Infrastructure Engineer",
+    "company": "Bramblevane Labs",
+    "description": "The team supports document review for equipment leasing. Exercise infrastructure recovery procedures and document state ownership. Maintain infrastructure modules for sandbox and shared service environments. Pair with an experienced teammate and own a small improvement.",
+    "location": "Pune, India",
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Terraform",
+      "AWS",
+      "Linux",
+      "Git"
+    ],
+    "preferred_skills": [
+      "Python",
+      "Terratest"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "devops-cloud-01-02",
+    "category": "devops-cloud",
+    "is_synthetic": true,
+    "title": "Cloud Infrastructure Engineer",
+    "company": "Avenquill Systems",
+    "description": "Exercise infrastructure recovery procedures and document state ownership. The team supports regional freight planning. Review changes to network boundaries and permissions before deployment. Own delivery from initial requirements through rollout and handoff.",
+    "location": "Delhi NCR, India",
+    "work_mode": "hybrid",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Terraform",
+      "AWS",
+      "Linux",
+      "Git"
+    ],
+    "preferred_skills": [
+      "Terratest",
+      "Python",
+      "AWS IAM"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "devops-cloud-01-03",
+    "category": "devops-cloud",
+    "is_synthetic": true,
+    "title": "Senior Cloud Infrastructure Engineer",
+    "company": "Quivermint Digital",
+    "description": "The team supports municipal service requests. Review changes to network boundaries and permissions before deployment. Maintain infrastructure modules for sandbox and shared service environments. Set technical direction for the work and mentor less experienced teammates.",
+    "location": null,
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Terraform",
+      "AWS",
+      "Linux",
+      "Git"
+    ],
+    "preferred_skills": [
+      "AWS IAM",
+      "Terratest"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "devops-cloud-01-04",
+    "category": "devops-cloud",
+    "is_synthetic": true,
+    "title": "Cloud Infrastructure Engineer",
+    "company": "Sundrift Fern Software",
+    "description": "Maintain infrastructure modules for sandbox and shared service environments. The team supports parcel pickup and returns. Exercise infrastructure recovery procedures and document state ownership. Agree on a scoped deliverable and leave clear handoff notes.",
+    "location": "Berlin, Germany",
+    "work_mode": "onsite",
+    "employment_type": "contract",
+    "required_skills": [
+      "Terraform",
+      "AWS",
+      "Linux",
+      "Git"
+    ],
+    "preferred_skills": [
+      "AWS IAM",
+      "Terratest",
+      "Python"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "devops-cloud-01-05",
+    "category": "devops-cloud",
+    "is_synthetic": true,
+    "title": "Cloud Infrastructure Engineer Intern",
+    "company": "Cilverbay Signal Works",
+    "description": "The team supports energy usage reporting. Maintain infrastructure modules for sandbox and shared service environments. Review changes to network boundaries and permissions before deployment. Work on a scoped project with weekly mentor reviews.",
+    "location": "Bengaluru, India",
+    "work_mode": "onsite",
+    "employment_type": "internship",
+    "required_skills": [
+      "Terraform",
+      "AWS",
+      "Linux",
+      "Git"
+    ],
+    "preferred_skills": [
+      "Terratest",
+      "Python"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "devops-cloud-02-01",
+    "category": "devops-cloud",
+    "is_synthetic": true,
+    "title": "Junior Kubernetes Platform Engineer",
+    "company": "Praxwillow Systems",
+    "description": "The team supports subscription billing. Test upgrade procedures in staging and document how to recover a failed rollout. Improve cluster deployment templates with health, resource, and rollout defaults. Pair with an experienced teammate and own a small improvement.",
+    "location": "Bengaluru, India",
+    "work_mode": "hybrid",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Kubernetes",
+      "Helm",
+      "Docker",
+      "Linux"
+    ],
+    "preferred_skills": [
+      "Prometheus",
+      "Go"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "devops-cloud-02-02",
+    "category": "devops-cloud",
+    "is_synthetic": true,
+    "title": "Kubernetes Platform Engineer",
+    "company": "Nectarmere Products",
+    "description": "Improve cluster deployment templates with health, resource, and rollout defaults. The team supports distributed fulfillment operations. Investigate scheduling and capacity failures with application teams. Own delivery from initial requirements through rollout and handoff.",
+    "location": "Toronto, Canada",
+    "work_mode": "hybrid",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Kubernetes",
+      "Helm",
+      "Docker",
+      "Linux"
+    ],
+    "preferred_skills": [
+      "Go",
+      "Argo CD",
+      "Prometheus"
+    ],
+    "is_active": false
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "devops-cloud-02-03",
+    "category": "devops-cloud",
+    "is_synthetic": true,
+    "title": "Senior Kubernetes Platform Engineer",
+    "company": "Rillcoral Analytics",
+    "description": "The team supports property operations and tenant support. Investigate scheduling and capacity failures with application teams. Improve cluster deployment templates with health, resource, and rollout defaults. Set technical direction for the work and mentor less experienced teammates.",
+    "location": "Bengaluru, India",
+    "work_mode": "onsite",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Kubernetes",
+      "Helm",
+      "Docker",
+      "Linux"
+    ],
+    "preferred_skills": [
+      "Go",
+      "Prometheus"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "devops-cloud-02-04",
+    "category": "devops-cloud",
+    "is_synthetic": true,
+    "title": "Kubernetes Platform Engineer",
+    "company": "Hushmarsh Data Works",
+    "description": "Investigate scheduling and capacity failures with application teams. The team supports supplier onboarding. Test upgrade procedures in staging and document how to recover a failed rollout. Agree on a scoped deliverable and leave clear handoff notes.",
+    "location": "Bengaluru, India",
+    "work_mode": "hybrid",
+    "employment_type": "contract",
+    "required_skills": [
+      "Kubernetes",
+      "Helm",
+      "Docker",
+      "Linux"
+    ],
+    "preferred_skills": [
+      "Go",
+      "Argo CD",
+      "Prometheus"
+    ],
+    "is_active": false
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "devops-cloud-02-05",
+    "category": "devops-cloud",
+    "is_synthetic": true,
+    "title": "Kubernetes Platform Engineer Intern",
+    "company": "Elmquartz Analytics",
+    "description": "The team supports merchandising and replenishment. Improve cluster deployment templates with health, resource, and rollout defaults. Test upgrade procedures in staging and document how to recover a failed rollout. Work on a scoped project with weekly mentor reviews.",
+    "location": "Hyderabad, India",
+    "work_mode": "remote",
+    "employment_type": "internship",
+    "required_skills": [
+      "Kubernetes",
+      "Helm",
+      "Docker",
+      "Linux"
+    ],
+    "preferred_skills": [
+      "Prometheus",
+      "Argo CD"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "devops-cloud-03-01",
+    "category": "devops-cloud",
+    "is_synthetic": true,
+    "title": "Junior Site Reliability Engineer",
+    "company": "Cilverbay Signal Works",
+    "description": "The team supports energy usage reporting. Run incident reviews and turn recurring failure modes into runbook improvements. Define service-level objectives and tune alerts around user-visible errors. Pair with an experienced teammate and own a small improvement.",
+    "location": "Hyderabad, India",
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Linux",
+      "Python",
+      "Prometheus",
+      "Grafana"
+    ],
+    "preferred_skills": [
+      "OpenTelemetry",
+      "Kubernetes"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "devops-cloud-03-02",
+    "category": "devops-cloud",
+    "is_synthetic": true,
+    "title": "Site Reliability Engineer",
+    "company": "Larkcinder Software",
+    "description": "Measure recovery time during controlled service and network disruptions. The team supports invoice and procurement operations. Run incident reviews and turn recurring failure modes into runbook improvements. Own delivery from initial requirements through rollout and handoff.",
+    "location": "Pune, India",
+    "work_mode": "onsite",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Linux",
+      "Python",
+      "Prometheus",
+      "Grafana"
+    ],
+    "preferred_skills": [
+      "Kubernetes",
+      "Terraform",
+      "OpenTelemetry"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "devops-cloud-03-03",
+    "category": "devops-cloud",
+    "is_synthetic": true,
+    "title": "Senior Site Reliability Engineer",
+    "company": "Fennelroost Networks",
+    "description": "The team supports customer messaging and account workflows. Define service-level objectives and tune alerts around user-visible errors. Run incident reviews and turn recurring failure modes into runbook improvements. Set technical direction for the work and mentor less experienced teammates.",
+    "location": "Chennai, India",
+    "work_mode": "onsite",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Linux",
+      "Python",
+      "Prometheus",
+      "Grafana"
+    ],
+    "preferred_skills": [
+      "Terraform",
+      "OpenTelemetry"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "devops-cloud-03-04",
+    "category": "devops-cloud",
+    "is_synthetic": true,
+    "title": "Site Reliability Engineer",
+    "company": "Bramblevane Labs",
+    "description": "Define service-level objectives and tune alerts around user-visible errors. The team supports document review for equipment leasing. Measure recovery time during controlled service and network disruptions. Agree on a scoped deliverable and leave clear handoff notes.",
+    "location": "Singapore",
+    "work_mode": "remote",
+    "employment_type": "contract",
+    "required_skills": [
+      "Linux",
+      "Python",
+      "Prometheus",
+      "Grafana"
+    ],
+    "preferred_skills": [
+      "Kubernetes",
+      "OpenTelemetry",
+      "Terraform"
+    ],
+    "is_active": false
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "devops-cloud-03-05",
+    "category": "devops-cloud",
+    "is_synthetic": true,
+    "title": "Site Reliability Engineer Intern",
+    "company": "Hushmarsh Data Works",
+    "description": "The team supports supplier onboarding. Measure recovery time during controlled service and network disruptions. Define service-level objectives and tune alerts around user-visible errors. Work on a scoped project with weekly mentor reviews.",
+    "location": "Pune, India",
+    "work_mode": "hybrid",
+    "employment_type": "internship",
+    "required_skills": [
+      "Linux",
+      "Python",
+      "Prometheus",
+      "Grafana"
+    ],
+    "preferred_skills": [
+      "OpenTelemetry",
+      "Kubernetes"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "devops-cloud-04-01",
+    "category": "devops-cloud",
+    "is_synthetic": true,
+    "title": "Junior Build and Release Engineer",
+    "company": "Quivermint Digital",
+    "description": "The team supports municipal service requests. Develop rollback workflows and test them before production release windows. Publish reproducible release artifacts with versioned metadata. Pair with an experienced teammate and own a small improvement.",
+    "location": "Berlin, Germany",
+    "work_mode": "hybrid",
+    "employment_type": "full-time",
+    "required_skills": [
+      "GitHub Actions",
+      "Docker",
+      "Bash",
+      "Git"
+    ],
+    "preferred_skills": [
+      "Python",
+      "Terraform"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "devops-cloud-04-02",
+    "category": "devops-cloud",
+    "is_synthetic": true,
+    "title": "Build and Release Engineer",
+    "company": "Driftmora Software",
+    "description": "Publish reproducible release artifacts with versioned metadata. The team supports site maintenance scheduling. Reduce CI time by fixing caching and splitting unrelated test workloads. Own delivery from initial requirements through rollout and handoff.",
+    "location": "London, United Kingdom",
+    "work_mode": "onsite",
+    "employment_type": "full-time",
+    "required_skills": [
+      "GitHub Actions",
+      "Docker",
+      "Bash",
+      "Git"
+    ],
+    "preferred_skills": [
+      "Artifact Registry",
+      "Python",
+      "Terraform"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "devops-cloud-04-03",
+    "category": "devops-cloud",
+    "is_synthetic": true,
+    "title": "Senior Build and Release Engineer",
+    "company": "Hushmarsh Data Works",
+    "description": "The team supports supplier onboarding. Reduce CI time by fixing caching and splitting unrelated test workloads. Publish reproducible release artifacts with versioned metadata. Set technical direction for the work and mentor less experienced teammates.",
+    "location": "Singapore",
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "GitHub Actions",
+      "Docker",
+      "Bash",
+      "Git"
+    ],
+    "preferred_skills": [
+      "Python",
+      "Artifact Registry"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "devops-cloud-04-04",
+    "category": "devops-cloud",
+    "is_synthetic": true,
+    "title": "Build and Release Engineer",
+    "company": "Sundrift Fern Software",
+    "description": "Reduce CI time by fixing caching and splitting unrelated test workloads. The team supports parcel pickup and returns. Develop rollback workflows and test them before production release windows. Agree on a scoped deliverable and leave clear handoff notes.",
+    "location": "Pune, India",
+    "work_mode": "onsite",
+    "employment_type": "contract",
+    "required_skills": [
+      "GitHub Actions",
+      "Docker",
+      "Bash",
+      "Git"
+    ],
+    "preferred_skills": [
+      "Artifact Registry",
+      "Terraform",
+      "Python"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "devops-cloud-04-05",
+    "category": "devops-cloud",
+    "is_synthetic": true,
+    "title": "Build and Release Engineer Intern",
+    "company": "Bramblevane Labs",
+    "description": "The team supports document review for equipment leasing. Develop rollback workflows and test them before production release windows. Reduce CI time by fixing caching and splitting unrelated test workloads. Work on a scoped project with weekly mentor reviews.",
+    "location": "Bengaluru, India",
+    "work_mode": "hybrid",
+    "employment_type": "internship",
+    "required_skills": [
+      "GitHub Actions",
+      "Docker",
+      "Bash",
+      "Git"
+    ],
+    "preferred_skills": [
+      "Artifact Registry",
+      "Terraform"
+    ],
+    "is_active": false
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "devops-cloud-05-01",
+    "category": "devops-cloud",
+    "is_synthetic": true,
+    "title": "Junior Cloud Operations Engineer",
+    "company": "Hushmarsh Data Works",
+    "description": "The team supports supplier onboarding. Investigate resource saturation and coordinate resizing with service owners. Review cloud usage reports and identify idle services with attributable costs. Pair with an experienced teammate and own a small improvement.",
+    "location": "Toronto, Canada",
+    "work_mode": "hybrid",
+    "employment_type": "full-time",
+    "required_skills": [
+      "GCP",
+      "Linux",
+      "Terraform",
+      "Bash"
+    ],
+    "preferred_skills": [
+      "Grafana",
+      "Python"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "devops-cloud-05-02",
+    "category": "devops-cloud",
+    "is_synthetic": true,
+    "title": "Cloud Operations Engineer",
+    "company": "Driftmora Software",
+    "description": "Investigate resource saturation and coordinate resizing with service owners. The team supports site maintenance scheduling. Automate routine maintenance while keeping human approval for risky changes. Own delivery from initial requirements through rollout and handoff.",
+    "location": "Delhi NCR, India",
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "GCP",
+      "Linux",
+      "Terraform",
+      "Bash"
+    ],
+    "preferred_skills": [
+      "Python",
+      "Grafana",
+      "Kubernetes"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "devops-cloud-05-03",
+    "category": "devops-cloud",
+    "is_synthetic": true,
+    "title": "Senior Cloud Operations Engineer",
+    "company": "Junivale Systems",
+    "description": "The team supports specialty retail inventory. Review cloud usage reports and identify idle services with attributable costs. Investigate resource saturation and coordinate resizing with service owners. Set technical direction for the work and mentor less experienced teammates.",
+    "location": "Bengaluru, India",
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "GCP",
+      "Linux",
+      "Terraform",
+      "Bash"
+    ],
+    "preferred_skills": [
+      "Grafana",
+      "Python"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "devops-cloud-05-04",
+    "category": "devops-cloud",
+    "is_synthetic": true,
+    "title": "Cloud Operations Engineer",
+    "company": "Larkcinder Software",
+    "description": "Automate routine maintenance while keeping human approval for risky changes. The team supports invoice and procurement operations. Investigate resource saturation and coordinate resizing with service owners. Agree on a scoped deliverable and leave clear handoff notes.",
+    "location": "Pune, India",
+    "work_mode": "remote",
+    "employment_type": "contract",
+    "required_skills": [
+      "GCP",
+      "Linux",
+      "Terraform",
+      "Bash"
+    ],
+    "preferred_skills": [
+      "Grafana",
+      "Kubernetes",
+      "Python"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "devops-cloud-05-05",
+    "category": "devops-cloud",
+    "is_synthetic": true,
+    "title": "Cloud Operations Engineer Intern",
+    "company": "Avenquill Systems",
+    "description": "The team supports regional freight planning. Review cloud usage reports and identify idle services with attributable costs. Automate routine maintenance while keeping human approval for risky changes. Work on a scoped project with weekly mentor reviews.",
+    "location": "Delhi NCR, India",
+    "work_mode": "remote",
+    "employment_type": "internship",
+    "required_skills": [
+      "GCP",
+      "Linux",
+      "Terraform",
+      "Bash"
+    ],
+    "preferred_skills": [
+      "Grafana",
+      "Kubernetes"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "frontend-01-01",
+    "category": "frontend",
+    "is_synthetic": true,
+    "title": "Junior Frontend React Engineer",
+    "company": "Sundrift Fern Software",
+    "description": "The team supports parcel pickup and returns. Improve keyboard navigation and test focus restoration after dialogs close. Build accessible forms and list views backed by paginated API data. Pair with an experienced teammate and own a small improvement.",
+    "location": "Mumbai, India",
+    "work_mode": "onsite",
+    "employment_type": "full-time",
+    "required_skills": [
+      "React",
+      "TypeScript",
+      "CSS",
+      "HTML"
+    ],
+    "preferred_skills": [
+      "Playwright",
+      "Storybook"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "frontend-01-02",
+    "category": "frontend",
+    "is_synthetic": true,
+    "title": "Frontend React Engineer",
+    "company": "Orchardquill Works",
+    "description": "Build accessible forms and list views backed by paginated API data. The team supports equipment servicing and dispatch. Optimize render paths and measure interaction latency on lower-end devices. Own delivery from initial requirements through rollout and handoff.",
+    "location": "Chennai, India",
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "React",
+      "TypeScript",
+      "CSS",
+      "HTML"
+    ],
+    "preferred_skills": [
+      "TanStack Query",
+      "Playwright",
+      "Storybook"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "frontend-01-03",
+    "category": "frontend",
+    "is_synthetic": true,
+    "title": "Senior Frontend React Engineer",
+    "company": "Hushmarsh Data Works",
+    "description": "The team supports supplier onboarding. Optimize render paths and measure interaction latency on lower-end devices. Improve keyboard navigation and test focus restoration after dialogs close. Set technical direction for the work and mentor less experienced teammates.",
+    "location": "Mumbai, India",
+    "work_mode": "onsite",
+    "employment_type": "full-time",
+    "required_skills": [
+      "React",
+      "TypeScript",
+      "CSS",
+      "HTML"
+    ],
+    "preferred_skills": [
+      "Playwright",
+      "Storybook"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "frontend-01-04",
+    "category": "frontend",
+    "is_synthetic": true,
+    "title": "Frontend React Engineer",
+    "company": "Larkcinder Software",
+    "description": "Improve keyboard navigation and test focus restoration after dialogs close. The team supports invoice and procurement operations. Optimize render paths and measure interaction latency on lower-end devices. Agree on a scoped deliverable and leave clear handoff notes.",
+    "location": "Singapore",
+    "work_mode": "onsite",
+    "employment_type": "contract",
+    "required_skills": [
+      "React",
+      "TypeScript",
+      "CSS",
+      "HTML"
+    ],
+    "preferred_skills": [
+      "Playwright",
+      "Storybook",
+      "TanStack Query"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "frontend-01-05",
+    "category": "frontend",
+    "is_synthetic": true,
+    "title": "Frontend React Engineer Intern",
+    "company": "Junivale Systems",
+    "description": "The team supports specialty retail inventory. Optimize render paths and measure interaction latency on lower-end devices. Build accessible forms and list views backed by paginated API data. Work on a scoped project with weekly mentor reviews.",
+    "location": "Toronto, Canada",
+    "work_mode": "hybrid",
+    "employment_type": "internship",
+    "required_skills": [
+      "React",
+      "TypeScript",
+      "CSS",
+      "HTML"
+    ],
+    "preferred_skills": [
+      "TanStack Query",
+      "Playwright"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "frontend-02-01",
+    "category": "frontend",
+    "is_synthetic": true,
+    "title": "Junior Design Systems Developer",
+    "company": "Kestrelmoss Technologies",
+    "description": "The team supports facilities and asset maintenance. Extend visual regression coverage for theme and density variants. Implement primitives for layouts and form controls with consistent state behavior. Pair with an experienced teammate and own a small improvement.",
+    "location": "Delhi NCR, India",
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "React",
+      "TypeScript",
+      "CSS",
+      "Storybook"
+    ],
+    "preferred_skills": [
+      "WCAG",
+      "Playwright"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "frontend-02-02",
+    "category": "frontend",
+    "is_synthetic": true,
+    "title": "Design Systems Developer",
+    "company": "Rillcoral Analytics",
+    "description": "Help product teams migrate from inconsistent one-off components. The team supports property operations and tenant support. Extend visual regression coverage for theme and density variants. Own delivery from initial requirements through rollout and handoff.",
+    "location": "Hyderabad, India",
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "React",
+      "TypeScript",
+      "CSS",
+      "Storybook"
+    ],
+    "preferred_skills": [
+      "Playwright",
+      "Figma",
+      "WCAG"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "frontend-02-03",
+    "category": "frontend",
+    "is_synthetic": true,
+    "title": "Senior Design Systems Developer",
+    "company": "Driftmora Software",
+    "description": "The team supports site maintenance scheduling. Implement primitives for layouts and form controls with consistent state behavior. Extend visual regression coverage for theme and density variants. Set technical direction for the work and mentor less experienced teammates.",
+    "location": "Pune, India",
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "React",
+      "TypeScript",
+      "CSS",
+      "Storybook"
+    ],
+    "preferred_skills": [
+      "Figma",
+      "WCAG"
+    ],
+    "is_active": false
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "frontend-02-04",
+    "category": "frontend",
+    "is_synthetic": true,
+    "title": "Design Systems Developer",
+    "company": "Quivermint Digital",
+    "description": "Implement primitives for layouts and form controls with consistent state behavior. The team supports municipal service requests. Help product teams migrate from inconsistent one-off components. Agree on a scoped deliverable and leave clear handoff notes.",
+    "location": "Hyderabad, India",
+    "work_mode": "onsite",
+    "employment_type": "contract",
+    "required_skills": [
+      "React",
+      "TypeScript",
+      "CSS",
+      "Storybook"
+    ],
+    "preferred_skills": [
+      "WCAG",
+      "Playwright",
+      "Figma"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "frontend-02-05",
+    "category": "frontend",
+    "is_synthetic": true,
+    "title": "Design Systems Developer Intern",
+    "company": "Avenquill Systems",
+    "description": "The team supports regional freight planning. Extend visual regression coverage for theme and density variants. Help product teams migrate from inconsistent one-off components. Work on a scoped project with weekly mentor reviews.",
+    "location": "Delhi NCR, India",
+    "work_mode": "onsite",
+    "employment_type": "internship",
+    "required_skills": [
+      "React",
+      "TypeScript",
+      "CSS",
+      "Storybook"
+    ],
+    "preferred_skills": [
+      "Figma",
+      "WCAG"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "frontend-03-01",
+    "category": "frontend",
+    "is_synthetic": true,
+    "title": "Junior Next.js Frontend Developer",
+    "company": "Junivale Systems",
+    "description": "The team supports specialty retail inventory. Reduce duplicate data requests during page transitions on slow networks. Measure page speed and prioritize fixes that improve the most visited views. Pair with an experienced teammate and own a small improvement.",
+    "location": "Chennai, India",
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "CSS"
+    ],
+    "preferred_skills": [
+      "Tailwind CSS",
+      "Playwright"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "frontend-03-02",
+    "category": "frontend",
+    "is_synthetic": true,
+    "title": "Next.js Frontend Developer",
+    "company": "Thistlevault Technologies",
+    "description": "Build data-backed pages with clear server rendering and client hydration boundaries. The team supports factory quality and reporting. Reduce duplicate data requests during page transitions on slow networks. Own delivery from initial requirements through rollout and handoff.",
+    "location": "Mumbai, India",
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "CSS"
+    ],
+    "preferred_skills": [
+      "Tailwind CSS",
+      "Web Vitals",
+      "Playwright"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "frontend-03-03",
+    "category": "frontend",
+    "is_synthetic": true,
+    "title": "Senior Next.js Frontend Developer",
+    "company": "Orchardquill Works",
+    "description": "The team supports equipment servicing and dispatch. Reduce duplicate data requests during page transitions on slow networks. Build data-backed pages with clear server rendering and client hydration boundaries. Set technical direction for the work and mentor less experienced teammates.",
+    "location": "Delhi NCR, India",
+    "work_mode": "hybrid",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "CSS"
+    ],
+    "preferred_skills": [
+      "Web Vitals",
+      "Tailwind CSS"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "frontend-03-04",
+    "category": "frontend",
+    "is_synthetic": true,
+    "title": "Next.js Frontend Developer",
+    "company": "Nectarmere Products",
+    "description": "Measure page speed and prioritize fixes that improve the most visited views. The team supports distributed fulfillment operations. Reduce duplicate data requests during page transitions on slow networks. Agree on a scoped deliverable and leave clear handoff notes.",
+    "location": "Pune, India",
+    "work_mode": "onsite",
+    "employment_type": "contract",
+    "required_skills": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "CSS"
+    ],
+    "preferred_skills": [
+      "Playwright",
+      "Tailwind CSS",
+      "Web Vitals"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "frontend-03-05",
+    "category": "frontend",
+    "is_synthetic": true,
+    "title": "Next.js Frontend Developer Intern",
+    "company": "Driftmora Software",
+    "description": "The team supports site maintenance scheduling. Measure page speed and prioritize fixes that improve the most visited views. Build data-backed pages with clear server rendering and client hydration boundaries. Work on a scoped project with weekly mentor reviews.",
+    "location": "Mumbai, India",
+    "work_mode": "hybrid",
+    "employment_type": "internship",
+    "required_skills": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "CSS"
+    ],
+    "preferred_skills": [
+      "Tailwind CSS",
+      "Playwright"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "frontend-04-01",
+    "category": "frontend",
+    "is_synthetic": true,
+    "title": "Junior Data Visualization Frontend Engineer",
+    "company": "Larkcinder Software",
+    "description": "The team supports invoice and procurement operations. Handle dense series with appropriate aggregation and accessible tabular alternatives. Build interactive charts that preserve readable labels at dashboard sizes. Pair with an experienced teammate and own a small improvement.",
+    "location": null,
+    "work_mode": "onsite",
+    "employment_type": "full-time",
+    "required_skills": [
+      "D3.js",
+      "TypeScript",
+      "SVG",
+      "React"
+    ],
+    "preferred_skills": [
+      "Playwright",
+      "Web Accessibility"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "frontend-04-02",
+    "category": "frontend",
+    "is_synthetic": true,
+    "title": "Data Visualization Frontend Engineer",
+    "company": "Elmquartz Analytics",
+    "description": "Handle dense series with appropriate aggregation and accessible tabular alternatives. The team supports merchandising and replenishment. Test chart behavior for missing values, date boundaries, and keyboard users. Own delivery from initial requirements through rollout and handoff.",
+    "location": "Chennai, India",
+    "work_mode": "onsite",
+    "employment_type": "full-time",
+    "required_skills": [
+      "D3.js",
+      "TypeScript",
+      "SVG",
+      "React"
+    ],
+    "preferred_skills": [
+      "Playwright",
+      "Canvas",
+      "Web Accessibility"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "frontend-04-03",
+    "category": "frontend",
+    "is_synthetic": true,
+    "title": "Senior Data Visualization Frontend Engineer",
+    "company": "Nectarmere Products",
+    "description": "The team supports distributed fulfillment operations. Test chart behavior for missing values, date boundaries, and keyboard users. Build interactive charts that preserve readable labels at dashboard sizes. Set technical direction for the work and mentor less experienced teammates.",
+    "location": "Singapore",
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "D3.js",
+      "TypeScript",
+      "SVG",
+      "React"
+    ],
+    "preferred_skills": [
+      "Canvas",
+      "Web Accessibility"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "frontend-04-04",
+    "category": "frontend",
+    "is_synthetic": true,
+    "title": "Data Visualization Frontend Engineer",
+    "company": "Thistlevault Technologies",
+    "description": "Test chart behavior for missing values, date boundaries, and keyboard users. The team supports factory quality and reporting. Handle dense series with appropriate aggregation and accessible tabular alternatives. Agree on a scoped deliverable and leave clear handoff notes.",
+    "location": "Mumbai, India",
+    "work_mode": "hybrid",
+    "employment_type": "contract",
+    "required_skills": [
+      "D3.js",
+      "TypeScript",
+      "SVG",
+      "React"
+    ],
+    "preferred_skills": [
+      "Canvas",
+      "Playwright",
+      "Web Accessibility"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "frontend-04-05",
+    "category": "frontend",
+    "is_synthetic": true,
+    "title": "Data Visualization Frontend Engineer Intern",
+    "company": "Hushmarsh Data Works",
+    "description": "The team supports supplier onboarding. Build interactive charts that preserve readable labels at dashboard sizes. Handle dense series with appropriate aggregation and accessible tabular alternatives. Work on a scoped project with weekly mentor reviews.",
+    "location": "Delhi NCR, India",
+    "work_mode": "hybrid",
+    "employment_type": "internship",
+    "required_skills": [
+      "D3.js",
+      "TypeScript",
+      "SVG",
+      "React"
+    ],
+    "preferred_skills": [
+      "Web Accessibility",
+      "Canvas"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "frontend-05-01",
+    "category": "frontend",
+    "is_synthetic": true,
+    "title": "Junior Web Accessibility Engineer",
+    "company": "Cilverbay Signal Works",
+    "description": "The team supports energy usage reporting. Audit key journeys with screen readers and document reproducible findings. Fix invalid focus order and missing context on dynamically updated controls. Pair with an experienced teammate and own a small improvement.",
+    "location": "London, United Kingdom",
+    "work_mode": "hybrid",
+    "employment_type": "full-time",
+    "required_skills": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "WCAG"
+    ],
+    "preferred_skills": [
+      "Playwright",
+      "ARIA"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "frontend-05-02",
+    "category": "frontend",
+    "is_synthetic": true,
+    "title": "Web Accessibility Engineer",
+    "company": "Elmquartz Analytics",
+    "description": "Add accessibility checks to CI and distinguish manual review from automated coverage. The team supports merchandising and replenishment. Fix invalid focus order and missing context on dynamically updated controls. Own delivery from initial requirements through rollout and handoff.",
+    "location": "Berlin, Germany",
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "WCAG"
+    ],
+    "preferred_skills": [
+      "React",
+      "ARIA",
+      "Playwright"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "frontend-05-03",
+    "category": "frontend",
+    "is_synthetic": true,
+    "title": "Senior Web Accessibility Engineer",
+    "company": "Hushmarsh Data Works",
+    "description": "The team supports supplier onboarding. Audit key journeys with screen readers and document reproducible findings. Add accessibility checks to CI and distinguish manual review from automated coverage. Set technical direction for the work and mentor less experienced teammates.",
+    "location": null,
+    "work_mode": "onsite",
+    "employment_type": "full-time",
+    "required_skills": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "WCAG"
+    ],
+    "preferred_skills": [
+      "Playwright",
+      "React"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "frontend-05-04",
+    "category": "frontend",
+    "is_synthetic": true,
+    "title": "Web Accessibility Engineer",
+    "company": "Orchardquill Works",
+    "description": "Add accessibility checks to CI and distinguish manual review from automated coverage. The team supports equipment servicing and dispatch. Audit key journeys with screen readers and document reproducible findings. Agree on a scoped deliverable and leave clear handoff notes.",
+    "location": "Mumbai, India",
+    "work_mode": "remote",
+    "employment_type": "contract",
+    "required_skills": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "WCAG"
+    ],
+    "preferred_skills": [
+      "React",
+      "Playwright",
+      "ARIA"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "frontend-05-05",
+    "category": "frontend",
+    "is_synthetic": true,
+    "title": "Web Accessibility Engineer Intern",
+    "company": "Driftmora Software",
+    "description": "The team supports site maintenance scheduling. Fix invalid focus order and missing context on dynamically updated controls. Audit key journeys with screen readers and document reproducible findings. Work on a scoped project with weekly mentor reviews.",
+    "location": null,
+    "work_mode": "hybrid",
+    "employment_type": "internship",
+    "required_skills": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "WCAG"
+    ],
+    "preferred_skills": [
+      "React",
+      "Playwright"
+    ],
+    "is_active": false
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "software-internships-01-01",
+    "category": "software-internships",
+    "is_synthetic": true,
+    "title": "Software Engineering Intern",
+    "company": "Kestrelmoss Technologies",
+    "description": "The team supports facilities and asset maintenance. Pair with a mentor to investigate a bug and document how to reproduce it. Deliver a small API feature and add tests for invalid and successful requests. Work on a scoped project with weekly mentor reviews.",
+    "location": "Chennai, India",
+    "work_mode": "onsite",
+    "employment_type": null,
+    "required_skills": [
+      "Python",
+      "Git",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "pytest",
+      "FastAPI"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "software-internships-01-02",
+    "category": "software-internships",
+    "is_synthetic": true,
+    "title": "Software Engineering Intern",
+    "company": "Fennelroost Networks",
+    "description": "Review existing scripts and automate a repetitive development task. The team supports customer messaging and account workflows. Deliver a small API feature and add tests for invalid and successful requests. Work on a scoped project with weekly mentor reviews.",
+    "location": "Bengaluru, India",
+    "work_mode": "hybrid",
+    "employment_type": "internship",
+    "required_skills": [
+      "Python",
+      "Git",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "pytest",
+      "Docker",
+      "FastAPI"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "software-internships-01-03",
+    "category": "software-internships",
+    "is_synthetic": true,
+    "title": "Software Engineering Intern",
+    "company": "Rillcoral Analytics",
+    "description": "The team supports property operations and tenant support. Deliver a small API feature and add tests for invalid and successful requests. Pair with a mentor to investigate a bug and document how to reproduce it. Work on a scoped project with weekly mentor reviews.",
+    "location": "Delhi NCR, India",
+    "work_mode": "remote",
+    "employment_type": "internship",
+    "required_skills": [
+      "Python",
+      "Git",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "Docker",
+      "pytest"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "software-internships-01-04",
+    "category": "software-internships",
+    "is_synthetic": true,
+    "title": "Software Engineering Intern",
+    "company": "Glimmercairn Digital",
+    "description": "Review existing scripts and automate a repetitive development task. The team supports regional transit operations. Pair with a mentor to investigate a bug and document how to reproduce it. Work on a scoped project with weekly mentor reviews.",
+    "location": "Delhi NCR, India",
+    "work_mode": "remote",
+    "employment_type": "internship",
+    "required_skills": [
+      "Python",
+      "Git",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "FastAPI",
+      "Docker",
+      "pytest"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "software-internships-01-05",
+    "category": "software-internships",
+    "is_synthetic": true,
+    "title": "Software Engineering Intern",
+    "company": "Hushmarsh Data Works",
+    "description": "The team supports supplier onboarding. Pair with a mentor to investigate a bug and document how to reproduce it. Review existing scripts and automate a repetitive development task. Work on a scoped project with weekly mentor reviews.",
+    "location": "Toronto, Canada",
+    "work_mode": "remote",
+    "employment_type": "internship",
+    "required_skills": [
+      "Python",
+      "Git",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "Docker",
+      "pytest"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "software-internships-02-01",
+    "category": "software-internships",
+    "is_synthetic": true,
+    "title": "Backend Engineering Intern",
+    "company": "Quivermint Digital",
+    "description": "The team supports municipal service requests. Write a short runbook for running and debugging a service locally. Implement an internal endpoint and review its response schema with an engineer. Work on a scoped project with weekly mentor reviews.",
+    "location": "Mumbai, India",
+    "work_mode": "onsite",
+    "employment_type": "internship",
+    "required_skills": [
+      "Python",
+      "HTTP",
+      "Git"
+    ],
+    "preferred_skills": [
+      "FastAPI",
+      "PostgreSQL"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "software-internships-02-02",
+    "category": "software-internships",
+    "is_synthetic": true,
+    "title": "Backend Engineering Intern",
+    "company": "Fennelroost Networks",
+    "description": "Add regression tests for unexpected values returned from the database. The team supports customer messaging and account workflows. Write a short runbook for running and debugging a service locally. Work on a scoped project with weekly mentor reviews.",
+    "location": "Hyderabad, India",
+    "work_mode": "onsite",
+    "employment_type": "internship",
+    "required_skills": [
+      "Python",
+      "HTTP",
+      "Git"
+    ],
+    "preferred_skills": [
+      "FastAPI",
+      "pytest",
+      "PostgreSQL"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "software-internships-02-03",
+    "category": "software-internships",
+    "is_synthetic": true,
+    "title": "Backend Engineering Intern",
+    "company": "Mallowrift Labs",
+    "description": "The team supports metering and demand forecasting. Write a short runbook for running and debugging a service locally. Add regression tests for unexpected values returned from the database. Work on a scoped project with weekly mentor reviews.",
+    "location": "Bengaluru, India",
+    "work_mode": "onsite",
+    "employment_type": "internship",
+    "required_skills": [
+      "Python",
+      "HTTP",
+      "Git"
+    ],
+    "preferred_skills": [
+      "pytest",
+      "FastAPI"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "software-internships-02-04",
+    "category": "software-internships",
+    "is_synthetic": true,
+    "title": "Backend Engineering Intern",
+    "company": "Junivale Systems",
+    "description": "Implement an internal endpoint and review its response schema with an engineer. The team supports specialty retail inventory. Add regression tests for unexpected values returned from the database. Work on a scoped project with weekly mentor reviews.",
+    "location": "Pune, India",
+    "work_mode": "remote",
+    "employment_type": "internship",
+    "required_skills": [
+      "Python",
+      "HTTP",
+      "Git"
+    ],
+    "preferred_skills": [
+      "PostgreSQL",
+      "pytest",
+      "FastAPI"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "software-internships-02-05",
+    "category": "software-internships",
+    "is_synthetic": true,
+    "title": "Backend Engineering Intern",
+    "company": "Orchardquill Works",
+    "description": "The team supports equipment servicing and dispatch. Implement an internal endpoint and review its response schema with an engineer. Write a short runbook for running and debugging a service locally. Work on a scoped project with weekly mentor reviews.",
+    "location": "Toronto, Canada",
+    "work_mode": "hybrid",
+    "employment_type": "internship",
+    "required_skills": [
+      "Python",
+      "HTTP",
+      "Git"
+    ],
+    "preferred_skills": [
+      "PostgreSQL",
+      "pytest"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "software-internships-03-01",
+    "category": "software-internships",
+    "is_synthetic": true,
+    "title": "Software Test Engineering Intern",
+    "company": "Praxwillow Systems",
+    "description": "The team supports subscription billing. Group recurring CI failures and present a short plan for reducing them. Reduce flaky checks by replacing unbounded sleeps with observable conditions. Work on a scoped project with weekly mentor reviews.",
+    "location": "Hyderabad, India",
+    "work_mode": "onsite",
+    "employment_type": "internship",
+    "required_skills": [
+      "Python",
+      "pytest",
+      "Git"
+    ],
+    "preferred_skills": [
+      "Playwright",
+      "HTTP"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "software-internships-03-02",
+    "category": "software-internships",
+    "is_synthetic": true,
+    "title": "Software Test Engineering Intern",
+    "company": "Junivale Systems",
+    "description": "Add automated tests for an onboarding workflow and its common failure states. The team supports specialty retail inventory. Reduce flaky checks by replacing unbounded sleeps with observable conditions. Work on a scoped project with weekly mentor reviews.",
+    "location": "Hyderabad, India",
+    "work_mode": "remote",
+    "employment_type": "internship",
+    "required_skills": [
+      "Python",
+      "pytest",
+      "Git"
+    ],
+    "preferred_skills": [
+      "Playwright",
+      "HTTP",
+      "GitHub Actions"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "software-internships-03-03",
+    "category": "software-internships",
+    "is_synthetic": true,
+    "title": "Software Test Engineering Intern",
+    "company": "Quivermint Digital",
+    "description": "The team supports municipal service requests. Reduce flaky checks by replacing unbounded sleeps with observable conditions. Group recurring CI failures and present a short plan for reducing them. Work on a scoped project with weekly mentor reviews.",
+    "location": "Mumbai, India",
+    "work_mode": "onsite",
+    "employment_type": "internship",
+    "required_skills": [
+      "Python",
+      "pytest",
+      "Git"
+    ],
+    "preferred_skills": [
+      "HTTP",
+      "Playwright"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "software-internships-03-04",
+    "category": "software-internships",
+    "is_synthetic": true,
+    "title": "Software Test Engineering Intern",
+    "company": "Hushmarsh Data Works",
+    "description": "Group recurring CI failures and present a short plan for reducing them. The team supports supplier onboarding. Add automated tests for an onboarding workflow and its common failure states. Work on a scoped project with weekly mentor reviews.",
+    "location": "Mumbai, India",
+    "work_mode": "onsite",
+    "employment_type": "internship",
+    "required_skills": [
+      "Python",
+      "pytest",
+      "Git"
+    ],
+    "preferred_skills": [
+      "GitHub Actions",
+      "Playwright",
+      "HTTP"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "software-internships-03-05",
+    "category": "software-internships",
+    "is_synthetic": true,
+    "title": "Software Test Engineering Intern",
+    "company": "Bramblevane Labs",
+    "description": "The team supports document review for equipment leasing. Reduce flaky checks by replacing unbounded sleeps with observable conditions. Add automated tests for an onboarding workflow and its common failure states. Work on a scoped project with weekly mentor reviews.",
+    "location": "Mumbai, India",
+    "work_mode": "hybrid",
+    "employment_type": "internship",
+    "required_skills": [
+      "Python",
+      "pytest",
+      "Git"
+    ],
+    "preferred_skills": [
+      "HTTP",
+      "Playwright"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "software-internships-04-01",
+    "category": "software-internships",
+    "is_synthetic": true,
+    "title": "Developer Tools Intern",
+    "company": "Hushmarsh Data Works",
+    "description": "The team supports supplier onboarding. Measure a slow development workflow and propose a focused improvement. Improve local setup by validating common configuration errors early. Work on a scoped project with weekly mentor reviews.",
+    "location": "Mumbai, India",
+    "work_mode": "hybrid",
+    "employment_type": "internship",
+    "required_skills": [
+      "Python",
+      "Git",
+      "Bash"
+    ],
+    "preferred_skills": [
+      "Linux",
+      "GitHub Actions"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "software-internships-04-02",
+    "category": "software-internships",
+    "is_synthetic": true,
+    "title": "Developer Tools Intern",
+    "company": "Bramblevane Labs",
+    "description": "Pair with maintainers to add tests for a small command-line tool. The team supports document review for equipment leasing. Improve local setup by validating common configuration errors early. Work on a scoped project with weekly mentor reviews.",
+    "location": "London, United Kingdom",
+    "work_mode": "onsite",
+    "employment_type": "internship",
+    "required_skills": [
+      "Python",
+      "Git",
+      "Bash"
+    ],
+    "preferred_skills": [
+      "Docker",
+      "GitHub Actions",
+      "Linux"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "software-internships-04-03",
+    "category": "software-internships",
+    "is_synthetic": true,
+    "title": "Developer Tools Intern",
+    "company": "Larkcinder Software",
+    "description": "The team supports invoice and procurement operations. Improve local setup by validating common configuration errors early. Pair with maintainers to add tests for a small command-line tool. Work on a scoped project with weekly mentor reviews.",
+    "location": "Mumbai, India",
+    "work_mode": "onsite",
+    "employment_type": "internship",
+    "required_skills": [
+      "Python",
+      "Git",
+      "Bash"
+    ],
+    "preferred_skills": [
+      "GitHub Actions",
+      "Linux"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "software-internships-04-04",
+    "category": "software-internships",
+    "is_synthetic": true,
+    "title": "Developer Tools Intern",
+    "company": "Driftmora Software",
+    "description": "Measure a slow development workflow and propose a focused improvement. The team supports site maintenance scheduling. Pair with maintainers to add tests for a small command-line tool. Work on a scoped project with weekly mentor reviews.",
+    "location": null,
+    "work_mode": "remote",
+    "employment_type": "internship",
+    "required_skills": [
+      "Python",
+      "Git",
+      "Bash"
+    ],
+    "preferred_skills": [
+      "Linux",
+      "GitHub Actions",
+      "Docker"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "software-internships-04-05",
+    "category": "software-internships",
+    "is_synthetic": true,
+    "title": "Developer Tools Intern",
+    "company": "Junivale Systems",
+    "description": "The team supports specialty retail inventory. Improve local setup by validating common configuration errors early. Measure a slow development workflow and propose a focused improvement. Work on a scoped project with weekly mentor reviews.",
+    "location": "Delhi NCR, India",
+    "work_mode": "remote",
+    "employment_type": "internship",
+    "required_skills": [
+      "Python",
+      "Git",
+      "Bash"
+    ],
+    "preferred_skills": [
+      "GitHub Actions",
+      "Linux"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "software-internships-05-01",
+    "category": "software-internships",
+    "is_synthetic": true,
+    "title": "Web Engineering Intern",
+    "company": "Hushmarsh Data Works",
+    "description": "The team supports supplier onboarding. Implement a responsive page and review its states with a designer. Document visual changes and incorporate feedback from a code review. Work on a scoped project with weekly mentor reviews.",
+    "location": "Pune, India",
+    "work_mode": "remote",
+    "employment_type": "internship",
+    "required_skills": [
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Git"
+    ],
+    "preferred_skills": [
+      "Playwright",
+      "TypeScript"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "software-internships-05-02",
+    "category": "software-internships",
+    "is_synthetic": true,
+    "title": "Web Engineering Intern",
+    "company": "Thistlevault Technologies",
+    "description": "Test navigation and validation with keyboard-only input. The team supports factory quality and reporting. Document visual changes and incorporate feedback from a code review. Work on a scoped project with weekly mentor reviews.",
+    "location": "Pune, India",
+    "work_mode": "remote",
+    "employment_type": "internship",
+    "required_skills": [
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Git"
+    ],
+    "preferred_skills": [
+      "React",
+      "TypeScript",
+      "Playwright"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "software-internships-05-03",
+    "category": "software-internships",
+    "is_synthetic": true,
+    "title": "Web Engineering Intern",
+    "company": "Nectarmere Products",
+    "description": "The team supports distributed fulfillment operations. Implement a responsive page and review its states with a designer. Test navigation and validation with keyboard-only input. Work on a scoped project with weekly mentor reviews.",
+    "location": "Mumbai, India",
+    "work_mode": "remote",
+    "employment_type": "internship",
+    "required_skills": [
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Git"
+    ],
+    "preferred_skills": [
+      "TypeScript",
+      "Playwright"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "software-internships-05-04",
+    "category": "software-internships",
+    "is_synthetic": true,
+    "title": "Web Engineering Intern",
+    "company": "Mallowrift Labs",
+    "description": "Document visual changes and incorporate feedback from a code review. The team supports metering and demand forecasting. Test navigation and validation with keyboard-only input. Work on a scoped project with weekly mentor reviews.",
+    "location": "Pune, India",
+    "work_mode": "hybrid",
+    "employment_type": "internship",
+    "required_skills": [
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Git"
+    ],
+    "preferred_skills": [
+      "Playwright",
+      "TypeScript",
+      "React"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "software-internships-05-05",
+    "category": "software-internships",
+    "is_synthetic": true,
+    "title": "Web Engineering Intern",
+    "company": "Driftmora Software",
+    "description": "The team supports site maintenance scheduling. Document visual changes and incorporate feedback from a code review. Implement a responsive page and review its states with a designer. Work on a scoped project with weekly mentor reviews.",
+    "location": "Hyderabad, India",
+    "work_mode": "hybrid",
+    "employment_type": "internship",
+    "required_skills": [
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Git"
+    ],
+    "preferred_skills": [
+      "Playwright",
+      "TypeScript"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "other-01-01",
+    "category": "other",
+    "is_synthetic": true,
+    "title": "Junior Supply Chain Coordinator",
+    "company": "Orchardquill Works",
+    "description": "The team supports equipment servicing and dispatch. Summarize stockout patterns and flag products that need replenishment. Reconcile inventory discrepancies with warehouse and purchasing teams. Pair with an experienced teammate and own a small improvement.",
+    "location": "Bengaluru, India",
+    "work_mode": "onsite",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Excel",
+      "Inventory Planning",
+      "Vendor Communication"
+    ],
+    "preferred_skills": [
+      "ERP",
+      "Forecasting"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "other-01-02",
+    "category": "other",
+    "is_synthetic": true,
+    "title": "Supply Chain Coordinator",
+    "company": "Ivoryfen Computing",
+    "description": "Summarize stockout patterns and flag products that need replenishment. The team supports warehouse exception handling. Track inbound orders and communicate changes in supplier delivery dates. Own delivery from initial requirements through rollout and handoff.",
+    "location": "Bengaluru, India",
+    "work_mode": null,
+    "employment_type": "full-time",
+    "required_skills": [
+      "Excel",
+      "Inventory Planning",
+      "Vendor Communication"
+    ],
+    "preferred_skills": [
+      "Purchase Orders",
+      "Forecasting",
+      "ERP"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "other-01-03",
+    "category": "other",
+    "is_synthetic": true,
+    "title": "Senior Supply Chain Coordinator",
+    "company": "Praxwillow Systems",
+    "description": "The team supports subscription billing. Track inbound orders and communicate changes in supplier delivery dates. Reconcile inventory discrepancies with warehouse and purchasing teams. Set technical direction for the work and mentor less experienced teammates.",
+    "location": "Mumbai, India",
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Excel",
+      "Inventory Planning",
+      "Vendor Communication"
+    ],
+    "preferred_skills": [
+      "Purchase Orders",
+      "ERP"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "other-01-04",
+    "category": "other",
+    "is_synthetic": true,
+    "title": "Supply Chain Coordinator",
+    "company": "Larkcinder Software",
+    "description": "Reconcile inventory discrepancies with warehouse and purchasing teams. The team supports invoice and procurement operations. Summarize stockout patterns and flag products that need replenishment. Agree on a scoped deliverable and leave clear handoff notes.",
+    "location": "Delhi NCR, India",
+    "work_mode": "hybrid",
+    "employment_type": "contract",
+    "required_skills": [
+      "Excel",
+      "Inventory Planning",
+      "Vendor Communication"
+    ],
+    "preferred_skills": [
+      "Forecasting",
+      "ERP",
+      "Purchase Orders"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "other-01-05",
+    "category": "other",
+    "is_synthetic": true,
+    "title": "Supply Chain Coordinator Intern",
+    "company": "Thistlevault Technologies",
+    "description": "The team supports factory quality and reporting. Reconcile inventory discrepancies with warehouse and purchasing teams. Track inbound orders and communicate changes in supplier delivery dates. Work on a scoped project with weekly mentor reviews.",
+    "location": "London, United Kingdom",
+    "work_mode": "remote",
+    "employment_type": "internship",
+    "required_skills": [
+      "Excel",
+      "Inventory Planning",
+      "Vendor Communication"
+    ],
+    "preferred_skills": [
+      "Forecasting",
+      "ERP"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "other-02-01",
+    "category": "other",
+    "is_synthetic": true,
+    "title": "Junior B2B Account Manager",
+    "company": "Driftmora Software",
+    "description": "The team supports site maintenance scheduling. Maintain an account plan and coordinate quarterly reviews with customers. Track renewal risks and follow up on unresolved customer issues. Pair with an experienced teammate and own a small improvement.",
+    "location": "Chennai, India",
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "CRM",
+      "Account Management",
+      "Negotiation"
+    ],
+    "preferred_skills": [
+      "Presentations",
+      "Sales Forecasting"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "other-02-02",
+    "category": "other",
+    "is_synthetic": true,
+    "title": "B2B Account Manager",
+    "company": "Glimmercairn Digital",
+    "description": "Maintain an account plan and coordinate quarterly reviews with customers. The team supports regional transit operations. Prepare proposals and coordinate internal approvals for contract changes. Own delivery from initial requirements through rollout and handoff.",
+    "location": "London, United Kingdom",
+    "work_mode": "hybrid",
+    "employment_type": "full-time",
+    "required_skills": [
+      "CRM",
+      "Account Management",
+      "Negotiation"
+    ],
+    "preferred_skills": [
+      "Sales Forecasting",
+      "Presentations",
+      "Customer Success"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "other-02-03",
+    "category": "other",
+    "is_synthetic": true,
+    "title": "Senior B2B Account Manager",
+    "company": "Kestrelmoss Technologies",
+    "description": "The team supports facilities and asset maintenance. Track renewal risks and follow up on unresolved customer issues. Prepare proposals and coordinate internal approvals for contract changes. Set technical direction for the work and mentor less experienced teammates.",
+    "location": "London, United Kingdom",
+    "work_mode": "onsite",
+    "employment_type": "full-time",
+    "required_skills": [
+      "CRM",
+      "Account Management",
+      "Negotiation"
+    ],
+    "preferred_skills": [
+      "Customer Success",
+      "Presentations"
+    ],
+    "is_active": false
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "other-02-04",
+    "category": "other",
+    "is_synthetic": true,
+    "title": "B2B Account Manager",
+    "company": "Avenquill Systems",
+    "description": "Prepare proposals and coordinate internal approvals for contract changes. The team supports regional freight planning. Track renewal risks and follow up on unresolved customer issues. Agree on a scoped deliverable and leave clear handoff notes.",
+    "location": null,
+    "work_mode": "remote",
+    "employment_type": "contract",
+    "required_skills": [
+      "CRM",
+      "Account Management",
+      "Negotiation"
+    ],
+    "preferred_skills": [
+      "Customer Success",
+      "Sales Forecasting",
+      "Presentations"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "other-02-05",
+    "category": "other",
+    "is_synthetic": true,
+    "title": "B2B Account Manager Intern",
+    "company": "Rillcoral Analytics",
+    "description": "The team supports property operations and tenant support. Prepare proposals and coordinate internal approvals for contract changes. Maintain an account plan and coordinate quarterly reviews with customers. Work on a scoped project with weekly mentor reviews.",
+    "location": "Chennai, India",
+    "work_mode": "hybrid",
+    "employment_type": "internship",
+    "required_skills": [
+      "CRM",
+      "Account Management",
+      "Negotiation"
+    ],
+    "preferred_skills": [
+      "Sales Forecasting",
+      "Customer Success"
+    ],
+    "is_active": false
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "other-03-01",
+    "category": "other",
+    "is_synthetic": true,
+    "title": "Junior Content Marketing Specialist",
+    "company": "Ivoryfen Computing",
+    "description": "The team supports warehouse exception handling. Build an editorial calendar from customer interviews and campaign priorities. Write and edit case studies with substantive review from subject-matter experts. Pair with an experienced teammate and own a small improvement.",
+    "location": "Berlin, Germany",
+    "work_mode": "onsite",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Copywriting",
+      "SEO",
+      "Content Strategy"
+    ],
+    "preferred_skills": [
+      "CMS",
+      "Web Analytics"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "other-03-02",
+    "category": "other",
+    "is_synthetic": true,
+    "title": "Content Marketing Specialist",
+    "company": "Junivale Systems",
+    "description": "Compare engagement by distribution channel and refine upcoming topics. The team supports specialty retail inventory. Write and edit case studies with substantive review from subject-matter experts. Own delivery from initial requirements through rollout and handoff.",
+    "location": "Delhi NCR, India",
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Copywriting",
+      "SEO",
+      "Content Strategy"
+    ],
+    "preferred_skills": [
+      "CMS",
+      "Web Analytics",
+      "Email Marketing"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "other-03-03",
+    "category": "other",
+    "is_synthetic": true,
+    "title": "Senior Content Marketing Specialist",
+    "company": "Driftmora Software",
+    "description": "The team supports site maintenance scheduling. Compare engagement by distribution channel and refine upcoming topics. Build an editorial calendar from customer interviews and campaign priorities. Set technical direction for the work and mentor less experienced teammates.",
+    "location": "Pune, India",
+    "work_mode": null,
+    "employment_type": "full-time",
+    "required_skills": [
+      "Copywriting",
+      "SEO",
+      "Content Strategy"
+    ],
+    "preferred_skills": [
+      "CMS",
+      "Web Analytics"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "other-03-04",
+    "category": "other",
+    "is_synthetic": true,
+    "title": "Content Marketing Specialist",
+    "company": "Thistlevault Technologies",
+    "description": "Build an editorial calendar from customer interviews and campaign priorities. The team supports factory quality and reporting. Compare engagement by distribution channel and refine upcoming topics. Agree on a scoped deliverable and leave clear handoff notes.",
+    "location": "Hyderabad, India",
+    "work_mode": "onsite",
+    "employment_type": "contract",
+    "required_skills": [
+      "Copywriting",
+      "SEO",
+      "Content Strategy"
+    ],
+    "preferred_skills": [
+      "Web Analytics",
+      "CMS",
+      "Email Marketing"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "other-03-05",
+    "category": "other",
+    "is_synthetic": true,
+    "title": "Content Marketing Specialist Intern",
+    "company": "Bramblevane Labs",
+    "description": "The team supports document review for equipment leasing. Write and edit case studies with substantive review from subject-matter experts. Build an editorial calendar from customer interviews and campaign priorities. Work on a scoped project with weekly mentor reviews.",
+    "location": "Berlin, Germany",
+    "work_mode": "remote",
+    "employment_type": "internship",
+    "required_skills": [
+      "Copywriting",
+      "SEO",
+      "Content Strategy"
+    ],
+    "preferred_skills": [
+      "CMS",
+      "Email Marketing"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "other-04-01",
+    "category": "other",
+    "is_synthetic": true,
+    "title": "Junior Finance Operations Analyst",
+    "company": "Orchardquill Works",
+    "description": "The team supports equipment servicing and dispatch. Prepare variance explanations during month-end close. Reconcile invoice records and follow up on missing approvals. Pair with an experienced teammate and own a small improvement.",
+    "location": "Berlin, Germany",
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Excel",
+      "Reconciliation",
+      "Financial Reporting"
+    ],
+    "preferred_skills": [
+      "ERP",
+      "Accounts Payable"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "other-04-02",
+    "category": "other",
+    "is_synthetic": true,
+    "title": "Finance Operations Analyst",
+    "company": "Kestrelmoss Technologies",
+    "description": "Prepare variance explanations during month-end close. The team supports facilities and asset maintenance. Document recurring accounting exceptions and coordinate their resolution. Own delivery from initial requirements through rollout and handoff.",
+    "location": "Mumbai, India",
+    "work_mode": "hybrid",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Excel",
+      "Reconciliation",
+      "Financial Reporting"
+    ],
+    "preferred_skills": [
+      "Budgeting",
+      "ERP",
+      "Accounts Payable"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "other-04-03",
+    "category": "other",
+    "is_synthetic": true,
+    "title": "Senior Finance Operations Analyst",
+    "company": "Avenquill Systems",
+    "description": "The team supports regional freight planning. Reconcile invoice records and follow up on missing approvals. Document recurring accounting exceptions and coordinate their resolution. Set technical direction for the work and mentor less experienced teammates.",
+    "location": "Pune, India",
+    "work_mode": "hybrid",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Excel",
+      "Reconciliation",
+      "Financial Reporting"
+    ],
+    "preferred_skills": [
+      "Accounts Payable",
+      "Budgeting"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "other-04-04",
+    "category": "other",
+    "is_synthetic": true,
+    "title": "Finance Operations Analyst",
+    "company": "Thistlevault Technologies",
+    "description": "Reconcile invoice records and follow up on missing approvals. The team supports factory quality and reporting. Prepare variance explanations during month-end close. Agree on a scoped deliverable and leave clear handoff notes.",
+    "location": "Bengaluru, India",
+    "work_mode": "onsite",
+    "employment_type": "contract",
+    "required_skills": [
+      "Excel",
+      "Reconciliation",
+      "Financial Reporting"
+    ],
+    "preferred_skills": [
+      "Accounts Payable",
+      "ERP",
+      "Budgeting"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "other-04-05",
+    "category": "other",
+    "is_synthetic": true,
+    "title": "Finance Operations Analyst Intern",
+    "company": "Praxwillow Systems",
+    "description": "The team supports subscription billing. Document recurring accounting exceptions and coordinate their resolution. Prepare variance explanations during month-end close. Work on a scoped project with weekly mentor reviews.",
+    "location": "London, United Kingdom",
+    "work_mode": "remote",
+    "employment_type": "internship",
+    "required_skills": [
+      "Excel",
+      "Reconciliation",
+      "Financial Reporting"
+    ],
+    "preferred_skills": [
+      "Accounts Payable",
+      "Budgeting"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "other-05-01",
+    "category": "other",
+    "is_synthetic": true,
+    "title": "Junior Facilities Operations Coordinator",
+    "company": "Driftmora Software",
+    "description": "The team supports site maintenance scheduling. Track open facilities requests and communicate timing to affected teams. Review service invoices against completed work orders and escalate discrepancies. Pair with an experienced teammate and own a small improvement.",
+    "location": "Toronto, Canada",
+    "work_mode": "remote",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Scheduling",
+      "Vendor Management",
+      "Work Orders"
+    ],
+    "preferred_skills": [
+      "Excel",
+      "Budgeting"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "other-05-02",
+    "category": "other",
+    "is_synthetic": true,
+    "title": "Facilities Operations Coordinator",
+    "company": "Elmquartz Analytics",
+    "description": "Review service invoices against completed work orders and escalate discrepancies. The team supports merchandising and replenishment. Track open facilities requests and communicate timing to affected teams. Own delivery from initial requirements through rollout and handoff.",
+    "location": null,
+    "work_mode": "hybrid",
+    "employment_type": "full-time",
+    "required_skills": [
+      "Scheduling",
+      "Vendor Management",
+      "Work Orders"
+    ],
+    "preferred_skills": [
+      "Excel",
+      "Budgeting",
+      "Occupational Safety"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "other-05-03",
+    "category": "other",
+    "is_synthetic": true,
+    "title": "Senior Facilities Operations Coordinator",
+    "company": "Kestrelmoss Technologies",
+    "description": "The team supports facilities and asset maintenance. Schedule preventive maintenance and confirm work with service vendors. Track open facilities requests and communicate timing to affected teams. Set technical direction for the work and mentor less experienced teammates.",
+    "location": "Chennai, India",
+    "work_mode": "hybrid",
+    "employment_type": null,
+    "required_skills": [
+      "Scheduling",
+      "Vendor Management",
+      "Work Orders"
+    ],
+    "preferred_skills": [
+      "Budgeting",
+      "Occupational Safety"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "other-05-04",
+    "category": "other",
+    "is_synthetic": true,
+    "title": "Facilities Operations Coordinator",
+    "company": "Fennelroost Networks",
+    "description": "Review service invoices against completed work orders and escalate discrepancies. The team supports customer messaging and account workflows. Schedule preventive maintenance and confirm work with service vendors. Agree on a scoped deliverable and leave clear handoff notes.",
+    "location": "Mumbai, India",
+    "work_mode": "remote",
+    "employment_type": "contract",
+    "required_skills": [
+      "Scheduling",
+      "Vendor Management",
+      "Work Orders"
+    ],
+    "preferred_skills": [
+      "Excel",
+      "Occupational Safety",
+      "Budgeting"
+    ],
+    "is_active": true
+  },
+  {
+    "source": "rolelens-synthetic",
+    "source_job_id": "other-05-05",
+    "category": "other",
+    "is_synthetic": true,
+    "title": "Facilities Operations Coordinator Intern",
+    "company": "Praxwillow Systems",
+    "description": "The team supports subscription billing. Track open facilities requests and communicate timing to affected teams. Schedule preventive maintenance and confirm work with service vendors. Work on a scoped project with weekly mentor reviews.",
+    "location": "Hyderabad, India",
+    "work_mode": "hybrid",
+    "employment_type": "internship",
+    "required_skills": [
+      "Scheduling",
+      "Vendor Management",
+      "Work Orders"
+    ],
+    "preferred_skills": [
+      "Excel",
+      "Budgeting"
+    ],
+    "is_active": true
+  }
+]

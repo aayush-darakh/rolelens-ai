@@ -1,0 +1,1814 @@
+{
+  "version": "rolelens-retrieval-v1",
+  "source": "rolelens-synthetic",
+  "label_status": "provisional",
+  "label_author": "Codex",
+  "review_required": true,
+  "methodology": "Provisional Codex judgments based on inspection of the active catalog titles, responsibilities, required and preferred skills, and employment metadata. Candidate families were reviewed across the catalog before running any benchmark. Unjudged jobs are scored as zero; judgments are not exhaustive and require independent human review.",
+  "queries": [
+    {
+      "id": "python-backend",
+      "query": "Python backend engineering with PostgreSQL and HTTP APIs",
+      "topic": "Python backend",
+      "coverage_gap": null,
+      "judgments": [
+        {
+          "source_job_id": "python-backend-01-01",
+          "grade": 3,
+          "rationale": "Versioned REST endpoints with Python and PostgreSQL."
+        },
+        {
+          "source_job_id": "python-backend-01-02",
+          "grade": 3,
+          "rationale": "Versioned REST endpoints with Python and PostgreSQL."
+        },
+        {
+          "source_job_id": "python-backend-01-04",
+          "grade": 3,
+          "rationale": "Versioned REST endpoints with Python and PostgreSQL."
+        },
+        {
+          "source_job_id": "python-backend-01-05",
+          "grade": 3,
+          "rationale": "Versioned REST endpoints with Python and PostgreSQL."
+        },
+        {
+          "source_job_id": "python-backend-02-01",
+          "grade": 2,
+          "rationale": "Python/PostgreSQL application work, including background tasks and query performance."
+        },
+        {
+          "source_job_id": "python-backend-02-02",
+          "grade": 2,
+          "rationale": "Python/PostgreSQL application work, including background tasks and query performance."
+        },
+        {
+          "source_job_id": "python-backend-02-04",
+          "grade": 2,
+          "rationale": "Python/PostgreSQL application work, including background tasks and query performance."
+        },
+        {
+          "source_job_id": "python-backend-05-01",
+          "grade": 2,
+          "rationale": "Backend reliability and Python/PostgreSQL service investigations."
+        },
+        {
+          "source_job_id": "python-backend-05-02",
+          "grade": 2,
+          "rationale": "Backend reliability and Python/PostgreSQL service investigations."
+        },
+        {
+          "source_job_id": "python-backend-05-03",
+          "grade": 2,
+          "rationale": "Backend reliability and Python/PostgreSQL service investigations."
+        },
+        {
+          "source_job_id": "python-backend-05-04",
+          "grade": 2,
+          "rationale": "Backend reliability and Python/PostgreSQL service investigations."
+        },
+        {
+          "source_job_id": "python-backend-05-05",
+          "grade": 2,
+          "rationale": "Backend reliability and Python/PostgreSQL service investigations."
+        },
+        {
+          "source_job_id": "full-stack-02-02",
+          "grade": 2,
+          "rationale": "Python FastAPI services and integration work, alongside React."
+        },
+        {
+          "source_job_id": "full-stack-02-03",
+          "grade": 2,
+          "rationale": "Python FastAPI services and integration work, alongside React."
+        },
+        {
+          "source_job_id": "full-stack-02-04",
+          "grade": 2,
+          "rationale": "Python FastAPI services and integration work, alongside React."
+        },
+        {
+          "source_job_id": "full-stack-02-05",
+          "grade": 2,
+          "rationale": "Python FastAPI services and integration work, alongside React."
+        },
+        {
+          "source_job_id": "software-internships-02-01",
+          "grade": 2,
+          "rationale": "Internal Python endpoints with PostgreSQL listed as a preferred skill."
+        },
+        {
+          "source_job_id": "software-internships-02-02",
+          "grade": 2,
+          "rationale": "Internal Python endpoints with PostgreSQL listed as a preferred skill."
+        },
+        {
+          "source_job_id": "software-internships-02-04",
+          "grade": 2,
+          "rationale": "Internal Python endpoints with PostgreSQL listed as a preferred skill."
+        },
+        {
+          "source_job_id": "software-internships-02-05",
+          "grade": 2,
+          "rationale": "Internal Python endpoints with PostgreSQL listed as a preferred skill."
+        }
+      ]
+    },
+    {
+      "id": "fastapi-rest",
+      "query": "Build FastAPI REST endpoints with request validation and API contract tests",
+      "topic": "FastAPI and REST",
+      "coverage_gap": null,
+      "judgments": [
+        {
+          "source_job_id": "python-backend-01-01",
+          "grade": 3,
+          "rationale": "FastAPI, versioned REST endpoints and validation integration tests."
+        },
+        {
+          "source_job_id": "python-backend-01-02",
+          "grade": 3,
+          "rationale": "FastAPI, versioned REST endpoints and validation integration tests."
+        },
+        {
+          "source_job_id": "python-backend-01-04",
+          "grade": 3,
+          "rationale": "FastAPI, versioned REST endpoints and validation integration tests."
+        },
+        {
+          "source_job_id": "python-backend-01-05",
+          "grade": 3,
+          "rationale": "FastAPI, versioned REST endpoints and validation integration tests."
+        },
+        {
+          "source_job_id": "full-stack-02-02",
+          "grade": 2,
+          "rationale": "FastAPI is required and endpoint contracts are tested against frontend consumers."
+        },
+        {
+          "source_job_id": "full-stack-02-03",
+          "grade": 2,
+          "rationale": "FastAPI is required and endpoint contracts are tested against frontend consumers."
+        },
+        {
+          "source_job_id": "full-stack-02-04",
+          "grade": 2,
+          "rationale": "FastAPI is required and endpoint contracts are tested against frontend consumers."
+        },
+        {
+          "source_job_id": "full-stack-02-05",
+          "grade": 2,
+          "rationale": "FastAPI is required and endpoint contracts are tested against frontend consumers."
+        },
+        {
+          "source_job_id": "software-internships-02-01",
+          "grade": 2,
+          "rationale": "Internal endpoints and response schema review, with FastAPI preferred."
+        },
+        {
+          "source_job_id": "software-internships-02-02",
+          "grade": 2,
+          "rationale": "Internal endpoints and response schema review, with FastAPI preferred."
+        },
+        {
+          "source_job_id": "software-internships-02-03",
+          "grade": 2,
+          "rationale": "Internal endpoints and response schema review, with FastAPI preferred."
+        },
+        {
+          "source_job_id": "software-internships-02-04",
+          "grade": 2,
+          "rationale": "Internal endpoints and response schema review, with FastAPI preferred."
+        },
+        {
+          "source_job_id": "python-backend-03-02",
+          "grade": 1,
+          "rationale": "Pydantic and OpenAPI are relevant, but responsibilities focus on integrations."
+        },
+        {
+          "source_job_id": "python-backend-03-03",
+          "grade": 1,
+          "rationale": "Pydantic and OpenAPI are relevant, but responsibilities focus on integrations."
+        },
+        {
+          "source_job_id": "python-backend-03-04",
+          "grade": 1,
+          "rationale": "Pydantic and OpenAPI are relevant, but responsibilities focus on integrations."
+        },
+        {
+          "source_job_id": "python-backend-03-05",
+          "grade": 1,
+          "rationale": "Pydantic and OpenAPI are relevant, but responsibilities focus on integrations."
+        }
+      ]
+    },
+    {
+      "id": "django-celery",
+      "query": "Django Celery workers for background jobs",
+      "topic": "Exact skill",
+      "coverage_gap": null,
+      "judgments": [
+        {
+          "source_job_id": "python-backend-02-01",
+          "grade": 3,
+          "rationale": "Django and Celery are required, with explicit retryable background jobs."
+        },
+        {
+          "source_job_id": "python-backend-02-02",
+          "grade": 3,
+          "rationale": "Django and Celery are required, with explicit retryable background jobs."
+        },
+        {
+          "source_job_id": "python-backend-02-04",
+          "grade": 3,
+          "rationale": "Django and Celery are required, with explicit retryable background jobs."
+        },
+        {
+          "source_job_id": "python-backend-03-02",
+          "grade": 1,
+          "rationale": "Webhook retries and reconciliation are related, but the listing lacks Django/Celery."
+        },
+        {
+          "source_job_id": "python-backend-03-03",
+          "grade": 1,
+          "rationale": "Webhook retries and reconciliation are related, but the listing lacks Django/Celery."
+        },
+        {
+          "source_job_id": "python-backend-03-04",
+          "grade": 1,
+          "rationale": "Webhook retries and reconciliation are related, but the listing lacks Django/Celery."
+        },
+        {
+          "source_job_id": "python-backend-03-05",
+          "grade": 1,
+          "rationale": "Webhook retries and reconciliation are related, but the listing lacks Django/Celery."
+        }
+      ]
+    },
+    {
+      "id": "webhook-retries",
+      "query": "Prevent duplicate deliveries and recover events across service boundaries",
+      "topic": "Paraphrase",
+      "coverage_gap": null,
+      "judgments": [
+        {
+          "source_job_id": "python-backend-03-02",
+          "grade": 3,
+          "rationale": "Explicit webhook idempotency, backoff, and reconciliation for failed cross-service events."
+        },
+        {
+          "source_job_id": "python-backend-03-03",
+          "grade": 3,
+          "rationale": "Explicit webhook idempotency, backoff, and reconciliation for failed cross-service events."
+        },
+        {
+          "source_job_id": "python-backend-03-04",
+          "grade": 3,
+          "rationale": "Explicit webhook idempotency, backoff, and reconciliation for failed cross-service events."
+        },
+        {
+          "source_job_id": "python-backend-03-05",
+          "grade": 3,
+          "rationale": "Explicit webhook idempotency, backoff, and reconciliation for failed cross-service events."
+        },
+        {
+          "source_job_id": "python-backend-05-01",
+          "grade": 2,
+          "rationale": "Backend retry policies and troubleshooting downstream dependency failures."
+        },
+        {
+          "source_job_id": "python-backend-05-02",
+          "grade": 2,
+          "rationale": "Backend retry policies and troubleshooting downstream dependency failures."
+        },
+        {
+          "source_job_id": "python-backend-05-03",
+          "grade": 2,
+          "rationale": "Backend retry policies and troubleshooting downstream dependency failures."
+        },
+        {
+          "source_job_id": "python-backend-05-04",
+          "grade": 2,
+          "rationale": "Backend retry policies and troubleshooting downstream dependency failures."
+        },
+        {
+          "source_job_id": "python-backend-05-05",
+          "grade": 2,
+          "rationale": "Backend retry policies and troubleshooting downstream dependency failures."
+        },
+        {
+          "source_job_id": "full-stack-04-01",
+          "grade": 2,
+          "rationale": "Checkout retries expressly avoid double submission, a narrower use of the requested behavior."
+        },
+        {
+          "source_job_id": "full-stack-04-02",
+          "grade": 2,
+          "rationale": "Checkout retries expressly avoid double submission, a narrower use of the requested behavior."
+        },
+        {
+          "source_job_id": "full-stack-04-03",
+          "grade": 2,
+          "rationale": "Checkout retries expressly avoid double submission, a narrower use of the requested behavior."
+        },
+        {
+          "source_job_id": "full-stack-04-04",
+          "grade": 2,
+          "rationale": "Checkout retries expressly avoid double submission, a narrower use of the requested behavior."
+        },
+        {
+          "source_job_id": "full-stack-04-05",
+          "grade": 2,
+          "rationale": "Checkout retries expressly avoid double submission, a narrower use of the requested behavior."
+        }
+      ]
+    },
+    {
+      "id": "react-accessible",
+      "query": "React frontend work on accessible forms and keyboard navigation",
+      "topic": "React and frontend",
+      "coverage_gap": null,
+      "judgments": [
+        {
+          "source_job_id": "frontend-01-01",
+          "grade": 3,
+          "rationale": "React forms and lists, with keyboard navigation and focus restoration duties."
+        },
+        {
+          "source_job_id": "frontend-01-02",
+          "grade": 3,
+          "rationale": "React forms and lists, with keyboard navigation and focus restoration duties."
+        },
+        {
+          "source_job_id": "frontend-01-03",
+          "grade": 3,
+          "rationale": "React forms and lists, with keyboard navigation and focus restoration duties."
+        },
+        {
+          "source_job_id": "frontend-01-04",
+          "grade": 3,
+          "rationale": "React forms and lists, with keyboard navigation and focus restoration duties."
+        },
+        {
+          "source_job_id": "frontend-01-05",
+          "grade": 3,
+          "rationale": "React forms and lists, with keyboard navigation and focus restoration duties."
+        },
+        {
+          "source_job_id": "frontend-02-01",
+          "grade": 2,
+          "rationale": "React and reusable form controls with WCAG listed."
+        },
+        {
+          "source_job_id": "frontend-02-02",
+          "grade": 2,
+          "rationale": "React and reusable form controls with WCAG listed."
+        },
+        {
+          "source_job_id": "frontend-02-04",
+          "grade": 2,
+          "rationale": "React and reusable form controls with WCAG listed."
+        },
+        {
+          "source_job_id": "frontend-02-05",
+          "grade": 2,
+          "rationale": "React and reusable form controls with WCAG listed."
+        },
+        {
+          "source_job_id": "frontend-05-02",
+          "grade": 2,
+          "rationale": "Keyboard and accessibility audits; React is a preferred skill."
+        },
+        {
+          "source_job_id": "frontend-05-03",
+          "grade": 2,
+          "rationale": "Keyboard and accessibility audits; React is a preferred skill."
+        },
+        {
+          "source_job_id": "frontend-05-04",
+          "grade": 2,
+          "rationale": "Keyboard and accessibility audits; React is a preferred skill."
+        },
+        {
+          "source_job_id": "software-internships-05-02",
+          "grade": 1,
+          "rationale": "Responsive web development with React preferred, without clear accessibility duties."
+        },
+        {
+          "source_job_id": "software-internships-05-04",
+          "grade": 1,
+          "rationale": "Responsive web development with React preferred, without clear accessibility duties."
+        }
+      ]
+    },
+    {
+      "id": "next-latency",
+      "query": "Next.js page performance, slow transitions, and duplicate network requests",
+      "topic": "Frontend performance",
+      "coverage_gap": null,
+      "judgments": [
+        {
+          "source_job_id": "frontend-03-01",
+          "grade": 3,
+          "rationale": "Next.js performance, duplicate data requests, and slow navigation are explicit."
+        },
+        {
+          "source_job_id": "frontend-03-02",
+          "grade": 3,
+          "rationale": "Next.js performance, duplicate data requests, and slow navigation are explicit."
+        },
+        {
+          "source_job_id": "frontend-03-03",
+          "grade": 3,
+          "rationale": "Next.js performance, duplicate data requests, and slow navigation are explicit."
+        },
+        {
+          "source_job_id": "frontend-03-04",
+          "grade": 3,
+          "rationale": "Next.js performance, duplicate data requests, and slow navigation are explicit."
+        },
+        {
+          "source_job_id": "frontend-03-05",
+          "grade": 3,
+          "rationale": "Next.js performance, duplicate data requests, and slow navigation are explicit."
+        },
+        {
+          "source_job_id": "full-stack-04-01",
+          "grade": 1,
+          "rationale": "Next.js is required, but the main work is commerce and checkout reliability."
+        },
+        {
+          "source_job_id": "full-stack-04-02",
+          "grade": 1,
+          "rationale": "Next.js is required, but the main work is commerce and checkout reliability."
+        },
+        {
+          "source_job_id": "full-stack-04-03",
+          "grade": 1,
+          "rationale": "Next.js is required, but the main work is commerce and checkout reliability."
+        },
+        {
+          "source_job_id": "full-stack-04-04",
+          "grade": 1,
+          "rationale": "Next.js is required, but the main work is commerce and checkout reliability."
+        },
+        {
+          "source_job_id": "full-stack-04-05",
+          "grade": 1,
+          "rationale": "Next.js is required, but the main work is commerce and checkout reliability."
+        },
+        {
+          "source_job_id": "full-stack-01-01",
+          "grade": 1,
+          "rationale": "Next.js is preferred; account features and state handling dominate."
+        },
+        {
+          "source_job_id": "full-stack-01-02",
+          "grade": 1,
+          "rationale": "Next.js is preferred; account features and state handling dominate."
+        },
+        {
+          "source_job_id": "full-stack-01-04",
+          "grade": 1,
+          "rationale": "Next.js is preferred; account features and state handling dominate."
+        }
+      ]
+    },
+    {
+      "id": "design-system-storybook",
+      "query": "Storybook design system components and visual regression coverage",
+      "topic": "React and frontend",
+      "coverage_gap": null,
+      "judgments": [
+        {
+          "source_job_id": "frontend-02-01",
+          "grade": 3,
+          "rationale": "Storybook design primitives and visual regression testing for variants."
+        },
+        {
+          "source_job_id": "frontend-02-02",
+          "grade": 3,
+          "rationale": "Storybook design primitives and visual regression testing for variants."
+        },
+        {
+          "source_job_id": "frontend-02-04",
+          "grade": 3,
+          "rationale": "Storybook design primitives and visual regression testing for variants."
+        },
+        {
+          "source_job_id": "frontend-02-05",
+          "grade": 3,
+          "rationale": "Storybook design primitives and visual regression testing for variants."
+        },
+        {
+          "source_job_id": "frontend-01-01",
+          "grade": 1,
+          "rationale": "Storybook is preferred, but the primary work involves forms and accessible product screens."
+        },
+        {
+          "source_job_id": "frontend-01-02",
+          "grade": 1,
+          "rationale": "Storybook is preferred, but the primary work involves forms and accessible product screens."
+        },
+        {
+          "source_job_id": "frontend-01-03",
+          "grade": 1,
+          "rationale": "Storybook is preferred, but the primary work involves forms and accessible product screens."
+        },
+        {
+          "source_job_id": "frontend-01-04",
+          "grade": 1,
+          "rationale": "Storybook is preferred, but the primary work involves forms and accessible product screens."
+        },
+        {
+          "source_job_id": "full-stack-03-02",
+          "grade": 1,
+          "rationale": "Storybook is preferred in an operational full-stack role."
+        },
+        {
+          "source_job_id": "full-stack-03-03",
+          "grade": 1,
+          "rationale": "Storybook is preferred in an operational full-stack role."
+        },
+        {
+          "source_job_id": "full-stack-03-04",
+          "grade": 1,
+          "rationale": "Storybook is preferred in an operational full-stack role."
+        }
+      ]
+    },
+    {
+      "id": "visualization",
+      "query": "Build accessible interactive charts for dense time series",
+      "topic": "Paraphrase",
+      "coverage_gap": null,
+      "judgments": [
+        {
+          "source_job_id": "frontend-04-01",
+          "grade": 3,
+          "rationale": "Interactive charts, dense series aggregation, and accessible table alternatives."
+        },
+        {
+          "source_job_id": "frontend-04-02",
+          "grade": 3,
+          "rationale": "Interactive charts, dense series aggregation, and accessible table alternatives."
+        },
+        {
+          "source_job_id": "frontend-04-03",
+          "grade": 3,
+          "rationale": "Interactive charts, dense series aggregation, and accessible table alternatives."
+        },
+        {
+          "source_job_id": "frontend-04-04",
+          "grade": 3,
+          "rationale": "Interactive charts, dense series aggregation, and accessible table alternatives."
+        },
+        {
+          "source_job_id": "frontend-04-05",
+          "grade": 3,
+          "rationale": "Interactive charts, dense series aggregation, and accessible table alternatives."
+        },
+        {
+          "source_job_id": "full-stack-05-01",
+          "grade": 2,
+          "rationale": "D3.js-backed reporting with filters and predictable time ranges."
+        },
+        {
+          "source_job_id": "full-stack-05-02",
+          "grade": 2,
+          "rationale": "D3.js-backed reporting with filters and predictable time ranges."
+        },
+        {
+          "source_job_id": "full-stack-05-03",
+          "grade": 2,
+          "rationale": "D3.js-backed reporting with filters and predictable time ranges."
+        },
+        {
+          "source_job_id": "full-stack-05-04",
+          "grade": 2,
+          "rationale": "D3.js-backed reporting with filters and predictable time ranges."
+        },
+        {
+          "source_job_id": "full-stack-05-05",
+          "grade": 2,
+          "rationale": "D3.js-backed reporting with filters and predictable time ranges."
+        },
+        {
+          "source_job_id": "devops-cloud-03-01",
+          "grade": 1,
+          "rationale": "Monitoring charts are relevant tooling, but the role focuses on SRE."
+        },
+        {
+          "source_job_id": "devops-cloud-03-02",
+          "grade": 1,
+          "rationale": "Monitoring charts are relevant tooling, but the role focuses on SRE."
+        },
+        {
+          "source_job_id": "devops-cloud-03-03",
+          "grade": 1,
+          "rationale": "Monitoring charts are relevant tooling, but the role focuses on SRE."
+        }
+      ]
+    },
+    {
+      "id": "ml-drift",
+      "query": "Train machine learning models and detect feature drift",
+      "topic": "AI and ML",
+      "coverage_gap": null,
+      "judgments": [
+        {
+          "source_job_id": "ai-ml-01-01",
+          "grade": 3,
+          "rationale": "Baseline training pipelines and feature drift or retraining decisions."
+        },
+        {
+          "source_job_id": "ai-ml-01-02",
+          "grade": 3,
+          "rationale": "Baseline training pipelines and feature drift or retraining decisions."
+        },
+        {
+          "source_job_id": "ai-ml-01-03",
+          "grade": 3,
+          "rationale": "Baseline training pipelines and feature drift or retraining decisions."
+        },
+        {
+          "source_job_id": "ai-ml-01-04",
+          "grade": 3,
+          "rationale": "Baseline training pipelines and feature drift or retraining decisions."
+        },
+        {
+          "source_job_id": "ai-ml-01-05",
+          "grade": 3,
+          "rationale": "Baseline training pipelines and feature drift or retraining decisions."
+        },
+        {
+          "source_job_id": "ai-ml-04-01",
+          "grade": 2,
+          "rationale": "MLOps handles model promotion and inference monitoring, adjacent to drift work."
+        },
+        {
+          "source_job_id": "ai-ml-04-02",
+          "grade": 2,
+          "rationale": "MLOps handles model promotion and inference monitoring, adjacent to drift work."
+        },
+        {
+          "source_job_id": "ai-ml-04-03",
+          "grade": 2,
+          "rationale": "MLOps handles model promotion and inference monitoring, adjacent to drift work."
+        },
+        {
+          "source_job_id": "ai-ml-04-04",
+          "grade": 2,
+          "rationale": "MLOps handles model promotion and inference monitoring, adjacent to drift work."
+        },
+        {
+          "source_job_id": "ai-ml-04-05",
+          "grade": 2,
+          "rationale": "MLOps handles model promotion and inference monitoring, adjacent to drift work."
+        },
+        {
+          "source_job_id": "ai-ml-05-01",
+          "grade": 1,
+          "rationale": "Evaluation regressions are related, without explicit training or feature drift."
+        },
+        {
+          "source_job_id": "ai-ml-05-02",
+          "grade": 1,
+          "rationale": "Evaluation regressions are related, without explicit training or feature drift."
+        },
+        {
+          "source_job_id": "ai-ml-05-03",
+          "grade": 1,
+          "rationale": "Evaluation regressions are related, without explicit training or feature drift."
+        },
+        {
+          "source_job_id": "ai-ml-05-04",
+          "grade": 1,
+          "rationale": "Evaluation regressions are related, without explicit training or feature drift."
+        },
+        {
+          "source_job_id": "ai-ml-05-05",
+          "grade": 1,
+          "rationale": "Evaluation regressions are related, without explicit training or feature drift."
+        }
+      ]
+    },
+    {
+      "id": "nlp-documents",
+      "query": "Extract information from noisy business documents using Transformers",
+      "topic": "AI and ML",
+      "coverage_gap": null,
+      "judgments": [
+        {
+          "source_job_id": "ai-ml-02-01",
+          "grade": 3,
+          "rationale": "Transformers and extraction models for noisy operational documents are explicit."
+        },
+        {
+          "source_job_id": "ai-ml-02-02",
+          "grade": 3,
+          "rationale": "Transformers and extraction models for noisy operational documents are explicit."
+        },
+        {
+          "source_job_id": "ai-ml-02-03",
+          "grade": 3,
+          "rationale": "Transformers and extraction models for noisy operational documents are explicit."
+        },
+        {
+          "source_job_id": "ai-ml-02-04",
+          "grade": 3,
+          "rationale": "Transformers and extraction models for noisy operational documents are explicit."
+        },
+        {
+          "source_job_id": "ai-ml-02-05",
+          "grade": 3,
+          "rationale": "Transformers and extraction models for noisy operational documents are explicit."
+        },
+        {
+          "source_job_id": "ai-ml-05-01",
+          "grade": 1,
+          "rationale": "Reviewer-driven evaluation is relevant, but document extraction is absent."
+        },
+        {
+          "source_job_id": "ai-ml-05-02",
+          "grade": 1,
+          "rationale": "Reviewer-driven evaluation is relevant, but document extraction is absent."
+        },
+        {
+          "source_job_id": "ai-ml-05-03",
+          "grade": 1,
+          "rationale": "Reviewer-driven evaluation is relevant, but document extraction is absent."
+        },
+        {
+          "source_job_id": "ai-ml-05-04",
+          "grade": 1,
+          "rationale": "Reviewer-driven evaluation is relevant, but document extraction is absent."
+        },
+        {
+          "source_job_id": "ai-ml-05-05",
+          "grade": 1,
+          "rationale": "Reviewer-driven evaluation is relevant, but document extraction is absent."
+        }
+      ]
+    },
+    {
+      "id": "vision-quantization",
+      "query": "Optimize camera object detection with ONNX and model quantization",
+      "topic": "AI and ML",
+      "coverage_gap": null,
+      "judgments": [
+        {
+          "source_job_id": "ai-ml-03-01",
+          "grade": 3,
+          "rationale": "Object detection under varying light and quantization analysis, with ONNX preferred."
+        },
+        {
+          "source_job_id": "ai-ml-03-02",
+          "grade": 3,
+          "rationale": "Object detection under varying light and quantization analysis, with ONNX preferred."
+        },
+        {
+          "source_job_id": "ai-ml-03-03",
+          "grade": 3,
+          "rationale": "Object detection under varying light and quantization analysis, with ONNX preferred."
+        },
+        {
+          "source_job_id": "ai-ml-03-04",
+          "grade": 3,
+          "rationale": "Object detection under varying light and quantization analysis, with ONNX preferred."
+        },
+        {
+          "source_job_id": "ai-ml-03-05",
+          "grade": 3,
+          "rationale": "Object detection under varying light and quantization analysis, with ONNX preferred."
+        },
+        {
+          "source_job_id": "ai-ml-02-01",
+          "grade": 1,
+          "rationale": "ONNX is preferred, but the scope is NLP rather than vision."
+        },
+        {
+          "source_job_id": "ai-ml-02-02",
+          "grade": 1,
+          "rationale": "ONNX is preferred, but the scope is NLP rather than vision."
+        },
+        {
+          "source_job_id": "ai-ml-02-03",
+          "grade": 1,
+          "rationale": "ONNX is preferred, but the scope is NLP rather than vision."
+        },
+        {
+          "source_job_id": "ai-ml-02-04",
+          "grade": 1,
+          "rationale": "ONNX is preferred, but the scope is NLP rather than vision."
+        },
+        {
+          "source_job_id": "ai-ml-02-05",
+          "grade": 1,
+          "rationale": "ONNX is preferred, but the scope is NLP rather than vision."
+        }
+      ]
+    },
+    {
+      "id": "ml-rollout",
+      "query": "Promote models with rollback gates and monitor live prediction latency",
+      "topic": "Paraphrase",
+      "coverage_gap": null,
+      "judgments": [
+        {
+          "source_job_id": "ai-ml-04-01",
+          "grade": 3,
+          "rationale": "Model promotion approvals, tested rollback, and inference latency metrics."
+        },
+        {
+          "source_job_id": "ai-ml-04-02",
+          "grade": 3,
+          "rationale": "Model promotion approvals, tested rollback, and inference latency metrics."
+        },
+        {
+          "source_job_id": "ai-ml-04-03",
+          "grade": 3,
+          "rationale": "Model promotion approvals, tested rollback, and inference latency metrics."
+        },
+        {
+          "source_job_id": "ai-ml-04-04",
+          "grade": 3,
+          "rationale": "Model promotion approvals, tested rollback, and inference latency metrics."
+        },
+        {
+          "source_job_id": "ai-ml-04-05",
+          "grade": 3,
+          "rationale": "Model promotion approvals, tested rollback, and inference latency metrics."
+        },
+        {
+          "source_job_id": "ai-ml-01-01",
+          "grade": 1,
+          "rationale": "Training and drift matter for release decisions, but rollout gates and latency are absent."
+        },
+        {
+          "source_job_id": "ai-ml-01-02",
+          "grade": 1,
+          "rationale": "Training and drift matter for release decisions, but rollout gates and latency are absent."
+        },
+        {
+          "source_job_id": "ai-ml-01-03",
+          "grade": 1,
+          "rationale": "Training and drift matter for release decisions, but rollout gates and latency are absent."
+        },
+        {
+          "source_job_id": "ai-ml-01-04",
+          "grade": 1,
+          "rationale": "Training and drift matter for release decisions, but rollout gates and latency are absent."
+        },
+        {
+          "source_job_id": "ai-ml-01-05",
+          "grade": 1,
+          "rationale": "Training and drift matter for release decisions, but rollout gates and latency are absent."
+        },
+        {
+          "source_job_id": "devops-cloud-04-01",
+          "grade": 1,
+          "rationale": "Build release rollbacks are related, but the postings are for software artifacts."
+        },
+        {
+          "source_job_id": "devops-cloud-04-02",
+          "grade": 1,
+          "rationale": "Build release rollbacks are related, but the postings are for software artifacts."
+        },
+        {
+          "source_job_id": "devops-cloud-04-03",
+          "grade": 1,
+          "rationale": "Build release rollbacks are related, but the postings are for software artifacts."
+        },
+        {
+          "source_job_id": "devops-cloud-04-04",
+          "grade": 1,
+          "rationale": "Build release rollbacks are related, but the postings are for software artifacts."
+        }
+      ]
+    },
+    {
+      "id": "eval-regressions",
+      "query": "Build acceptance tests from reviewer disagreement and ambiguous AI inputs",
+      "topic": "AI evaluation",
+      "coverage_gap": null,
+      "judgments": [
+        {
+          "source_job_id": "ai-ml-05-01",
+          "grade": 3,
+          "rationale": "Evaluation explicitly targets underspecified inputs and reviewer disagreement."
+        },
+        {
+          "source_job_id": "ai-ml-05-02",
+          "grade": 3,
+          "rationale": "Evaluation explicitly targets underspecified inputs and reviewer disagreement."
+        },
+        {
+          "source_job_id": "ai-ml-05-03",
+          "grade": 3,
+          "rationale": "Evaluation explicitly targets underspecified inputs and reviewer disagreement."
+        },
+        {
+          "source_job_id": "ai-ml-05-04",
+          "grade": 3,
+          "rationale": "Evaluation explicitly targets underspecified inputs and reviewer disagreement."
+        },
+        {
+          "source_job_id": "ai-ml-05-05",
+          "grade": 3,
+          "rationale": "Evaluation explicitly targets underspecified inputs and reviewer disagreement."
+        },
+        {
+          "source_job_id": "ai-ml-02-01",
+          "grade": 2,
+          "rationale": "Annotation guidelines and disagreement auditing with an NLP focus."
+        },
+        {
+          "source_job_id": "ai-ml-02-02",
+          "grade": 2,
+          "rationale": "Annotation guidelines and disagreement auditing with an NLP focus."
+        },
+        {
+          "source_job_id": "ai-ml-02-03",
+          "grade": 2,
+          "rationale": "Annotation guidelines and disagreement auditing with an NLP focus."
+        },
+        {
+          "source_job_id": "ai-ml-02-04",
+          "grade": 2,
+          "rationale": "Annotation guidelines and disagreement auditing with an NLP focus."
+        },
+        {
+          "source_job_id": "ai-ml-02-05",
+          "grade": 2,
+          "rationale": "Annotation guidelines and disagreement auditing with an NLP focus."
+        },
+        {
+          "source_job_id": "software-internships-03-01",
+          "grade": 1,
+          "rationale": "Test reliability is central, but AI input quality and reviewer disagreement are not."
+        },
+        {
+          "source_job_id": "software-internships-03-02",
+          "grade": 1,
+          "rationale": "Test reliability is central, but AI input quality and reviewer disagreement are not."
+        },
+        {
+          "source_job_id": "software-internships-03-03",
+          "grade": 1,
+          "rationale": "Test reliability is central, but AI input quality and reviewer disagreement are not."
+        },
+        {
+          "source_job_id": "software-internships-03-04",
+          "grade": 1,
+          "rationale": "Test reliability is central, but AI input quality and reviewer disagreement are not."
+        },
+        {
+          "source_job_id": "software-internships-03-05",
+          "grade": 1,
+          "rationale": "Test reliability is central, but AI input quality and reviewer disagreement are not."
+        }
+      ]
+    },
+    {
+      "id": "kubernetes-helm",
+      "query": "Kubernetes Helm rollout health checks and upgrade recovery",
+      "topic": "DevOps and Docker",
+      "coverage_gap": null,
+      "judgments": [
+        {
+          "source_job_id": "devops-cloud-02-01",
+          "grade": 3,
+          "rationale": "Kubernetes and Helm deployment defaults, health checks, and upgrade recovery."
+        },
+        {
+          "source_job_id": "devops-cloud-02-03",
+          "grade": 3,
+          "rationale": "Kubernetes and Helm deployment defaults, health checks, and upgrade recovery."
+        },
+        {
+          "source_job_id": "devops-cloud-02-05",
+          "grade": 3,
+          "rationale": "Kubernetes and Helm deployment defaults, health checks, and upgrade recovery."
+        },
+        {
+          "source_job_id": "ai-ml-04-01",
+          "grade": 2,
+          "rationale": "Kubernetes rollout and rollback duties are restricted to model promotion."
+        },
+        {
+          "source_job_id": "ai-ml-04-02",
+          "grade": 2,
+          "rationale": "Kubernetes rollout and rollback duties are restricted to model promotion."
+        },
+        {
+          "source_job_id": "ai-ml-04-03",
+          "grade": 2,
+          "rationale": "Kubernetes rollout and rollback duties are restricted to model promotion."
+        },
+        {
+          "source_job_id": "ai-ml-04-04",
+          "grade": 2,
+          "rationale": "Kubernetes rollout and rollback duties are restricted to model promotion."
+        },
+        {
+          "source_job_id": "ai-ml-04-05",
+          "grade": 2,
+          "rationale": "Kubernetes rollout and rollback duties are restricted to model promotion."
+        },
+        {
+          "source_job_id": "devops-cloud-03-01",
+          "grade": 1,
+          "rationale": "Kubernetes is a preferred SRE skill, with no Helm duty."
+        },
+        {
+          "source_job_id": "devops-cloud-03-02",
+          "grade": 1,
+          "rationale": "Kubernetes is a preferred SRE skill, with no Helm duty."
+        },
+        {
+          "source_job_id": "devops-cloud-03-05",
+          "grade": 1,
+          "rationale": "Kubernetes is a preferred SRE skill, with no Helm duty."
+        }
+      ]
+    },
+    {
+      "id": "terraform-aws",
+      "query": "Terraform AWS infrastructure modules and disaster recovery exercises",
+      "topic": "Cloud infrastructure",
+      "coverage_gap": null,
+      "judgments": [
+        {
+          "source_job_id": "devops-cloud-01-01",
+          "grade": 3,
+          "rationale": "Terraform, AWS, shared infrastructure modules and recovery exercises."
+        },
+        {
+          "source_job_id": "devops-cloud-01-02",
+          "grade": 3,
+          "rationale": "Terraform, AWS, shared infrastructure modules and recovery exercises."
+        },
+        {
+          "source_job_id": "devops-cloud-01-03",
+          "grade": 3,
+          "rationale": "Terraform, AWS, shared infrastructure modules and recovery exercises."
+        },
+        {
+          "source_job_id": "devops-cloud-01-04",
+          "grade": 3,
+          "rationale": "Terraform, AWS, shared infrastructure modules and recovery exercises."
+        },
+        {
+          "source_job_id": "devops-cloud-01-05",
+          "grade": 3,
+          "rationale": "Terraform, AWS, shared infrastructure modules and recovery exercises."
+        },
+        {
+          "source_job_id": "devops-cloud-05-01",
+          "grade": 1,
+          "rationale": "Terraform infrastructure experience applies, but on GCP instead of AWS."
+        },
+        {
+          "source_job_id": "devops-cloud-05-02",
+          "grade": 1,
+          "rationale": "Terraform infrastructure experience applies, but on GCP instead of AWS."
+        },
+        {
+          "source_job_id": "devops-cloud-05-03",
+          "grade": 1,
+          "rationale": "Terraform infrastructure experience applies, but on GCP instead of AWS."
+        },
+        {
+          "source_job_id": "devops-cloud-05-04",
+          "grade": 1,
+          "rationale": "Terraform infrastructure experience applies, but on GCP instead of AWS."
+        },
+        {
+          "source_job_id": "devops-cloud-05-05",
+          "grade": 1,
+          "rationale": "Terraform infrastructure experience applies, but on GCP instead of AWS."
+        },
+        {
+          "source_job_id": "devops-cloud-04-01",
+          "grade": 1,
+          "rationale": "Terraform is preferred, though the primary duties are build and release."
+        },
+        {
+          "source_job_id": "devops-cloud-04-02",
+          "grade": 1,
+          "rationale": "Terraform is preferred, though the primary duties are build and release."
+        },
+        {
+          "source_job_id": "devops-cloud-04-04",
+          "grade": 1,
+          "rationale": "Terraform is preferred, though the primary duties are build and release."
+        }
+      ]
+    },
+    {
+      "id": "docker-release",
+      "query": "GitHub Actions Docker reproducible deployment artifacts and release rollback",
+      "topic": "DevOps and Docker",
+      "coverage_gap": null,
+      "judgments": [
+        {
+          "source_job_id": "devops-cloud-04-01",
+          "grade": 3,
+          "rationale": "GitHub Actions and Docker required; publish versioned artifacts and test rollbacks."
+        },
+        {
+          "source_job_id": "devops-cloud-04-02",
+          "grade": 3,
+          "rationale": "GitHub Actions and Docker required; publish versioned artifacts and test rollbacks."
+        },
+        {
+          "source_job_id": "devops-cloud-04-03",
+          "grade": 3,
+          "rationale": "GitHub Actions and Docker required; publish versioned artifacts and test rollbacks."
+        },
+        {
+          "source_job_id": "devops-cloud-04-04",
+          "grade": 3,
+          "rationale": "GitHub Actions and Docker required; publish versioned artifacts and test rollbacks."
+        },
+        {
+          "source_job_id": "ai-ml-04-01",
+          "grade": 2,
+          "rationale": "Docker, CI automation and rollback apply to model releases."
+        },
+        {
+          "source_job_id": "ai-ml-04-02",
+          "grade": 2,
+          "rationale": "Docker, CI automation and rollback apply to model releases."
+        },
+        {
+          "source_job_id": "ai-ml-04-04",
+          "grade": 2,
+          "rationale": "Docker, CI automation and rollback apply to model releases."
+        },
+        {
+          "source_job_id": "ai-ml-04-05",
+          "grade": 2,
+          "rationale": "Docker, CI automation and rollback apply to model releases."
+        },
+        {
+          "source_job_id": "python-backend-04-02",
+          "grade": 2,
+          "rationale": "Docker and GitHub Actions support release templates for Python services."
+        },
+        {
+          "source_job_id": "python-backend-04-03",
+          "grade": 2,
+          "rationale": "Docker and GitHub Actions support release templates for Python services."
+        },
+        {
+          "source_job_id": "python-backend-04-04",
+          "grade": 2,
+          "rationale": "Docker and GitHub Actions support release templates for Python services."
+        },
+        {
+          "source_job_id": "python-backend-04-05",
+          "grade": 2,
+          "rationale": "Docker and GitHub Actions support release templates for Python services."
+        },
+        {
+          "source_job_id": "software-internships-04-02",
+          "grade": 1,
+          "rationale": "Docker/GitHub Actions are preferred but the focus is local developer setup."
+        },
+        {
+          "source_job_id": "software-internships-04-04",
+          "grade": 1,
+          "rationale": "Docker/GitHub Actions are preferred but the focus is local developer setup."
+        }
+      ]
+    },
+    {
+      "id": "sre-alerts",
+      "query": "Set service-level objectives and reduce alerts that do not affect users",
+      "topic": "Paraphrase",
+      "coverage_gap": null,
+      "judgments": [
+        {
+          "source_job_id": "devops-cloud-03-01",
+          "grade": 3,
+          "rationale": "SLOs and user-visible alerts explicitly guide the SRE role."
+        },
+        {
+          "source_job_id": "devops-cloud-03-02",
+          "grade": 3,
+          "rationale": "SLOs and user-visible alerts explicitly guide the SRE role."
+        },
+        {
+          "source_job_id": "devops-cloud-03-03",
+          "grade": 3,
+          "rationale": "SLOs and user-visible alerts explicitly guide the SRE role."
+        },
+        {
+          "source_job_id": "devops-cloud-03-05",
+          "grade": 3,
+          "rationale": "SLOs and user-visible alerts explicitly guide the SRE role."
+        },
+        {
+          "source_job_id": "python-backend-05-01",
+          "grade": 2,
+          "rationale": "Request-failure diagnosis and downstream protection support service reliability."
+        },
+        {
+          "source_job_id": "python-backend-05-02",
+          "grade": 2,
+          "rationale": "Request-failure diagnosis and downstream protection support service reliability."
+        },
+        {
+          "source_job_id": "python-backend-05-03",
+          "grade": 2,
+          "rationale": "Request-failure diagnosis and downstream protection support service reliability."
+        },
+        {
+          "source_job_id": "python-backend-05-04",
+          "grade": 2,
+          "rationale": "Request-failure diagnosis and downstream protection support service reliability."
+        },
+        {
+          "source_job_id": "python-backend-05-05",
+          "grade": 2,
+          "rationale": "Request-failure diagnosis and downstream protection support service reliability."
+        },
+        {
+          "source_job_id": "ai-ml-04-01",
+          "grade": 1,
+          "rationale": "Observability and on-call dashboards are model-specific."
+        },
+        {
+          "source_job_id": "ai-ml-04-02",
+          "grade": 1,
+          "rationale": "Observability and on-call dashboards are model-specific."
+        },
+        {
+          "source_job_id": "ai-ml-04-03",
+          "grade": 1,
+          "rationale": "Observability and on-call dashboards are model-specific."
+        },
+        {
+          "source_job_id": "ai-ml-04-04",
+          "grade": 1,
+          "rationale": "Observability and on-call dashboards are model-specific."
+        },
+        {
+          "source_job_id": "ai-ml-04-05",
+          "grade": 1,
+          "rationale": "Observability and on-call dashboards are model-specific."
+        }
+      ]
+    },
+    {
+      "id": "airflow-etl",
+      "query": "Python SQL Airflow ETL pipelines with backfills for late data",
+      "topic": "Data engineering",
+      "coverage_gap": null,
+      "judgments": [
+        {
+          "source_job_id": "data-engineering-01-02",
+          "grade": 3,
+          "rationale": "Airflow pipeline work and incremental reprocessing of late upstream data."
+        },
+        {
+          "source_job_id": "data-engineering-01-03",
+          "grade": 3,
+          "rationale": "Airflow pipeline work and incremental reprocessing of late upstream data."
+        },
+        {
+          "source_job_id": "data-engineering-01-04",
+          "grade": 3,
+          "rationale": "Airflow pipeline work and incremental reprocessing of late upstream data."
+        },
+        {
+          "source_job_id": "data-engineering-05-01",
+          "grade": 2,
+          "rationale": "Airflow appears in data-quality monitoring and detection of missing extracts."
+        },
+        {
+          "source_job_id": "data-engineering-05-02",
+          "grade": 2,
+          "rationale": "Airflow appears in data-quality monitoring and detection of missing extracts."
+        },
+        {
+          "source_job_id": "data-engineering-05-05",
+          "grade": 2,
+          "rationale": "Airflow appears in data-quality monitoring and detection of missing extracts."
+        },
+        {
+          "source_job_id": "data-engineering-02-01",
+          "grade": 1,
+          "rationale": "Late events matter, but in a streaming Flink/Kafka architecture."
+        },
+        {
+          "source_job_id": "data-engineering-02-02",
+          "grade": 1,
+          "rationale": "Late events matter, but in a streaming Flink/Kafka architecture."
+        },
+        {
+          "source_job_id": "data-engineering-02-03",
+          "grade": 1,
+          "rationale": "Late events matter, but in a streaming Flink/Kafka architecture."
+        },
+        {
+          "source_job_id": "data-engineering-02-04",
+          "grade": 1,
+          "rationale": "Late events matter, but in a streaming Flink/Kafka architecture."
+        }
+      ]
+    },
+    {
+      "id": "streaming-event-time",
+      "query": "Handle out-of-order events and consumer lag in Kafka pipelines",
+      "topic": "Data engineering",
+      "coverage_gap": null,
+      "judgments": [
+        {
+          "source_job_id": "data-engineering-02-01",
+          "grade": 3,
+          "rationale": "Kafka and Flink streaming, event time, and consumer lag measurement."
+        },
+        {
+          "source_job_id": "data-engineering-02-02",
+          "grade": 3,
+          "rationale": "Kafka and Flink streaming, event time, and consumer lag measurement."
+        },
+        {
+          "source_job_id": "data-engineering-02-03",
+          "grade": 3,
+          "rationale": "Kafka and Flink streaming, event time, and consumer lag measurement."
+        },
+        {
+          "source_job_id": "data-engineering-02-04",
+          "grade": 3,
+          "rationale": "Kafka and Flink streaming, event time, and consumer lag measurement."
+        },
+        {
+          "source_job_id": "data-engineering-01-02",
+          "grade": 1,
+          "rationale": "Late input reprocessing is relevant, but the processing is batch."
+        },
+        {
+          "source_job_id": "data-engineering-01-03",
+          "grade": 1,
+          "rationale": "Late input reprocessing is relevant, but the processing is batch."
+        },
+        {
+          "source_job_id": "data-engineering-01-04",
+          "grade": 1,
+          "rationale": "Late input reprocessing is relevant, but the processing is batch."
+        }
+      ]
+    },
+    {
+      "id": "dbt-models",
+      "query": "dbt SQL transformation models with tested business metrics",
+      "topic": "Exact skill",
+      "coverage_gap": null,
+      "judgments": [
+        {
+          "source_job_id": "data-engineering-03-01",
+          "grade": 3,
+          "rationale": "dbt transformation models define business rules, model grain, tests, and metric reconciliation."
+        },
+        {
+          "source_job_id": "data-engineering-03-02",
+          "grade": 3,
+          "rationale": "dbt transformation models define business rules, model grain, tests, and metric reconciliation."
+        },
+        {
+          "source_job_id": "data-engineering-03-03",
+          "grade": 3,
+          "rationale": "dbt transformation models define business rules, model grain, tests, and metric reconciliation."
+        },
+        {
+          "source_job_id": "data-engineering-03-04",
+          "grade": 3,
+          "rationale": "dbt transformation models define business rules, model grain, tests, and metric reconciliation."
+        },
+        {
+          "source_job_id": "data-engineering-03-05",
+          "grade": 3,
+          "rationale": "dbt transformation models define business rules, model grain, tests, and metric reconciliation."
+        },
+        {
+          "source_job_id": "data-engineering-05-01",
+          "grade": 2,
+          "rationale": "Data-quality checks and dbt preferred; the responsibility is incident detection rather than metric modeling."
+        },
+        {
+          "source_job_id": "data-engineering-05-02",
+          "grade": 2,
+          "rationale": "Data-quality checks and dbt preferred; the responsibility is incident detection rather than metric modeling."
+        },
+        {
+          "source_job_id": "data-engineering-05-03",
+          "grade": 2,
+          "rationale": "Data-quality checks and dbt preferred; the responsibility is incident detection rather than metric modeling."
+        },
+        {
+          "source_job_id": "full-stack-05-01",
+          "grade": 1,
+          "rationale": "Business metrics and SQL are relevant, but dbt is absent."
+        },
+        {
+          "source_job_id": "full-stack-05-02",
+          "grade": 1,
+          "rationale": "Business metrics and SQL are relevant, but dbt is absent."
+        },
+        {
+          "source_job_id": "full-stack-05-03",
+          "grade": 1,
+          "rationale": "Business metrics and SQL are relevant, but dbt is absent."
+        },
+        {
+          "source_job_id": "full-stack-05-04",
+          "grade": 1,
+          "rationale": "Business metrics and SQL are relevant, but dbt is absent."
+        },
+        {
+          "source_job_id": "full-stack-05-05",
+          "grade": 1,
+          "rationale": "Business metrics and SQL are relevant, but dbt is absent."
+        }
+      ]
+    },
+    {
+      "id": "spark-parquet",
+      "query": "Spark Parquet compaction, partition maintenance and schema evolution",
+      "topic": "Exact skill",
+      "coverage_gap": null,
+      "judgments": [
+        {
+          "source_job_id": "data-engineering-04-01",
+          "grade": 3,
+          "rationale": "Spark and Parquet required; compaction and schema evolution duties are explicit."
+        },
+        {
+          "source_job_id": "data-engineering-04-02",
+          "grade": 3,
+          "rationale": "Spark and Parquet required; compaction and schema evolution duties are explicit."
+        },
+        {
+          "source_job_id": "data-engineering-04-03",
+          "grade": 3,
+          "rationale": "Spark and Parquet required; compaction and schema evolution duties are explicit."
+        },
+        {
+          "source_job_id": "data-engineering-04-04",
+          "grade": 3,
+          "rationale": "Spark and Parquet required; compaction and schema evolution duties are explicit."
+        },
+        {
+          "source_job_id": "data-engineering-01-02",
+          "grade": 1,
+          "rationale": "Batch pipeline maintenance is relevant without Spark or Parquet compaction."
+        },
+        {
+          "source_job_id": "data-engineering-01-03",
+          "grade": 1,
+          "rationale": "Batch pipeline maintenance is relevant without Spark or Parquet compaction."
+        },
+        {
+          "source_job_id": "data-engineering-01-04",
+          "grade": 1,
+          "rationale": "Batch pipeline maintenance is relevant without Spark or Parquet compaction."
+        }
+      ]
+    },
+    {
+      "id": "python-internships",
+      "query": "Python backend internships to build API features with a mentor",
+      "topic": "Internships",
+      "coverage_gap": null,
+      "judgments": [
+        {
+          "source_job_id": "software-internships-02-01",
+          "grade": 3,
+          "rationale": "Active internships implementing Python HTTP endpoints with engineering review."
+        },
+        {
+          "source_job_id": "software-internships-02-02",
+          "grade": 3,
+          "rationale": "Active internships implementing Python HTTP endpoints with engineering review."
+        },
+        {
+          "source_job_id": "software-internships-02-03",
+          "grade": 3,
+          "rationale": "Active internships implementing Python HTTP endpoints with engineering review."
+        },
+        {
+          "source_job_id": "software-internships-02-04",
+          "grade": 3,
+          "rationale": "Active internships implementing Python HTTP endpoints with engineering review."
+        },
+        {
+          "source_job_id": "software-internships-02-05",
+          "grade": 3,
+          "rationale": "Active internships implementing Python HTTP endpoints with engineering review."
+        },
+        {
+          "source_job_id": "software-internships-01-02",
+          "grade": 3,
+          "rationale": "Active internships developing and testing a small Python API feature with mentorship."
+        },
+        {
+          "source_job_id": "software-internships-01-03",
+          "grade": 3,
+          "rationale": "Active internships developing and testing a small Python API feature with mentorship."
+        },
+        {
+          "source_job_id": "software-internships-01-04",
+          "grade": 3,
+          "rationale": "Active internships developing and testing a small Python API feature with mentorship."
+        },
+        {
+          "source_job_id": "software-internships-01-05",
+          "grade": 3,
+          "rationale": "Active internships developing and testing a small Python API feature with mentorship."
+        },
+        {
+          "source_job_id": "python-backend-01-05",
+          "grade": 3,
+          "rationale": "Active Python API internship with FastAPI and integration tests."
+        },
+        {
+          "source_job_id": "python-backend-03-05",
+          "grade": 2,
+          "rationale": "Related Python integration and webhook engineering internship."
+        },
+        {
+          "source_job_id": "full-stack-02-05",
+          "grade": 2,
+          "rationale": "Internship spans Python FastAPI and React; backend is part of its scope."
+        },
+        {
+          "source_job_id": "python-backend-05-05",
+          "grade": 2,
+          "rationale": "Active Python backend reliability internship."
+        },
+        {
+          "source_job_id": "software-internships-01-01",
+          "grade": 1,
+          "rationale": "API intern title and duties fit, but employment type metadata is missing."
+        },
+        {
+          "source_job_id": "other-03-05",
+          "grade": 0,
+          "rationale": "This internship is in marketing rather than software engineering."
+        }
+      ]
+    },
+    {
+      "id": "web-internships",
+      "query": "Frontend internship building responsive pages and handling loading states",
+      "topic": "Internships",
+      "coverage_gap": null,
+      "judgments": [
+        {
+          "source_job_id": "software-internships-05-01",
+          "grade": 3,
+          "rationale": "Active web internships building responsive pages and reviewing UI states."
+        },
+        {
+          "source_job_id": "software-internships-05-02",
+          "grade": 3,
+          "rationale": "Active web internships building responsive pages and reviewing UI states."
+        },
+        {
+          "source_job_id": "software-internships-05-03",
+          "grade": 3,
+          "rationale": "Active web internships building responsive pages and reviewing UI states."
+        },
+        {
+          "source_job_id": "software-internships-05-04",
+          "grade": 3,
+          "rationale": "Active web internships building responsive pages and reviewing UI states."
+        },
+        {
+          "source_job_id": "software-internships-05-05",
+          "grade": 3,
+          "rationale": "Active web internships building responsive pages and reviewing UI states."
+        },
+        {
+          "source_job_id": "frontend-01-05",
+          "grade": 2,
+          "rationale": "Active React frontend internship focused on accessible forms and lists."
+        },
+        {
+          "source_job_id": "frontend-03-05",
+          "grade": 2,
+          "rationale": "Active Next.js frontend internship focused on performance and transitions."
+        },
+        {
+          "source_job_id": "frontend-02-05",
+          "grade": 2,
+          "rationale": "Design systems internship covers reusable states and controls."
+        },
+        {
+          "source_job_id": "full-stack-02-05",
+          "grade": 1,
+          "rationale": "An internship includes React states, alongside substantial backend work."
+        }
+      ]
+    },
+    {
+      "id": "ambiguity-platform",
+      "query": "Platform work for people shipping models",
+      "topic": "Difficult or ambiguous",
+      "coverage_gap": null,
+      "judgments": [
+        {
+          "source_job_id": "ai-ml-04-01",
+          "grade": 3,
+          "rationale": "Model promotion and operations are explicit, matching an MLOps interpretation."
+        },
+        {
+          "source_job_id": "ai-ml-04-02",
+          "grade": 3,
+          "rationale": "Model promotion and operations are explicit, matching an MLOps interpretation."
+        },
+        {
+          "source_job_id": "ai-ml-04-03",
+          "grade": 3,
+          "rationale": "Model promotion and operations are explicit, matching an MLOps interpretation."
+        },
+        {
+          "source_job_id": "ai-ml-04-04",
+          "grade": 3,
+          "rationale": "Model promotion and operations are explicit, matching an MLOps interpretation."
+        },
+        {
+          "source_job_id": "ai-ml-04-05",
+          "grade": 3,
+          "rationale": "Model promotion and operations are explicit, matching an MLOps interpretation."
+        },
+        {
+          "source_job_id": "ai-ml-01-01",
+          "grade": 2,
+          "rationale": "Training pipelines contribute to model delivery, but focus less on release infrastructure."
+        },
+        {
+          "source_job_id": "ai-ml-01-02",
+          "grade": 2,
+          "rationale": "Training pipelines contribute to model delivery, but focus less on release infrastructure."
+        },
+        {
+          "source_job_id": "ai-ml-01-03",
+          "grade": 2,
+          "rationale": "Training pipelines contribute to model delivery, but focus less on release infrastructure."
+        },
+        {
+          "source_job_id": "ai-ml-01-04",
+          "grade": 2,
+          "rationale": "Training pipelines contribute to model delivery, but focus less on release infrastructure."
+        },
+        {
+          "source_job_id": "ai-ml-01-05",
+          "grade": 2,
+          "rationale": "Training pipelines contribute to model delivery, but focus less on release infrastructure."
+        },
+        {
+          "source_job_id": "python-backend-04-02",
+          "grade": 1,
+          "rationale": "Developer platforms support shipping code, without a model-specific mandate."
+        },
+        {
+          "source_job_id": "python-backend-04-03",
+          "grade": 1,
+          "rationale": "Developer platforms support shipping code, without a model-specific mandate."
+        },
+        {
+          "source_job_id": "python-backend-04-04",
+          "grade": 1,
+          "rationale": "Developer platforms support shipping code, without a model-specific mandate."
+        },
+        {
+          "source_job_id": "python-backend-04-05",
+          "grade": 1,
+          "rationale": "Developer platforms support shipping code, without a model-specific mandate."
+        },
+        {
+          "source_job_id": "devops-cloud-02-01",
+          "grade": 1,
+          "rationale": "Kubernetes platforms can host models, but these listings describe generic workloads."
+        },
+        {
+          "source_job_id": "devops-cloud-02-03",
+          "grade": 1,
+          "rationale": "Kubernetes platforms can host models, but these listings describe generic workloads."
+        },
+        {
+          "source_job_id": "devops-cloud-02-05",
+          "grade": 1,
+          "rationale": "Kubernetes platforms can host models, but these listings describe generic workloads."
+        }
+      ]
+    },
+    {
+      "id": "rag-citations",
+      "query": "Build retrieval-augmented LLM answers with cited source passages",
+      "topic": "Coverage gap",
+      "coverage_gap": "No active listing describes an end-to-end RAG and citation workflow. Available NLP and evaluation roles are adjacent.",
+      "judgments": [
+        {
+          "source_job_id": "ai-ml-02-02",
+          "grade": 1,
+          "rationale": "NLP and Transformers are adjacent, without generation or retrieval citations."
+        },
+        {
+          "source_job_id": "ai-ml-02-05",
+          "grade": 1,
+          "rationale": "NLP and Transformers are adjacent, without generation or retrieval citations."
+        },
+        {
+          "source_job_id": "ai-ml-05-01",
+          "grade": 1,
+          "rationale": "AI evaluation is adjacent, without ownership of RAG retrieval and citation systems."
+        },
+        {
+          "source_job_id": "ai-ml-05-05",
+          "grade": 1,
+          "rationale": "AI evaluation is adjacent, without ownership of RAG retrieval and citation systems."
+        }
+      ]
+    },
+    {
+      "id": "langgraph-agents",
+      "query": "LangGraph tool-calling agents with durable conversation checkpoints",
+      "topic": "Coverage gap",
+      "coverage_gap": "No active listing names LangGraph or describes a tool-calling conversational agent with durable state.",
+      "judgments": [
+        {
+          "source_job_id": "ai-ml-05-01",
+          "grade": 1,
+          "rationale": "Evaluation of ambiguous inputs is adjacent to agents, without LangGraph or checkpointing."
+        },
+        {
+          "source_job_id": "ai-ml-05-04",
+          "grade": 1,
+          "rationale": "Evaluation of ambiguous inputs is adjacent to agents, without LangGraph or checkpointing."
+        },
+        {
+          "source_job_id": "python-backend-01-02",
+          "grade": 1,
+          "rationale": "API and PostgreSQL work could support agent backends, but no agent responsibility is described."
+        },
+        {
+          "source_job_id": "python-backend-01-05",
+          "grade": 1,
+          "rationale": "API and PostgreSQL work could support agent backends, but no agent responsibility is described."
+        }
+      ]
+    },
+    {
+      "id": "embedded-rust",
+      "query": "Embedded Rust firmware for automotive CAN buses",
+      "topic": "Coverage gap",
+      "coverage_gap": "No active listing covers embedded Rust, automotive firmware, or CAN bus implementation.",
+      "judgments": [
+        {
+          "source_job_id": "ai-ml-03-01",
+          "grade": 0,
+          "rationale": "Camera-model deployment work is unrelated to Rust firmware or CAN networks."
+        },
+        {
+          "source_job_id": "ai-ml-03-02",
+          "grade": 0,
+          "rationale": "Camera-model deployment work is unrelated to Rust firmware or CAN networks."
+        }
+      ]
+    },
+    {
+      "id": "llm-finetuning",
+      "query": "Fine-tune and serve a chat LLM with LoRA and vLLM",
+      "topic": "Coverage gap",
+      "coverage_gap": "No active listing describes chat LLM fine-tuning or LoRA/vLLM serving.",
+      "judgments": [
+        {
+          "source_job_id": "ai-ml-02-02",
+          "grade": 1,
+          "rationale": "Transformers and PyTorch are listed for classifiers and extractors, without chat LLM training."
+        },
+        {
+          "source_job_id": "ai-ml-02-04",
+          "grade": 1,
+          "rationale": "Transformers and PyTorch are listed for classifiers and extractors, without chat LLM training."
+        },
+        {
+          "source_job_id": "ai-ml-04-02",
+          "grade": 1,
+          "rationale": "Model serving operations are adjacent, without LoRA or vLLM."
+        },
+        {
+          "source_job_id": "ai-ml-04-04",
+          "grade": 1,
+          "rationale": "Model serving operations are adjacent, without LoRA or vLLM."
+        }
+      ]
+    }
+  ]
+}

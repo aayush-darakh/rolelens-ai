@@ -1,0 +1,103 @@
+# RoleLens AI — Intelligent Career Discovery
+
+RoleLens AI is a full-stack job recommendation platform that combines PostgreSQL text search, local semantic embeddings, and profile-aware ranking. It shows which skills, preferences, and mandatory requirements contributed to each result. The local demo uses 200 fictional job listings, including 180 active listings, and a single fictional candidate profile.
+
+![RoleLens AI overview with workspace navigation and live backend and database status](docs/assets/overview.webp)
+
+[Run the demo](docs/LOCAL_DEMO.md) · [Architecture](docs/ARCHITECTURE.md) · [Evaluation](docs/EVALUATION.md) · [Release readiness](docs/RELEASE_READINESS.md)
+
+## What it does
+
+- **Search the catalog.** Compare lexical search, MiniLM vector search, and hybrid retrieval with Reciprocal Rank Fusion (RRF).
+- **Personalize and explain results.** Apply mandatory eligibility rules before retrieving candidates, then rerank eligible results using skill and role evidence. Inspect score components and exclusion examples.
+- **Edit preferences.** Save candidate skills, roles, locations, and work modes, and review their change history.
+- **Use the Guided Career Assistant.** Search, inspect evidence, and open the profile editor through deterministic actions. Live LLM conversations are disabled in this demo.
+- **Inspect benchmark results.** The Insights dashboard reads an offline evaluation artifact with ranking metrics, failure examples, constraint checks, and provenance.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Browser[Browser] --> Next[Next.js dashboard and server routes]
+    Next --> API[FastAPI]
+    API --> Search[Retrieval and personalized ranking]
+    Search --> DB[(PostgreSQL with pgvector)]
+    Search --> Model[Local Sentence Transformers model]
+    API --> Profile[Profile and preference history]
+    Profile --> DB
+    API --> Report[Stored evaluation report]
+    API -. provider disabled .-> Agent[LangGraph conversation graph]
+    Agent -. shared services .-> Search
+    Agent -. conversation checkpoints .-> DB
+```
+
+| Stack | Responsibility |
+| --- | --- |
+| Next.js 16.4.6, React 19.3.0, TypeScript, Tailwind CSS | Dashboard and server-side routing for the fixed demo identity |
+| Python 3.13.17, FastAPI, SQLAlchemy, Alembic | APIs, transactions, schema migrations, and application services |
+| PostgreSQL 17.12 and pgvector 0.8.7 | Full-text search, 384-dimensional vectors, profiles, history, and checkpoints |
+| Sentence Transformers and CPU PyTorch | Local job and query embeddings using pinned `all-MiniLM-L6-v2` |
+| LangGraph | Backend conversation graph and PostgreSQL-backed state for future provider-enabled sessions |
+| Docker Compose | Local frontend, backend, database, and persistent volumes |
+
+## Quick start
+
+Use Docker Desktop with Linux containers and Docker Compose. Keep ports `3000`, `8000`, and `5433` available. The first image build needs registries and package indexes. A fresh model cache needs access to Hugging Face.
+
+- **Empty database or first checkout.** Follow the [first-time setup](docs/LOCAL_DEMO.md#first-time-setup) to create `.env` from the template, apply Alembic migrations, load the supplied synthetic catalog, generate embeddings, and select a fictional profile UUID.
+- **Existing populated volumes.** Keep the database secret and fictional profile UUID already configured in `.env`. Run the following from the repository root.
+
+```powershell
+docker compose up -d --build
+docker compose ps
+```
+
+Open the [dashboard](http://localhost:3000) or [FastAPI documentation](http://localhost:8000/docs). PostgreSQL listens locally at `127.0.0.1:5433`. The backend warms the embedding model before serving. One measured restart with the model already cached took approximately **119.7 seconds** from restart command to a successful health response. Startup varies with the host and model cache.
+
+Stop with `docker compose stop`, or use `docker compose down` to remove the containers and network while preserving the named volumes. See the [demo walkthrough and test commands](docs/LOCAL_DEMO.md).
+
+## Screenshots
+
+Captured from the running local app with the fictional profile and the stored benchmark.
+
+| Job Recommendations | Candidate Profile |
+| --- | --- |
+| ![Personalized internship results with ranking scores and match evidence](docs/assets/personalized-recommendations.webp) | ![Fictional profile with skills, preferences, and history](docs/assets/candidate-profile.webp) |
+
+| Guided Career Assistant | Evaluation / Insights |
+| --- | --- |
+| ![Deterministic Guided Mode and real search results](docs/assets/guided-career-assistant.webp) | ![Retrieval benchmark comparison and provisional-label disclosure](docs/assets/evaluation-insights.webp) |
+
+## Evaluation
+
+The stored run has **28 queries**. Quality averages use the **24 queries with known relevant jobs**. The four coverage gaps are recorded separately.
+
+| Method | Precision@5 | Recall@10 | nDCG@5 | MRR@10 |
+| --- | ---: | ---: | ---: | ---: |
+| Keyword | 0.750 | 0.686 | 0.808 | 0.869 |
+| Semantic | 0.792 | 0.737 | 0.821 | 0.875 |
+| Hybrid RRF | 0.808 | 0.767 | 0.852 | 0.972 |
+
+Hybrid led on the aggregate and fell below at least one baseline on seven queries. The catalog is synthetic, and the 316 provisional relevance judgments require independent human review. This small benchmark measures retrieval on the demo corpus. Real-world hiring success remains unmeasured. [Evaluation methodology, failure cases, and reproduction](docs/EVALUATION.md)
+
+## Engineering highlights
+
+- **One data store.** PostgreSQL holds transactional profile and job data and executes both `tsvector` and pgvector queries. This keeps eligibility predicates in the same database for both retrieval channels.
+- **Rank fusion and eligibility.** RRF combines rank positions without mixing keyword and cosine score scales. Apply hard filters before the per-channel cutoff so ineligible jobs cannot crowd out eligible candidates.
+- **Transparent reranking.** Combine normalized RRF, required-skill coverage, preferred-skill coverage, and preferred-role overlap. Return the individual scores and the underlying evidence.
+- **Persistent preferences.** A profile change and its history events commit in one transaction. Docker volumes preserve PostgreSQL and the pinned model cache across restarts.
+- **Local inference and evaluation.** The app runs the CPU retrieval model and deterministic Guided Mode without provider credentials. The benchmark measures ranked job IDs and filtering outcomes against an explicit fixture.
+
+## Limitations and roadmap
+
+The stack is an unauthenticated local demo with one server-selected fictional identity. Public interactive deployment is blocked pending authentication, per-user authorization, least-privilege database credentials, and dependency and image advisory remediation. Live LLM conversations remain disabled. [Release-readiness assessment](docs/RELEASE_READINESS.md)
+
+Next steps include adding those safeguards, sourcing real listings, commissioning human relevance review, and evaluating an optional LLM provider. A cloud deployment follows security hardening. The project owner should choose a license before a public repository release.
+
+## Developer documentation
+
+- [Backend APIs, search, and native tooling](backend/README.md)
+- [Frontend routes and native development](frontend/README.md)
+- [Docker setup, walkthrough, and tests](docs/LOCAL_DEMO.md)
+- [Architecture and failure handling](docs/ARCHITECTURE.md)
+- [Evaluation methodology](docs/EVALUATION.md)

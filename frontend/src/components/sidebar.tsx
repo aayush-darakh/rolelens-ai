@@ -1,0 +1,55 @@
+import Link from "next/link";
+import { Icon } from "@/components/icon";
+import { workspaceAreas, type WorkspacePage } from "@/lib/workspace";
+
+function WorkspaceNavigation({ active }: { active: WorkspacePage }) {
+  return (
+    <nav aria-label="Workspace">
+      <ul className="nav-list">
+        <li>
+          <Link className={`nav-item${active === "/" ? " nav-active" : ""}`} href="/" aria-current={active === "/" ? "page" : undefined}>
+            <Icon name="overview" />
+            Overview
+          </Link>
+        </li>
+        {workspaceAreas.map(({ name, icon, href }) => (
+          <li key={name}>
+            {href ? (
+              <Link className={`nav-item${active === href ? " nav-active" : ""}`} href={href}
+                aria-current={active === href ? "page" : undefined} prefetch={false}>
+                <Icon name={icon} />
+                {name}
+              </Link>
+            ) : (
+              <button className="nav-item w-full text-left" type="button" disabled>
+                <Icon name={icon} />
+                {name}
+                <span className="nav-soon"><span className="sr-only">Coming </span>Soon</span>
+              </button>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+export function Sidebar({ active }: { active: WorkspacePage }) {
+  return (
+    <aside className="sidebar">
+      <div className="brand-row">
+        <Link className="brand" href="/">
+          <span className="brand-icon" aria-hidden="true"><span className="lens-mark" /></span>
+          <span>RoleLens<span className="brand-ai"> AI</span></span>
+        </Link>
+      </div>
+      <div className="desktop-navigation">
+        <WorkspaceNavigation active={active} />
+      </div>
+      <details className="mobile-navigation">
+        <summary>Workspace menu</summary>
+        <WorkspaceNavigation active={active} />
+      </details>
+    </aside>
+  );
+}

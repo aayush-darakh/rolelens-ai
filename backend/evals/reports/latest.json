@@ -1,0 +1,2108 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-21T19:05:47.714345Z",
+  "query_count": 28,
+  "scored_query_count": 24,
+  "corpus": {
+    "total_jobs": 200,
+    "active_jobs": 180,
+    "active_with_embeddings": 180,
+    "catalog_sha256": "7ef3336a5847ad1bdcf44edd851d30c64cf035822636887a5dbf9475a4e982cd"
+  },
+  "provenance": {
+    "fixture_version": "rolelens-retrieval-v1",
+    "fixture_sha256": "def29c7804b096a17134b17a0c280fb7efc216c58d6b8c609fada99c72ad9d24",
+    "label_status": "provisional",
+    "label_author": "Codex",
+    "human_review_required": true,
+    "judgment_count": 316,
+    "label_methodology": "Provisional Codex judgments based on inspection of the active catalog titles, responsibilities, required and preferred skills, and employment metadata. Candidate families were reviewed across the catalog before running any benchmark. Unjudged jobs are scored as zero; judgments are not exhaustive and require independent human review.",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "postgresql_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+    "pgvector_version": "0.8.7",
+    "result_limit": 10,
+    "hybrid_candidate_limit": 40,
+    "repeats": 3,
+    "model_initialization_excluded": true,
+    "measurement_conditions": "Sequential in-process service calls against one PostgreSQL snapshot on the local machine. Includes query encoding where used, SQL, and result construction. Excludes initial model loading, method warm-ups, HTTP, and metric calculation. Method order rotates per query and repeat.",
+    "aggregation": "Equal weight per covered query; corpus gaps excluded from all aggregate metrics. Coverage gaps have unavailable recall and nDCG. Unjudged results count as grade zero. Latencies include all queries and repeats; p50 is the median and p95 uses nearest rank with at least 20 samples."
+  },
+  "methods": {
+    "keyword": {
+      "metrics": {
+        "precision_at_5": 0.75,
+        "recall_at_10": 0.686379477004477,
+        "ndcg_at_5": 0.8076945259185071,
+        "mrr_at_10": 0.8692129629629629
+      },
+      "scored_queries": 24,
+      "latency": {
+        "samples": 84,
+        "p50_ms": 5.353000000468455,
+        "p95_ms": 8.514699999068398
+      }
+    },
+    "semantic": {
+      "metrics": {
+        "precision_at_5": 0.7916666666666666,
+        "recall_at_10": 0.7372011090761091,
+        "ndcg_at_5": 0.8205294344575588,
+        "mrr_at_10": 0.8753968253968254
+      },
+      "scored_queries": 24,
+      "latency": {
+        "samples": 84,
+        "p50_ms": 34.260850000464416,
+        "p95_ms": 54.36869999903138
+      }
+    },
+    "hybrid": {
+      "metrics": {
+        "precision_at_5": 0.8083333333333332,
+        "recall_at_10": 0.7672135734635734,
+        "ndcg_at_5": 0.8515938874153002,
+        "mrr_at_10": 0.9722222222222222
+      },
+      "scored_queries": 24,
+      "latency": {
+        "samples": 84,
+        "p50_ms": 42.02865000024758,
+        "p95_ms": 65.56099999943399
+      }
+    }
+  },
+  "queries": [
+    {
+      "id": "python-backend",
+      "query": "Python backend engineering with PostgreSQL and HTTP APIs",
+      "topic": "Python backend",
+      "coverage_gap": null,
+      "known_relevant": 20,
+      "methods": {
+        "keyword": {
+          "metrics": {
+            "precision_at_5": 1.0,
+            "recall_at_10": 0.5,
+            "ndcg_at_5": 1.0,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "python-backend-01-05",
+            "python-backend-01-04",
+            "python-backend-01-01",
+            "python-backend-01-02",
+            "software-internships-02-01",
+            "software-internships-02-05",
+            "software-internships-02-04",
+            "software-internships-02-02",
+            "python-backend-05-05",
+            "python-backend-05-02"
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "precision_at_5": 1.0,
+            "recall_at_10": 0.4,
+            "ndcg_at_5": 1.0,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "python-backend-01-02",
+            "python-backend-01-04",
+            "python-backend-01-01",
+            "python-backend-01-05",
+            "software-internships-02-01",
+            "software-internships-02-05",
+            "software-internships-02-04",
+            "python-backend-03-04",
+            "python-backend-03-02",
+            "software-internships-02-02"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "precision_at_5": 1.0,
+            "recall_at_10": 0.45,
+            "ndcg_at_5": 1.0,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "python-backend-01-04",
+            "python-backend-01-02",
+            "python-backend-01-05",
+            "python-backend-01-01",
+            "software-internships-02-01",
+            "software-internships-02-05",
+            "software-internships-02-04",
+            "software-internships-02-02",
+            "python-backend-03-02",
+            "python-backend-05-01"
+          ]
+        }
+      }
+    },
+    {
+      "id": "fastapi-rest",
+      "query": "Build FastAPI REST endpoints with request validation and API contract tests",
+      "topic": "FastAPI and REST",
+      "coverage_gap": null,
+      "known_relevant": 12,
+      "methods": {
+        "semantic": {
+          "metrics": {
+            "precision_at_5": 1.0,
+            "recall_at_10": 0.8333333333333334,
+            "ndcg_at_5": 0.9908183105074706,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "python-backend-01-02",
+            "python-backend-01-04",
+            "python-backend-01-01",
+            "software-internships-02-01",
+            "python-backend-01-05",
+            "software-internships-02-04",
+            "full-stack-02-03",
+            "software-internships-02-03",
+            "full-stack-02-02",
+            "full-stack-02-05"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "precision_at_5": 0.8,
+            "recall_at_10": 0.75,
+            "ndcg_at_5": 0.9392116896542794,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "python-backend-01-02",
+            "python-backend-01-04",
+            "python-backend-01-01",
+            "python-backend-01-05",
+            "software-internships-03-03",
+            "full-stack-02-03",
+            "software-internships-02-01",
+            "full-stack-02-05",
+            "full-stack-02-02",
+            "full-stack-02-04"
+          ]
+        },
+        "keyword": {
+          "metrics": {
+            "precision_at_5": 0.8,
+            "recall_at_10": 0.3333333333333333,
+            "ndcg_at_5": 0.9392116896542794,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "python-backend-01-02",
+            "python-backend-01-04",
+            "python-backend-01-01",
+            "python-backend-01-05",
+            "devops-cloud-04-01",
+            "devops-cloud-04-04",
+            "software-internships-03-03",
+            "devops-cloud-04-02",
+            "devops-cloud-04-03",
+            "software-internships-03-02"
+          ]
+        }
+      }
+    },
+    {
+      "id": "django-celery",
+      "query": "Django Celery workers for background jobs",
+      "topic": "Exact skill",
+      "coverage_gap": null,
+      "known_relevant": 3,
+      "methods": {
+        "hybrid": {
+          "metrics": {
+            "precision_at_5": 0.6,
+            "recall_at_10": 1.0,
+            "ndcg_at_5": 0.9480407137699002,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "python-backend-02-04",
+            "python-backend-02-01",
+            "python-backend-02-02",
+            "python-backend-04-03",
+            "python-backend-01-02",
+            "python-backend-04-05",
+            "python-backend-04-04",
+            "python-backend-01-05",
+            "python-backend-03-03",
+            "python-backend-01-04"
+          ]
+        },
+        "keyword": {
+          "metrics": {
+            "precision_at_5": 0.6,
+            "recall_at_10": 1.0,
+            "ndcg_at_5": 0.9480407137699002,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "python-backend-02-01",
+            "python-backend-02-04",
+            "python-backend-02-02"
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "precision_at_5": 0.6,
+            "recall_at_10": 1.0,
+            "ndcg_at_5": 0.9480407137699002,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "python-backend-02-04",
+            "python-backend-02-02",
+            "python-backend-02-01",
+            "python-backend-04-03",
+            "python-backend-01-02",
+            "python-backend-04-05",
+            "python-backend-04-04",
+            "python-backend-01-05",
+            "python-backend-03-03",
+            "python-backend-01-04"
+          ]
+        }
+      }
+    },
+    {
+      "id": "webhook-retries",
+      "query": "Prevent duplicate deliveries and recover events across service boundaries",
+      "topic": "Paraphrase",
+      "coverage_gap": null,
+      "known_relevant": 14,
+      "methods": {
+        "keyword": {
+          "metrics": {
+            "precision_at_5": 0.6,
+            "recall_at_10": 0.2857142857142857,
+            "ndcg_at_5": 0.7558869364740775,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "python-backend-03-02",
+            "python-backend-03-05",
+            "frontend-03-02",
+            "python-backend-03-03",
+            "frontend-03-03",
+            "devops-cloud-01-03",
+            "other-05-04",
+            "frontend-01-02",
+            "full-stack-05-02",
+            "python-backend-05-02"
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "precision_at_5": 0.6,
+            "recall_at_10": 0.35714285714285715,
+            "ndcg_at_5": 0.31178764099103995,
+            "mrr_at_10": 0.3333333333333333
+          },
+          "ranked_ids": [
+            "other-05-02",
+            "other-01-02",
+            "python-backend-03-02",
+            "python-backend-05-04",
+            "full-stack-04-04",
+            "other-05-04",
+            "python-backend-05-01",
+            "full-stack-04-02",
+            "other-01-04",
+            "other-01-01"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "precision_at_5": 0.4,
+            "recall_at_10": 0.35714285714285715,
+            "ndcg_at_5": 0.4343240838255214,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "python-backend-03-02",
+            "other-05-04",
+            "other-05-02",
+            "python-backend-05-02",
+            "other-01-02",
+            "python-backend-03-04",
+            "python-backend-05-01",
+            "other-05-05",
+            "other-05-03",
+            "python-backend-05-03"
+          ]
+        }
+      }
+    },
+    {
+      "id": "react-accessible",
+      "query": "React frontend work on accessible forms and keyboard navigation",
+      "topic": "React and frontend",
+      "coverage_gap": null,
+      "known_relevant": 12,
+      "methods": {
+        "semantic": {
+          "metrics": {
+            "precision_at_5": 1.0,
+            "recall_at_10": 0.6666666666666666,
+            "ndcg_at_5": 0.9165323715184533,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "frontend-01-04",
+            "frontend-01-01",
+            "frontend-01-03",
+            "frontend-05-02",
+            "frontend-01-02",
+            "frontend-01-05",
+            "frontend-05-03",
+            "frontend-05-04",
+            "frontend-05-01",
+            "full-stack-02-05"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "precision_at_5": 1.0,
+            "recall_at_10": 0.6666666666666666,
+            "ndcg_at_5": 1.0,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "frontend-01-01",
+            "frontend-01-04",
+            "frontend-01-03",
+            "frontend-01-05",
+            "frontend-01-02",
+            "frontend-05-02",
+            "frontend-05-03",
+            "frontend-05-04",
+            "frontend-03-03",
+            "frontend-04-05"
+          ]
+        },
+        "keyword": {
+          "metrics": {
+            "precision_at_5": 1.0,
+            "recall_at_10": 0.4166666666666667,
+            "ndcg_at_5": 1.0,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "frontend-01-01",
+            "frontend-01-05",
+            "frontend-01-03",
+            "frontend-01-02",
+            "frontend-01-04",
+            "frontend-04-03",
+            "frontend-04-04",
+            "frontend-04-05",
+            "frontend-04-02",
+            "frontend-04-01"
+          ]
+        }
+      }
+    },
+    {
+      "id": "next-latency",
+      "query": "Next.js page performance, slow transitions, and duplicate network requests",
+      "topic": "Frontend performance",
+      "coverage_gap": null,
+      "known_relevant": 5,
+      "methods": {
+        "hybrid": {
+          "metrics": {
+            "precision_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "ndcg_at_5": 1.0,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "frontend-03-02",
+            "frontend-03-04",
+            "frontend-03-01",
+            "frontend-03-03",
+            "frontend-03-05",
+            "full-stack-01-04",
+            "full-stack-01-02",
+            "full-stack-01-01",
+            "full-stack-01-03",
+            "full-stack-04-04"
+          ]
+        },
+        "keyword": {
+          "metrics": {
+            "precision_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "ndcg_at_5": 1.0,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "frontend-03-02",
+            "frontend-03-01",
+            "frontend-03-04",
+            "frontend-03-03",
+            "frontend-03-05",
+            "full-stack-04-04",
+            "full-stack-04-01",
+            "full-stack-04-05",
+            "full-stack-04-03",
+            "full-stack-04-02"
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "precision_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "ndcg_at_5": 1.0,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "frontend-03-04",
+            "frontend-03-01",
+            "frontend-03-02",
+            "frontend-03-03",
+            "frontend-03-05",
+            "full-stack-01-04",
+            "full-stack-01-02",
+            "full-stack-01-01",
+            "frontend-01-04",
+            "full-stack-01-03"
+          ]
+        }
+      }
+    },
+    {
+      "id": "design-system-storybook",
+      "query": "Storybook design system components and visual regression coverage",
+      "topic": "React and frontend",
+      "coverage_gap": null,
+      "known_relevant": 4,
+      "methods": {
+        "keyword": {
+          "metrics": {
+            "precision_at_5": 0.8,
+            "recall_at_10": 1.0,
+            "ndcg_at_5": 0.97888138667067,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "frontend-02-05",
+            "frontend-02-02",
+            "frontend-02-01",
+            "frontend-02-04",
+            "frontend-04-04",
+            "frontend-04-05",
+            "frontend-04-03",
+            "frontend-04-01",
+            "frontend-04-02",
+            "frontend-01-02"
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "precision_at_5": 0.8,
+            "recall_at_10": 1.0,
+            "ndcg_at_5": 0.97888138667067,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "frontend-02-02",
+            "frontend-02-01",
+            "frontend-02-05",
+            "frontend-02-04",
+            "frontend-04-02",
+            "frontend-04-04",
+            "full-stack-05-04",
+            "data-engineering-03-02",
+            "frontend-04-05",
+            "frontend-04-01"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "precision_at_5": 0.8,
+            "recall_at_10": 1.0,
+            "ndcg_at_5": 0.97888138667067,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "frontend-02-02",
+            "frontend-02-05",
+            "frontend-02-01",
+            "frontend-02-04",
+            "frontend-04-04",
+            "frontend-04-02",
+            "frontend-04-05",
+            "frontend-04-01",
+            "frontend-04-03",
+            "ai-ml-05-02"
+          ]
+        }
+      }
+    },
+    {
+      "id": "visualization",
+      "query": "Build accessible interactive charts for dense time series",
+      "topic": "Paraphrase",
+      "coverage_gap": null,
+      "known_relevant": 10,
+      "methods": {
+        "semantic": {
+          "metrics": {
+            "precision_at_5": 1.0,
+            "recall_at_10": 0.9,
+            "ndcg_at_5": 1.0,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "frontend-04-02",
+            "frontend-04-04",
+            "frontend-04-01",
+            "frontend-04-05",
+            "frontend-04-03",
+            "full-stack-05-05",
+            "full-stack-05-02",
+            "full-stack-05-01",
+            "full-stack-05-04",
+            "data-engineering-02-01"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "precision_at_5": 1.0,
+            "recall_at_10": 0.9,
+            "ndcg_at_5": 1.0,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "frontend-04-02",
+            "frontend-04-04",
+            "frontend-04-01",
+            "frontend-04-05",
+            "frontend-04-03",
+            "full-stack-05-05",
+            "full-stack-05-02",
+            "frontend-05-01",
+            "full-stack-05-04",
+            "full-stack-05-01"
+          ]
+        },
+        "keyword": {
+          "metrics": {
+            "precision_at_5": 0.0,
+            "recall_at_10": 0.2,
+            "ndcg_at_5": 0.0,
+            "mrr_at_10": 0.1111111111111111
+          },
+          "ranked_ids": [
+            "devops-cloud-04-02",
+            "devops-cloud-04-04",
+            "devops-cloud-04-03",
+            "frontend-05-03",
+            "frontend-05-02",
+            "frontend-05-04",
+            "devops-cloud-04-01",
+            "frontend-05-01",
+            "frontend-04-05",
+            "frontend-04-01"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ml-drift",
+      "query": "Train machine learning models and detect feature drift",
+      "topic": "AI and ML",
+      "coverage_gap": null,
+      "known_relevant": 10,
+      "methods": {
+        "hybrid": {
+          "metrics": {
+            "precision_at_5": 1.0,
+            "recall_at_10": 0.5,
+            "ndcg_at_5": 1.0,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "ai-ml-01-03",
+            "ai-ml-01-01",
+            "ai-ml-01-05",
+            "ai-ml-01-04",
+            "ai-ml-01-02",
+            "ai-ml-03-01",
+            "ai-ml-03-05",
+            "ai-ml-03-02",
+            "ai-ml-02-05",
+            "ai-ml-02-02"
+          ]
+        },
+        "keyword": {
+          "metrics": {
+            "precision_at_5": 1.0,
+            "recall_at_10": 0.7,
+            "ndcg_at_5": 1.0,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "ai-ml-01-03",
+            "ai-ml-01-01",
+            "ai-ml-01-05",
+            "ai-ml-01-04",
+            "ai-ml-01-02",
+            "ai-ml-03-01",
+            "ai-ml-03-05",
+            "ai-ml-04-05",
+            "ai-ml-02-05",
+            "ai-ml-04-03"
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "precision_at_5": 1.0,
+            "recall_at_10": 0.5,
+            "ndcg_at_5": 1.0,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "ai-ml-01-01",
+            "ai-ml-01-03",
+            "ai-ml-01-05",
+            "ai-ml-01-02",
+            "ai-ml-01-04",
+            "ai-ml-03-03",
+            "ai-ml-03-02",
+            "ai-ml-03-01",
+            "data-engineering-02-02",
+            "ai-ml-03-05"
+          ]
+        }
+      }
+    },
+    {
+      "id": "nlp-documents",
+      "query": "Extract information from noisy business documents using Transformers",
+      "topic": "AI and ML",
+      "coverage_gap": null,
+      "known_relevant": 5,
+      "methods": {
+        "keyword": {
+          "metrics": {
+            "precision_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "ndcg_at_5": 1.0,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "ai-ml-02-05",
+            "ai-ml-02-02",
+            "ai-ml-02-01",
+            "ai-ml-02-04",
+            "ai-ml-02-03",
+            "data-engineering-03-03",
+            "data-engineering-03-02",
+            "data-engineering-03-01",
+            "data-engineering-03-05",
+            "data-engineering-05-02"
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "precision_at_5": 0.8,
+            "recall_at_10": 1.0,
+            "ndcg_at_5": 0.8687949224876581,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "ai-ml-02-02",
+            "ai-ml-02-05",
+            "ai-ml-02-04",
+            "ai-ml-02-01",
+            "data-engineering-03-02",
+            "ai-ml-02-03",
+            "data-engineering-03-03",
+            "data-engineering-05-02",
+            "other-01-02",
+            "data-engineering-05-01"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "precision_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "ndcg_at_5": 1.0,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "ai-ml-02-05",
+            "ai-ml-02-02",
+            "ai-ml-02-01",
+            "ai-ml-02-04",
+            "ai-ml-02-03",
+            "data-engineering-03-02",
+            "data-engineering-03-03",
+            "data-engineering-05-02",
+            "data-engineering-03-01",
+            "data-engineering-03-05"
+          ]
+        }
+      }
+    },
+    {
+      "id": "vision-quantization",
+      "query": "Optimize camera object detection with ONNX and model quantization",
+      "topic": "AI and ML",
+      "coverage_gap": null,
+      "known_relevant": 5,
+      "methods": {
+        "semantic": {
+          "metrics": {
+            "precision_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "ndcg_at_5": 1.0,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "ai-ml-03-01",
+            "ai-ml-03-05",
+            "ai-ml-03-02",
+            "ai-ml-03-03",
+            "ai-ml-03-04",
+            "ai-ml-02-05",
+            "ai-ml-02-01",
+            "ai-ml-01-01",
+            "ai-ml-01-05",
+            "ai-ml-01-02"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "precision_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "ndcg_at_5": 1.0,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "ai-ml-03-01",
+            "ai-ml-03-05",
+            "ai-ml-03-02",
+            "ai-ml-03-03",
+            "ai-ml-03-04",
+            "ai-ml-02-05",
+            "ai-ml-02-01",
+            "ai-ml-02-04",
+            "ai-ml-02-02",
+            "ai-ml-02-03"
+          ]
+        },
+        "keyword": {
+          "metrics": {
+            "precision_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "ndcg_at_5": 1.0,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "ai-ml-03-01",
+            "ai-ml-03-05",
+            "ai-ml-03-02",
+            "ai-ml-03-03",
+            "ai-ml-03-04",
+            "ai-ml-02-05",
+            "ai-ml-02-02",
+            "ai-ml-02-03",
+            "ai-ml-02-01",
+            "ai-ml-02-04"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ml-rollout",
+      "query": "Promote models with rollback gates and monitor live prediction latency",
+      "topic": "Paraphrase",
+      "coverage_gap": null,
+      "known_relevant": 5,
+      "methods": {
+        "hybrid": {
+          "metrics": {
+            "precision_at_5": 0.4,
+            "recall_at_10": 1.0,
+            "ndcg_at_5": 0.5587673329568479,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "ai-ml-04-02",
+            "ai-ml-01-02",
+            "ai-ml-01-01",
+            "ai-ml-04-01",
+            "ai-ml-01-03",
+            "ai-ml-04-04",
+            "ai-ml-01-04",
+            "ai-ml-01-05",
+            "ai-ml-04-03",
+            "ai-ml-04-05"
+          ]
+        },
+        "keyword": {
+          "metrics": {
+            "precision_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "ndcg_at_5": 1.0,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "ai-ml-04-02",
+            "ai-ml-04-01",
+            "ai-ml-04-05",
+            "ai-ml-04-03",
+            "ai-ml-04-04",
+            "ai-ml-01-04",
+            "ai-ml-01-02",
+            "ai-ml-01-05",
+            "ai-ml-01-03",
+            "ai-ml-01-01"
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "precision_at_5": 0.2,
+            "recall_at_10": 0.6,
+            "ndcg_at_5": 0.2694679340440724,
+            "mrr_at_10": 0.3333333333333333
+          },
+          "ranked_ids": [
+            "ai-ml-01-01",
+            "ai-ml-01-02",
+            "ai-ml-04-02",
+            "ai-ml-01-03",
+            "data-engineering-02-02",
+            "ai-ml-01-05",
+            "ai-ml-01-04",
+            "ai-ml-04-04",
+            "ai-ml-04-01",
+            "data-engineering-02-01"
+          ]
+        }
+      }
+    },
+    {
+      "id": "eval-regressions",
+      "query": "Build acceptance tests from reviewer disagreement and ambiguous AI inputs",
+      "topic": "AI evaluation",
+      "coverage_gap": null,
+      "known_relevant": 10,
+      "methods": {
+        "keyword": {
+          "metrics": {
+            "precision_at_5": 1.0,
+            "recall_at_10": 0.5,
+            "ndcg_at_5": 1.0,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "ai-ml-05-03",
+            "ai-ml-05-01",
+            "ai-ml-05-05",
+            "ai-ml-05-02",
+            "ai-ml-05-04",
+            "software-internships-03-05",
+            "software-internships-03-02",
+            "software-internships-03-04",
+            "devops-cloud-04-04",
+            "software-internships-03-01"
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "precision_at_5": 1.0,
+            "recall_at_10": 0.7,
+            "ndcg_at_5": 1.0,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "ai-ml-05-05",
+            "ai-ml-05-01",
+            "ai-ml-05-03",
+            "ai-ml-05-04",
+            "ai-ml-05-02",
+            "ai-ml-02-04",
+            "software-internships-03-05",
+            "software-internships-03-02",
+            "software-internships-03-04",
+            "ai-ml-02-02"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "precision_at_5": 1.0,
+            "recall_at_10": 0.5,
+            "ndcg_at_5": 1.0,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "ai-ml-05-05",
+            "ai-ml-05-03",
+            "ai-ml-05-01",
+            "ai-ml-05-02",
+            "ai-ml-05-04",
+            "software-internships-03-05",
+            "software-internships-03-02",
+            "software-internships-03-04",
+            "software-internships-03-01",
+            "software-internships-03-03"
+          ]
+        }
+      }
+    },
+    {
+      "id": "kubernetes-helm",
+      "query": "Kubernetes Helm rollout health checks and upgrade recovery",
+      "topic": "DevOps and Docker",
+      "coverage_gap": null,
+      "known_relevant": 8,
+      "methods": {
+        "semantic": {
+          "metrics": {
+            "precision_at_5": 0.6,
+            "recall_at_10": 0.5,
+            "ndcg_at_5": 0.8810683500986662,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "devops-cloud-02-01",
+            "devops-cloud-02-03",
+            "devops-cloud-02-05",
+            "python-backend-05-03",
+            "devops-cloud-03-05",
+            "python-backend-05-05",
+            "devops-cloud-03-01",
+            "devops-cloud-03-02",
+            "python-backend-05-04",
+            "ai-ml-04-03"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "precision_at_5": 0.8,
+            "recall_at_10": 0.875,
+            "ndcg_at_5": 0.9504088699980561,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "devops-cloud-02-01",
+            "devops-cloud-02-05",
+            "devops-cloud-02-03",
+            "devops-cloud-03-02",
+            "ai-ml-04-02",
+            "ai-ml-04-03",
+            "devops-cloud-03-05",
+            "ai-ml-04-04",
+            "python-backend-05-05",
+            "ai-ml-04-01"
+          ]
+        },
+        "keyword": {
+          "metrics": {
+            "precision_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "ndcg_at_5": 1.0,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "devops-cloud-02-05",
+            "devops-cloud-02-01",
+            "devops-cloud-02-03",
+            "ai-ml-04-02",
+            "ai-ml-04-03",
+            "devops-cloud-03-02",
+            "ai-ml-04-04",
+            "data-engineering-02-02",
+            "ai-ml-04-01",
+            "ai-ml-04-05"
+          ]
+        }
+      }
+    },
+    {
+      "id": "terraform-aws",
+      "query": "Terraform AWS infrastructure modules and disaster recovery exercises",
+      "topic": "Cloud infrastructure",
+      "coverage_gap": null,
+      "known_relevant": 5,
+      "methods": {
+        "hybrid": {
+          "metrics": {
+            "precision_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "ndcg_at_5": 1.0,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "devops-cloud-01-04",
+            "devops-cloud-01-02",
+            "devops-cloud-01-01",
+            "devops-cloud-01-03",
+            "devops-cloud-01-05",
+            "devops-cloud-05-02",
+            "devops-cloud-05-04",
+            "devops-cloud-05-01",
+            "devops-cloud-03-02",
+            "devops-cloud-04-01"
+          ]
+        },
+        "keyword": {
+          "metrics": {
+            "precision_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "ndcg_at_5": 1.0,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "devops-cloud-01-04",
+            "devops-cloud-01-01",
+            "devops-cloud-01-02",
+            "devops-cloud-01-03",
+            "devops-cloud-01-05",
+            "devops-cloud-05-04",
+            "devops-cloud-05-05",
+            "devops-cloud-05-02",
+            "devops-cloud-05-03",
+            "devops-cloud-05-01"
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "precision_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "ndcg_at_5": 1.0,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "devops-cloud-01-04",
+            "devops-cloud-01-02",
+            "devops-cloud-01-01",
+            "devops-cloud-01-03",
+            "devops-cloud-01-05",
+            "ai-ml-04-01",
+            "devops-cloud-04-01",
+            "devops-cloud-05-02",
+            "devops-cloud-04-04",
+            "devops-cloud-03-03"
+          ]
+        }
+      }
+    },
+    {
+      "id": "docker-release",
+      "query": "GitHub Actions Docker reproducible deployment artifacts and release rollback",
+      "topic": "DevOps and Docker",
+      "coverage_gap": null,
+      "known_relevant": 12,
+      "methods": {
+        "keyword": {
+          "metrics": {
+            "precision_at_5": 1.0,
+            "recall_at_10": 0.8333333333333334,
+            "ndcg_at_5": 1.0,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "devops-cloud-04-02",
+            "devops-cloud-04-03",
+            "devops-cloud-04-01",
+            "devops-cloud-04-04",
+            "ai-ml-04-05",
+            "python-backend-04-03",
+            "ai-ml-04-04",
+            "ai-ml-04-02",
+            "python-backend-04-04",
+            "ai-ml-04-01"
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "precision_at_5": 1.0,
+            "recall_at_10": 0.75,
+            "ndcg_at_5": 1.0,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "devops-cloud-04-02",
+            "devops-cloud-04-04",
+            "devops-cloud-04-01",
+            "devops-cloud-04-03",
+            "ai-ml-04-02",
+            "ai-ml-04-01",
+            "ai-ml-04-04",
+            "python-backend-04-02",
+            "devops-cloud-02-01",
+            "ai-ml-04-05"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "precision_at_5": 1.0,
+            "recall_at_10": 0.8333333333333334,
+            "ndcg_at_5": 1.0,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "devops-cloud-04-02",
+            "devops-cloud-04-04",
+            "devops-cloud-04-03",
+            "devops-cloud-04-01",
+            "ai-ml-04-02",
+            "ai-ml-04-04",
+            "ai-ml-04-05",
+            "ai-ml-04-01",
+            "python-backend-04-02",
+            "python-backend-04-03"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sre-alerts",
+      "query": "Set service-level objectives and reduce alerts that do not affect users",
+      "topic": "Paraphrase",
+      "coverage_gap": null,
+      "known_relevant": 9,
+      "methods": {
+        "semantic": {
+          "metrics": {
+            "precision_at_5": 0.0,
+            "recall_at_10": 0.2222222222222222,
+            "ndcg_at_5": 0.0,
+            "mrr_at_10": 0.14285714285714285
+          },
+          "ranked_ids": [
+            "other-05-04",
+            "other-03-03",
+            "other-05-02",
+            "other-03-04",
+            "other-05-01",
+            "data-engineering-05-02",
+            "devops-cloud-03-01",
+            "other-05-03",
+            "devops-cloud-03-03",
+            "other-03-01"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "precision_at_5": 0.4,
+            "recall_at_10": 0.4444444444444444,
+            "ndcg_at_5": 0.5979795890554701,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "devops-cloud-03-03",
+            "devops-cloud-03-01",
+            "other-05-03",
+            "other-05-02",
+            "other-05-01",
+            "devops-cloud-03-05",
+            "other-05-04",
+            "python-backend-05-03",
+            "other-05-05",
+            "ai-ml-05-03"
+          ]
+        },
+        "keyword": {
+          "metrics": {
+            "precision_at_5": 0.6,
+            "recall_at_10": 0.4444444444444444,
+            "ndcg_at_5": 0.781304342235672,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "devops-cloud-03-03",
+            "devops-cloud-03-05",
+            "devops-cloud-03-01",
+            "other-05-03",
+            "frontend-03-03",
+            "python-backend-05-03",
+            "devops-cloud-05-03",
+            "devops-cloud-01-03",
+            "software-internships-03-03",
+            "ai-ml-05-03"
+          ]
+        }
+      }
+    },
+    {
+      "id": "airflow-etl",
+      "query": "Python SQL Airflow ETL pipelines with backfills for late data",
+      "topic": "Data engineering",
+      "coverage_gap": null,
+      "known_relevant": 6,
+      "methods": {
+        "hybrid": {
+          "metrics": {
+            "precision_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "ndcg_at_5": 1.0,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "data-engineering-01-03",
+            "data-engineering-01-04",
+            "data-engineering-01-02",
+            "data-engineering-05-01",
+            "data-engineering-05-02",
+            "data-engineering-05-05",
+            "data-engineering-02-04",
+            "data-engineering-02-01",
+            "python-backend-03-02",
+            "data-engineering-05-03"
+          ]
+        },
+        "keyword": {
+          "metrics": {
+            "precision_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "ndcg_at_5": 1.0,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "data-engineering-01-03",
+            "data-engineering-01-02",
+            "data-engineering-01-04",
+            "data-engineering-05-05",
+            "data-engineering-05-01",
+            "data-engineering-05-02",
+            "data-engineering-05-03",
+            "data-engineering-02-03",
+            "data-engineering-02-01",
+            "data-engineering-02-04"
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "precision_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "ndcg_at_5": 1.0,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "data-engineering-01-04",
+            "data-engineering-01-02",
+            "data-engineering-01-03",
+            "data-engineering-05-01",
+            "data-engineering-05-02",
+            "python-backend-03-02",
+            "python-backend-03-04",
+            "python-backend-01-02",
+            "data-engineering-02-04",
+            "data-engineering-05-05"
+          ]
+        }
+      }
+    },
+    {
+      "id": "streaming-event-time",
+      "query": "Handle out-of-order events and consumer lag in Kafka pipelines",
+      "topic": "Data engineering",
+      "coverage_gap": null,
+      "known_relevant": 4,
+      "methods": {
+        "keyword": {
+          "metrics": {
+            "precision_at_5": 0.4,
+            "recall_at_10": 1.0,
+            "ndcg_at_5": 0.4287364192662005,
+            "mrr_at_10": 0.25
+          },
+          "ranked_ids": [
+            "data-engineering-01-02",
+            "data-engineering-01-03",
+            "data-engineering-01-04",
+            "data-engineering-02-01",
+            "data-engineering-02-03",
+            "data-engineering-02-04",
+            "data-engineering-02-02",
+            "other-05-02",
+            "other-05-01",
+            "other-05-04"
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "precision_at_5": 0.8,
+            "recall_at_10": 1.0,
+            "ndcg_at_5": 0.985645752110898,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "data-engineering-02-01",
+            "data-engineering-02-04",
+            "data-engineering-02-02",
+            "data-engineering-01-04",
+            "data-engineering-02-03",
+            "data-engineering-04-02",
+            "data-engineering-01-02",
+            "data-engineering-04-01",
+            "data-engineering-04-04",
+            "data-engineering-04-03"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "precision_at_5": 0.6,
+            "recall_at_10": 1.0,
+            "ndcg_at_5": 0.7562813604074867,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "data-engineering-02-01",
+            "data-engineering-01-04",
+            "data-engineering-01-02",
+            "data-engineering-02-04",
+            "data-engineering-02-02",
+            "data-engineering-02-03",
+            "data-engineering-01-03",
+            "other-01-02",
+            "other-01-03",
+            "other-05-02"
+          ]
+        }
+      }
+    },
+    {
+      "id": "dbt-models",
+      "query": "dbt SQL transformation models with tested business metrics",
+      "topic": "Exact skill",
+      "coverage_gap": null,
+      "known_relevant": 8,
+      "methods": {
+        "semantic": {
+          "metrics": {
+            "precision_at_5": 1.0,
+            "recall_at_10": 0.875,
+            "ndcg_at_5": 0.8777221344374128,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "data-engineering-03-02",
+            "data-engineering-05-02",
+            "data-engineering-03-01",
+            "data-engineering-03-04",
+            "data-engineering-03-03",
+            "data-engineering-03-05",
+            "data-engineering-01-02",
+            "data-engineering-05-03",
+            "data-engineering-01-04",
+            "full-stack-05-04"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "precision_at_5": 1.0,
+            "recall_at_10": 0.875,
+            "ndcg_at_5": 0.9250256699929476,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "data-engineering-03-02",
+            "data-engineering-03-01",
+            "data-engineering-03-03",
+            "data-engineering-03-05",
+            "data-engineering-05-02",
+            "data-engineering-03-04",
+            "data-engineering-01-02",
+            "data-engineering-05-03",
+            "full-stack-05-02",
+            "data-engineering-01-03"
+          ]
+        },
+        "keyword": {
+          "metrics": {
+            "precision_at_5": 0.8,
+            "recall_at_10": 0.625,
+            "ndcg_at_5": 0.8687949224876581,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "data-engineering-03-03",
+            "data-engineering-03-01",
+            "data-engineering-03-02",
+            "data-engineering-03-05",
+            "software-internships-03-02",
+            "software-internships-03-05",
+            "software-internships-03-04",
+            "software-internships-03-01",
+            "software-internships-03-03",
+            "data-engineering-03-04"
+          ]
+        }
+      }
+    },
+    {
+      "id": "spark-parquet",
+      "query": "Spark Parquet compaction, partition maintenance and schema evolution",
+      "topic": "Exact skill",
+      "coverage_gap": null,
+      "known_relevant": 4,
+      "methods": {
+        "hybrid": {
+          "metrics": {
+            "precision_at_5": 0.8,
+            "recall_at_10": 1.0,
+            "ndcg_at_5": 0.97888138667067,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "data-engineering-04-01",
+            "data-engineering-04-02",
+            "data-engineering-04-04",
+            "data-engineering-04-03",
+            "data-engineering-02-02",
+            "data-engineering-02-04",
+            "data-engineering-02-01",
+            "data-engineering-02-03",
+            "data-engineering-03-04",
+            "data-engineering-05-03"
+          ]
+        },
+        "keyword": {
+          "metrics": {
+            "precision_at_5": 0.8,
+            "recall_at_10": 1.0,
+            "ndcg_at_5": 0.97888138667067,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "data-engineering-04-01",
+            "data-engineering-04-02",
+            "data-engineering-04-04",
+            "data-engineering-04-03",
+            "data-engineering-02-02",
+            "data-engineering-02-01",
+            "data-engineering-02-03",
+            "data-engineering-02-04",
+            "python-backend-03-05",
+            "devops-cloud-05-02"
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "precision_at_5": 0.8,
+            "recall_at_10": 1.0,
+            "ndcg_at_5": 0.97888138667067,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "data-engineering-04-01",
+            "data-engineering-04-02",
+            "data-engineering-04-03",
+            "data-engineering-04-04",
+            "data-engineering-02-04",
+            "data-engineering-02-02",
+            "data-engineering-02-01",
+            "data-engineering-02-03",
+            "data-engineering-01-02",
+            "data-engineering-01-04"
+          ]
+        }
+      }
+    },
+    {
+      "id": "python-internships",
+      "query": "Python backend internships to build API features with a mentor",
+      "topic": "Internships",
+      "coverage_gap": null,
+      "known_relevant": 13,
+      "methods": {
+        "keyword": {
+          "metrics": {
+            "precision_at_5": 0.4,
+            "recall_at_10": 0.38461538461538464,
+            "ndcg_at_5": 0.4703652827859579,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "python-backend-01-05",
+            "python-backend-01-04",
+            "python-backend-01-01",
+            "python-backend-01-02",
+            "software-internships-02-01",
+            "python-backend-05-05",
+            "python-backend-02-04",
+            "python-backend-05-03",
+            "software-internships-02-03",
+            "software-internships-02-02"
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "precision_at_5": 0.8,
+            "recall_at_10": 0.5384615384615384,
+            "ndcg_at_5": 0.830419897363192,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "python-backend-01-05",
+            "software-internships-02-02",
+            "python-backend-04-05",
+            "software-internships-02-01",
+            "software-internships-02-04",
+            "software-internships-01-01",
+            "software-internships-02-03",
+            "software-internships-01-02",
+            "python-backend-01-01",
+            "python-backend-03-05"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "precision_at_5": 0.8,
+            "recall_at_10": 0.46153846153846156,
+            "ndcg_at_5": 0.8539316501572934,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "python-backend-01-05",
+            "software-internships-02-01",
+            "software-internships-02-02",
+            "python-backend-01-01",
+            "software-internships-02-03",
+            "software-internships-02-04",
+            "python-backend-01-04",
+            "software-internships-02-05",
+            "python-backend-01-02",
+            "python-backend-04-05"
+          ]
+        }
+      }
+    },
+    {
+      "id": "web-internships",
+      "query": "Frontend internship building responsive pages and handling loading states",
+      "topic": "Internships",
+      "coverage_gap": null,
+      "known_relevant": 8,
+      "methods": {
+        "semantic": {
+          "metrics": {
+            "precision_at_5": 0.8,
+            "recall_at_10": 0.75,
+            "ndcg_at_5": 0.6749890909027346,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "frontend-03-05",
+            "software-internships-05-03",
+            "software-internships-05-05",
+            "software-internships-05-01",
+            "frontend-03-03",
+            "frontend-03-01",
+            "frontend-01-05",
+            "frontend-03-04",
+            "frontend-03-02",
+            "software-internships-05-04"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "precision_at_5": 0.4,
+            "recall_at_10": 0.5,
+            "ndcg_at_5": 0.20158512119398195,
+            "mrr_at_10": 1.0
+          },
+          "ranked_ids": [
+            "frontend-03-05",
+            "frontend-03-03",
+            "frontend-03-02",
+            "frontend-03-01",
+            "frontend-01-05",
+            "frontend-03-04",
+            "frontend-04-05",
+            "software-internships-05-03",
+            "frontend-01-02",
+            "software-internships-05-05"
+          ]
+        },
+        "keyword": {
+          "metrics": {
+            "precision_at_5": 0.2,
+            "recall_at_10": 0.25,
+            "ndcg_at_5": 0.09170839917194037,
+            "mrr_at_10": 0.5
+          },
+          "ranked_ids": [
+            "frontend-03-02",
+            "frontend-03-05",
+            "frontend-03-03",
+            "frontend-04-05",
+            "frontend-04-01",
+            "frontend-03-01",
+            "frontend-03-04",
+            "frontend-01-05",
+            "frontend-01-02",
+            "frontend-04-03"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ambiguity-platform",
+      "query": "Platform work for people shipping models",
+      "topic": "Difficult or ambiguous",
+      "coverage_gap": null,
+      "known_relevant": 10,
+      "methods": {
+        "hybrid": {
+          "metrics": {
+            "precision_at_5": 0.6,
+            "recall_at_10": 0.3,
+            "ndcg_at_5": 0.3149344436140789,
+            "mrr_at_10": 0.3333333333333333
+          },
+          "ranked_ids": [
+            "python-backend-04-04",
+            "full-stack-01-03",
+            "ai-ml-01-01",
+            "ai-ml-01-02",
+            "ai-ml-04-05",
+            "frontend-02-05",
+            "devops-cloud-05-05",
+            "ai-ml-02-02",
+            "python-backend-04-03",
+            "full-stack-04-04"
+          ]
+        },
+        "keyword": {
+          "metrics": {
+            "precision_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "ndcg_at_5": 0.14285714285714285,
+            "mrr_at_10": 0.0
+          },
+          "ranked_ids": [
+            "python-backend-04-03",
+            "devops-cloud-02-03",
+            "devops-cloud-02-05",
+            "python-backend-04-05",
+            "python-backend-04-04",
+            "python-backend-04-02",
+            "devops-cloud-02-01",
+            "other-05-05",
+            "other-05-03",
+            "other-05-04"
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "precision_at_5": 0.2,
+            "recall_at_10": 0.1,
+            "ndcg_at_5": 0.17965653540857265,
+            "mrr_at_10": 0.2
+          },
+          "ranked_ids": [
+            "python-backend-04-04",
+            "full-stack-04-04",
+            "full-stack-04-02",
+            "full-stack-01-01",
+            "ai-ml-04-02",
+            "full-stack-01-02",
+            "full-stack-04-03",
+            "ai-ml-02-03",
+            "full-stack-04-01",
+            "full-stack-04-05"
+          ]
+        }
+      }
+    },
+    {
+      "id": "rag-citations",
+      "query": "Build retrieval-augmented LLM answers with cited source passages",
+      "topic": "Coverage gap",
+      "coverage_gap": "No active listing describes an end-to-end RAG and citation workflow. Available NLP and evaluation roles are adjacent.",
+      "known_relevant": 0,
+      "methods": {
+        "keyword": {
+          "metrics": {
+            "precision_at_5": 0.0,
+            "recall_at_10": null,
+            "ndcg_at_5": null,
+            "mrr_at_10": 0.0
+          },
+          "ranked_ids": [
+            "devops-cloud-04-02",
+            "devops-cloud-04-01",
+            "devops-cloud-04-04",
+            "devops-cloud-04-03",
+            "data-engineering-01-03",
+            "frontend-01-05",
+            "ai-ml-05-03",
+            "frontend-01-02",
+            "full-stack-03-01",
+            "data-engineering-03-03"
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "precision_at_5": 0.0,
+            "recall_at_10": null,
+            "ndcg_at_5": null,
+            "mrr_at_10": 0.0
+          },
+          "ranked_ids": [
+            "ai-ml-02-04",
+            "ai-ml-02-02",
+            "ai-ml-02-01",
+            "ai-ml-02-05",
+            "devops-cloud-04-03",
+            "full-stack-03-04",
+            "software-internships-02-04",
+            "devops-cloud-04-02",
+            "devops-cloud-04-04",
+            "frontend-05-01"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "precision_at_5": 0.0,
+            "recall_at_10": null,
+            "ndcg_at_5": null,
+            "mrr_at_10": 0.0
+          },
+          "ranked_ids": [
+            "devops-cloud-04-02",
+            "devops-cloud-04-03",
+            "devops-cloud-04-04",
+            "devops-cloud-04-01",
+            "full-stack-03-01",
+            "data-engineering-03-03",
+            "data-engineering-03-04",
+            "ai-ml-01-01",
+            "ai-ml-01-03",
+            "full-stack-05-04"
+          ]
+        }
+      }
+    },
+    {
+      "id": "langgraph-agents",
+      "query": "LangGraph tool-calling agents with durable conversation checkpoints",
+      "topic": "Coverage gap",
+      "coverage_gap": "No active listing names LangGraph or describes a tool-calling conversational agent with durable state.",
+      "known_relevant": 0,
+      "methods": {
+        "semantic": {
+          "metrics": {
+            "precision_at_5": 0.0,
+            "recall_at_10": null,
+            "ndcg_at_5": null,
+            "mrr_at_10": 0.0
+          },
+          "ranked_ids": [
+            "ai-ml-02-02",
+            "ai-ml-02-05",
+            "ai-ml-02-01",
+            "ai-ml-02-03",
+            "ai-ml-02-04",
+            "devops-cloud-03-03",
+            "devops-cloud-03-02",
+            "python-backend-05-01",
+            "python-backend-03-02",
+            "python-backend-05-04"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "precision_at_5": 0.0,
+            "recall_at_10": null,
+            "ndcg_at_5": null,
+            "mrr_at_10": 0.0
+          },
+          "ranked_ids": [
+            "full-stack-03-03",
+            "full-stack-03-04",
+            "full-stack-03-05",
+            "software-internships-04-04",
+            "ai-ml-04-04",
+            "software-internships-04-02",
+            "ai-ml-02-02",
+            "ai-ml-02-05",
+            "ai-ml-02-01",
+            "software-internships-04-03"
+          ]
+        },
+        "keyword": {
+          "metrics": {
+            "precision_at_5": 0.0,
+            "recall_at_10": null,
+            "ndcg_at_5": null,
+            "mrr_at_10": 0.0
+          },
+          "ranked_ids": [
+            "software-internships-04-02",
+            "software-internships-04-04",
+            "software-internships-04-03",
+            "software-internships-04-01",
+            "full-stack-03-01",
+            "full-stack-03-03",
+            "software-internships-04-05",
+            "full-stack-03-04",
+            "full-stack-03-05",
+            "full-stack-03-02"
+          ]
+        }
+      }
+    },
+    {
+      "id": "embedded-rust",
+      "query": "Embedded Rust firmware for automotive CAN buses",
+      "topic": "Coverage gap",
+      "coverage_gap": "No active listing covers embedded Rust, automotive firmware, or CAN bus implementation.",
+      "known_relevant": 0,
+      "methods": {
+        "hybrid": {
+          "metrics": {
+            "precision_at_5": 0.0,
+            "recall_at_10": null,
+            "ndcg_at_5": null,
+            "mrr_at_10": 0.0
+          },
+          "ranked_ids": [
+            "devops-cloud-03-01",
+            "python-backend-05-03",
+            "devops-cloud-03-05",
+            "devops-cloud-02-03",
+            "devops-cloud-02-05",
+            "devops-cloud-02-01",
+            "full-stack-05-01",
+            "devops-cloud-03-02",
+            "python-backend-05-01",
+            "ai-ml-02-04"
+          ]
+        },
+        "keyword": {
+          "metrics": {
+            "precision_at_5": 0.0,
+            "recall_at_10": null,
+            "ndcg_at_5": null,
+            "mrr_at_10": 0.0
+          },
+          "ranked_ids": []
+        },
+        "semantic": {
+          "metrics": {
+            "precision_at_5": 0.0,
+            "recall_at_10": null,
+            "ndcg_at_5": null,
+            "mrr_at_10": 0.0
+          },
+          "ranked_ids": [
+            "devops-cloud-03-01",
+            "python-backend-05-03",
+            "devops-cloud-03-05",
+            "devops-cloud-02-03",
+            "devops-cloud-02-05",
+            "devops-cloud-02-01",
+            "full-stack-05-01",
+            "devops-cloud-03-02",
+            "python-backend-05-01",
+            "ai-ml-02-04"
+          ]
+        }
+      }
+    },
+    {
+      "id": "llm-finetuning",
+      "query": "Fine-tune and serve a chat LLM with LoRA and vLLM",
+      "topic": "Coverage gap",
+      "coverage_gap": "No active listing describes chat LLM fine-tuning or LoRA/vLLM serving.",
+      "known_relevant": 0,
+      "methods": {
+        "keyword": {
+          "metrics": {
+            "precision_at_5": 0.0,
+            "recall_at_10": null,
+            "ndcg_at_5": null,
+            "mrr_at_10": 0.0
+          },
+          "ranked_ids": [
+            "devops-cloud-03-05",
+            "data-engineering-04-04",
+            "data-engineering-04-03",
+            "devops-cloud-03-01",
+            "devops-cloud-03-03"
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "precision_at_5": 0.0,
+            "recall_at_10": null,
+            "ndcg_at_5": null,
+            "mrr_at_10": 0.0
+          },
+          "ranked_ids": [
+            "data-engineering-02-04",
+            "data-engineering-02-02",
+            "ai-ml-02-01",
+            "full-stack-01-04",
+            "data-engineering-02-03",
+            "data-engineering-02-01",
+            "full-stack-04-03",
+            "full-stack-01-03",
+            "data-engineering-05-05",
+            "frontend-03-04"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "precision_at_5": 0.0,
+            "recall_at_10": null,
+            "ndcg_at_5": null,
+            "mrr_at_10": 0.0
+          },
+          "ranked_ids": [
+            "data-engineering-04-04",
+            "devops-cloud-03-03",
+            "devops-cloud-03-05",
+            "data-engineering-02-04",
+            "data-engineering-02-02",
+            "ai-ml-02-01",
+            "data-engineering-04-03",
+            "full-stack-01-04",
+            "devops-cloud-03-01",
+            "data-engineering-02-03"
+          ]
+        }
+      }
+    }
+  ],
+  "constraints": {
+    "cases": [
+      {
+        "id": "remote",
+        "name": "Remote only",
+        "passed": true,
+        "returned_jobs": 3,
+        "violations": 0,
+        "evidence": "Only remote listings qualify, including those without a location."
+      },
+      {
+        "id": "internship",
+        "name": "Internships only",
+        "passed": true,
+        "returned_jobs": 4,
+        "violations": 0,
+        "evidence": "Missing employment metadata and non-internships are excluded."
+      },
+      {
+        "id": "onsite-city",
+        "name": "On-site in one city",
+        "passed": true,
+        "returned_jobs": 1,
+        "violations": 0,
+        "evidence": "City-only Pune matches Pune, India and excludes Mumbai, hybrid, and missing locations."
+      },
+      {
+        "id": "mixed",
+        "name": "Remote or on-site in one city",
+        "passed": true,
+        "returned_jobs": 4,
+        "violations": 0,
+        "evidence": "Remote jobs satisfy the location exception. On-site jobs must match Pune."
+      },
+      {
+        "id": "unknown",
+        "name": "Missing mandatory metadata",
+        "passed": true,
+        "returned_jobs": 1,
+        "violations": 0,
+        "evidence": "Checked independent missing-mode, missing-employment, and missing-location probes and reason codes."
+      },
+      {
+        "id": "inactive",
+        "name": "Inactive job exclusion",
+        "passed": true,
+        "returned_jobs": 8,
+        "violations": 0,
+        "evidence": "An inactive listing with identical search evidence is excluded even without candidate restrictions."
+      },
+      {
+        "id": "empty",
+        "name": "No eligible matches",
+        "passed": true,
+        "returned_jobs": 0,
+        "violations": 0,
+        "evidence": "A location outside the fixture returned zero jobs without relaxing eligibility."
+      },
+      {
+        "id": "update",
+        "name": "Saved preferences affect next search",
+        "passed": true,
+        "returned_jobs": 3,
+        "violations": 0,
+        "evidence": "Used the real PATCH service and checked that the internship rule survived, recommendations changed, and one audit event was recorded."
+      },
+      {
+        "id": "pre-limit",
+        "name": "Filter before both top-40 pools",
+        "passed": true,
+        "returned_jobs": 1,
+        "violations": 0,
+        "evidence": "The eligible listing was absent from both unfiltered top-40 pools of tied probes, then returned with the location constraint."
+      }
+    ],
+    "executed": 9,
+    "passed": 9,
+    "failed": 0,
+    "returned_jobs": 25,
+    "violations": 0,
+    "violation_rate": 0.0
+  },
+  "analysis": {
+    "hybrid_improved": [
+      "ambiguity-platform",
+      "dbt-models",
+      "python-internships"
+    ],
+    "hybrid_regressed": [
+      "web-internships",
+      "ml-rollout",
+      "webhook-retries",
+      "streaming-event-time",
+      "sre-alerts",
+      "fastapi-rest",
+      "kubernetes-helm"
+    ],
+    "disagreements": [
+      "visualization",
+      "sre-alerts",
+      "ml-rollout",
+      "web-internships",
+      "streaming-event-time",
+      "webhook-retries",
+      "python-internships"
+    ],
+    "retrieval_misses": [
+      {
+        "query_id": "ambiguity-platform",
+        "methods": [
+          "keyword"
+        ]
+      }
+    ],
+    "coverage_gaps": [
+      "rag-citations",
+      "langgraph-agents",
+      "embedded-rust",
+      "llm-finetuning"
+    ],
+    "disagreement_threshold": 0.2
+  }
+}

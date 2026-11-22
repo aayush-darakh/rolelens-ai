@@ -1,0 +1,17 @@
+**
+!package.json
+!package-lock.json
+!next.config.ts
+!tsconfig.json
+!src/
+!src/**
+!public/
+!public/**
+**/.env*
+**/.git*
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/secrets/
+**/.cache/

@@ -1,0 +1,71 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+/backend/.cache/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+.direnv/
+.envrc
+.netrc
+.npmrc
+.pypirc
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ecdsa
+id_ed25519
+
+# Local tools and overrides
+.vscode/
+.idea/
+compose.override.yml
+compose.override.yaml
+docker-compose.override.yml
+docker-compose.override.yaml
+
+# Database backups and Docker exports
+backups/
+docker-images/
+*.dump
+*.pgdump
+*.backup
+*.sql.gz
+*.sql.bak
+backup*.sql
+dump*.sql
+*.oci.tar
+
+# Model weights outside the normal cache directory
+*.safetensors
+*.onnx
+*.pt
+*.pth
+*.gguf
+
+# Node.js and Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
