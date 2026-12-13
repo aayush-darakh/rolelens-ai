@@ -19,6 +19,15 @@ COPY app ./app
 COPY evals ./evals
 USER rolelens
 RUN python -c 'from app.search.embeddings import encode_search_query; encode_search_query("RoleLens embedding readiness")'
+
+# Apply fixes for the Debian packages flagged in the Python slim base image.
+USER root
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends --only-upgrade \
+        apt libc-bin libc6 libssl3t64 openssl zlib1g \
+    && rm -rf /var/lib/apt/lists/*
+
+USER rolelens
 ENV HF_HUB_OFFLINE=1
 EXPOSE 8000
 CMD ["python", "-m", "app.docker_start"]
