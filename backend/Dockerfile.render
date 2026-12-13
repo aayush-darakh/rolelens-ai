@@ -1,0 +1,24 @@
+FROM python:3.13.17-slim-trixie
+
+ENV PATH="/opt/venv/bin:${PATH}" \
+    PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 \
+    HF_HOME=/app/.cache/models HF_HUB_DISABLE_TELEMETRY=1 HF_HUB_DISABLE_XET=1 \
+    ROLELENS_EMBEDDING_BACKEND=onnx MALLOC_ARENA_MAX=2 OMP_NUM_THREADS=1
+
+WORKDIR /app
+COPY requirements.txt requirements-onnx.txt ./
+RUN --mount=type=cache,target=/root/.cache/pip python -m venv /opt/venv \
+    && sed -E '/^(--extra-index-url|sentence-transformers==|torch==|pytest==)/d' requirements.txt > /tmp/requirements-runtime.txt \
+    && pip install -r /tmp/requirements-runtime.txt -r requirements-onnx.txt \
+    && pip check \
+    && groupadd --gid 10001 rolelens \
+    && useradd --uid 10001 --gid rolelens --create-home rolelens \
+    && install -d -o rolelens -g rolelens /app/.cache/models
+
+COPY app ./app
+COPY evals ./evals
+USER rolelens
+RUN python -c 'from app.search.embeddings import encode_search_query; encode_search_query("RoleLens embedding readiness")'
+ENV HF_HUB_OFFLINE=1
+EXPOSE 8000
+CMD ["python", "-m", "app.docker_start"]

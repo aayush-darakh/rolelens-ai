@@ -1,6 +1,7 @@
 from uuid import UUID
 
 from sqlalchemy import and_, exists, select
+from sqlalchemy.sql.elements import ColumnElement
 from sqlalchemy.orm import Session
 
 from app.models import Job, UserProfile
@@ -42,11 +43,12 @@ def _eligibility_query(rules: tuple[EligibilityRule, ...]):
 
 
 def _exclusion_examples(
-    db: Session, rules: tuple[EligibilityRule, ...], policy: HardConstraints
+    db: Session, rules: tuple[EligibilityRule, ...], policy: HardConstraints,
+    scope: tuple[ColumnElement[bool], ...],
 ) -> list[ExcludedJob]:
     rows = db.execute(
         _eligibility_query(rules)
-        .where(~and_(*(rule.passes for rule in rules)))
+        .where(*scope, ~and_(*(rule.passes for rule in rules)))
         .order_by(Job.id)
         .limit(MAX_EXCLUSION_EXAMPLES)
     ).mappings()
@@ -71,8 +73,9 @@ def _recommendations(
     rules: tuple[EligibilityRule, ...],
     policy: HardConstraints,
     additional_policy: HardConstraints | None,
+    scope: tuple[ColumnElement[bool], ...],
 ) -> list[PersonalizedJobResult]:
-    conditions = tuple(rule.passes for rule in rules)
+    conditions = scope + tuple(rule.passes for rule in rules)
     if additional_policy is not None:
         conditions += tuple(rule.passes for rule in build_eligibility_rules(additional_policy))
     if not db.scalar(select(exists().where(*conditions))):
@@ -126,6 +129,7 @@ def search_personalized(
     request: PersonalizedSearchRequest,
     *,
     additional_policy: HardConstraints | None = None,
+    synthetic_only: bool = False,
 ) -> PersonalizedSearchResponse | None:
     profile = db.get(UserProfile, request.profile_id)
     if profile is None:
@@ -133,27 +137,29 @@ def search_personalized(
 
     policy = validate_hard_constraints(profile.constraints.get(HARD_CONSTRAINTS_KEY, {}))
     rules = build_eligibility_rules(policy)
-    results = _recommendations(db, request, profile, rules, policy, additional_policy)
+    scope = (Job.source == SYNTHETIC_SOURCE,) if synthetic_only else ()
+    results = _recommendations(db, request, profile, rules, policy, additional_policy, scope)
     return PersonalizedSearchResponse(
         profile_id=request.profile_id,
         query=request.query,
         results=results,
         total_returned=len(results),
         evaluated_constraints=[rule.name for rule in rules],
-        exclusions=_exclusion_examples(db, rules, policy) if request.include_exclusions else [],
+        exclusions=_exclusion_examples(db, rules, policy, scope) if request.include_exclusions else [],
     )
 
 
-def explain_job_match(db: Session, profile_id: UUID, job_id: UUID) -> JobMatchEvidence | None:
+def explain_job_match(db: Session, profile_id: UUID, job_id: UUID, *, synthetic_only: bool = False) -> JobMatchEvidence | None:
     profile = db.get(UserProfile, profile_id)
     if profile is None:
         return None
     policy = validate_hard_constraints(profile.constraints.get(HARD_CONSTRAINTS_KEY, {}))
     rules = build_eligibility_rules(policy)
+    scope = (Job.source == SYNTHETIC_SOURCE,) if synthetic_only else ()
     row = db.execute(
         _eligibility_query(rules)
         .add_columns(Job.required_skills, Job.preferred_skills)
-        .where(Job.id == job_id)
+        .where(Job.id == job_id, *scope)
     ).mappings().one_or_none()
     if row is None:
         return None

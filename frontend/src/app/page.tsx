@@ -5,6 +5,7 @@ import { Icon } from "@/components/icon";
 import { SystemStatus } from "@/components/system-status";
 import { workspaceAreas } from "@/lib/workspace";
 import { checkBackendHealth } from "@/lib/health";
+import { publicDemo } from "@/lib/demo-access";
 
 export const dynamic = "force-dynamic";
 
@@ -18,7 +19,8 @@ export default function Overview() {
           <section aria-labelledby="overview-title" className="hero overflow-hidden">
             <div className="hero-content relative">
               <h1 id="overview-title">Intelligent Career Discovery</h1>
-              <p>Find relevant roles, shape your candidate profile, and understand what makes a job a good match.</p>
+              <p>{publicDemo() ? "Search synthetic job listings and see why they match a fictional candidate profile."
+                : "Find relevant roles, shape your candidate profile, and understand what makes a job a good match."}</p>
               <a className="primary-link" href="#workspace">
                 <Icon name="overview" />
                 Explore workspace

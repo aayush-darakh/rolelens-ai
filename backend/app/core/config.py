@@ -1,3 +1,4 @@
+import os
 from functools import cache
 from pathlib import Path
 
@@ -9,6 +10,15 @@ EMBEDDING_MODEL_ID = "sentence-transformers/all-MiniLM-L6-v2"
 EMBEDDING_MODEL_REVISION = "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
 EMBEDDING_DIMENSION = 384
 EMBEDDING_CACHE_DIR = Path(__file__).resolve().parents[2] / ".cache" / "models"
+PUBLIC_DATABASE = "rolelens_demo"
+PUBLIC_READER = "rolelens_demo_reader"
+
+
+def public_demo_enabled() -> bool:
+    mode = os.environ.get("ROLELENS_PUBLIC_DEMO", "0")
+    if mode not in {"0", "1"}:
+        raise RuntimeError("ROLELENS_PUBLIC_DEMO must be 0 or 1.")
+    return mode == "1"
 
 
 class Settings(BaseSettings):
@@ -25,6 +35,8 @@ class Settings(BaseSettings):
     postgres_db: str = "rolelens"
     postgres_user: str = "rolelens"
     postgres_password: SecretStr = Field(min_length=1, repr=False)
+    postgres_sslmode: str | None = None
+    postgres_sslrootcert: str | None = None
 
     @property
     def database_url(self) -> URL:
@@ -35,6 +47,9 @@ class Settings(BaseSettings):
             host=self.postgres_host,
             port=self.postgres_port,
             database=self.postgres_db,
+            query={key: value for key, value in {
+                "sslmode": self.postgres_sslmode, "sslrootcert": self.postgres_sslrootcert,
+            }.items() if value},
         )
 
 

@@ -3,12 +3,12 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import { DashboardShell } from "@/components/dashboard-shell";
 import { RecommendationSearch } from "@/components/recommendation-search";
-import { isLocalRequest } from "@/lib/local-demo";
+import { canReadDemo } from "@/lib/local-demo";
 
 export const metadata: Metadata = { title: "Job Recommendations | RoleLens AI" };
 
 export default async function RecommendationsPage() {
-  const local = isLocalRequest(await headers());
+  const local = canReadDemo(await headers());
   return (
     <DashboardShell page="/recommendations" title="Job Recommendations">
       <div className="page-heading">

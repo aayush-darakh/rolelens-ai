@@ -22,6 +22,7 @@ class ToolContext:
     message: str
     open_session: Callable[[], Session]
     prior_job_ids: frozenset[UUID] = frozenset()
+    read_only: bool = False
 
 
 class ToolRejected(Exception):
@@ -45,9 +46,11 @@ def build_tools(context: ToolContext) -> dict[ToolName, StructuredTool]:
             raise ToolRejected(
                 "clarification_required", "Which work modes or employment types should the search allow?"
             )
-        request = PersonalizedSearchRequest(profile_id=context.profile_id, query=query, limit=limit)
+        request = PersonalizedSearchRequest(profile_id=context.profile_id, query=query, limit=min(limit, 5) if context.read_only else limit)
         with context.open_session() as db:
-            result = personalized_service.search_personalized(db, request, additional_policy=narrowing)
+            result = personalized_service.search_personalized(
+                db, request, additional_policy=narrowing, synthetic_only=context.read_only,
+            )
         if result is None:
             raise ToolRejected("tool_unavailable", "The demo profile is unavailable.")
         return result
@@ -77,12 +80,14 @@ def build_tools(context: ToolContext) -> dict[ToolName, StructuredTool]:
         if not named and job_id not in context.prior_job_ids:
             raise ToolRejected("clarification_required", "Please include the job UUID you want explained.")
         with context.open_session() as db:
-            result = personalized_service.explain_job_match(db, context.profile_id, job_id)
+            result = personalized_service.explain_job_match(
+                db, context.profile_id, job_id, synthetic_only=context.read_only,
+            )
         if result is None:
             raise ToolRejected("job_not_found", "That job could not be found.")
         return result
 
-    return {
+    tools: dict[ToolName, StructuredTool] = {
         "search_jobs": StructuredTool.from_function(
             search_jobs,
             name="search_jobs",
@@ -93,18 +98,16 @@ def build_tools(context: ToolContext) -> dict[ToolName, StructuredTool]:
             get_profile, name="get_profile", description="Read the active demo profile.",
             args_schema=NoArguments,
         ),
-        "update_preferences": StructuredTool.from_function(
-            update_preferences,
-            name="update_preferences",
-            description=(
-                "Save explicitly requested profile fields. Put remote-only and other mandatory "
-                "allowlists under constraints.hard_constraints. Omit untouched fields."
-            ),
-            args_schema=ProfilePatch,
-        ),
         "explain_match": StructuredTool.from_function(
             explain_match, name="explain_match",
             description="Check current evidence for a named job UUID or one of this conversation's prior recommendations.",
             args_schema=ExplainArguments,
         ),
     }
+    if not context.read_only:
+        tools["update_preferences"] = StructuredTool.from_function(
+            update_preferences, name="update_preferences",
+            description="Save explicitly requested profile fields. Put mandatory allowlists under constraints.hard_constraints. Omit untouched fields.",
+            args_schema=ProfilePatch,
+        )
+    return tools

@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: rolelens-backend
+    runtime: docker
+    plan: free
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile.render
+    healthCheckPath: /api/health
+    autoDeployTrigger: "off"
+    envVars:
+      - key: ROLELENS_PUBLIC_DEMO
+        value: "1"
+      - key: ROLELENS_AGENT_MODEL
+        value: openai/gpt-oss-120b
+      - key: ROLELENS_LLM_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: ROLELENS_LLM_API_KEY
+        sync: false
+      - key: ROLELENS_DEMO_SERVICE_TOKEN
+        sync: false
+      - key: ROLELENS_AGENT_DEMO_PROFILE_ID
+        sync: false
+      - key: POSTGRES_HOST
+        sync: false
+      - key: POSTGRES_PASSWORD
+        sync: false
+      - key: POSTGRES_PORT
+        value: "5432"
+      - key: POSTGRES_DB
+        value: rolelens_demo
+      - key: POSTGRES_USER
+        value: rolelens_demo_reader
+      - key: POSTGRES_SSLMODE
+        value: verify-full
+      - key: POSTGRES_SSLROOTCERT
+        value: system

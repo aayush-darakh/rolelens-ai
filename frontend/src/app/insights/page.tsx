@@ -6,7 +6,7 @@ import { EvaluationDashboard } from "@/components/insights/evaluation-dashboard"
 import { RefreshStatus } from "@/components/refresh-status";
 import { getBackendJson } from "@/lib/backend";
 import { evaluationState, isEvaluationReport } from "@/lib/evaluation-report";
-import { isLocalRequest } from "@/lib/local-demo";
+import { canReadDemo } from "@/lib/local-demo";
 
 export const metadata: Metadata = { title: "Evaluation / Insights | RoleLens AI" };
 
@@ -21,7 +21,7 @@ async function StoredReport() {
 }
 
 export default async function InsightsPage() {
-  const local = isLocalRequest(await headers());
+  const local = canReadDemo(await headers());
 
   return (
     <DashboardShell page="/insights" title="Evaluation / Insights">

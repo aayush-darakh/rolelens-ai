@@ -1,4 +1,5 @@
 import "server-only";
+import { publicDemo } from "@/lib/demo-access";
 
 export type BackendResult<T> =
   | { kind: "ok"; data: T }
@@ -9,7 +10,7 @@ export type BackendResult<T> =
 export async function getBackendJson<T>(
   path: `/${string}`,
   isExpected: (value: unknown) => value is T,
-  options: { json?: object; method?: "PATCH"; timeoutMs?: number } = {},
+  options: { json?: object; method?: "PATCH"; timeoutMs?: number; readAgentError?: boolean } = {},
 ): Promise<BackendResult<T>> {
   let response: Response;
   try {
@@ -19,13 +20,20 @@ export async function getBackendJson<T>(
     }
     const endpoint = new URL(path, baseUrl);
     if (endpoint.origin !== baseUrl.origin) return { kind: "unreachable" };
+    const headers = new Headers({ Accept: "application/json" });
+    if (options.json) headers.set("Content-Type", "application/json");
+    if (publicDemo()) {
+      const token = process.env.ROLELENS_DEMO_SERVICE_TOKEN;
+      if (!token || token.length < 32 || (endpoint.protocol !== "https:" && !["127.0.0.1", "localhost"].includes(endpoint.hostname))) {
+        return { kind: "unreachable" };
+      }
+      headers.set("x-rolelens-demo-token", token);
+    }
 
     response = await fetch(endpoint, {
       cache: "no-store",
       method: options.method ?? (options.json ? "POST" : "GET"),
-      headers: options.json
-        ? { Accept: "application/json", "Content-Type": "application/json" }
-        : { Accept: "application/json" },
+      headers,
       body: options.json ? JSON.stringify(options.json) : undefined,
       redirect: "manual",
       signal: AbortSignal.timeout(options.timeoutMs ?? 2500),
@@ -34,11 +42,12 @@ export async function getBackendJson<T>(
     return { kind: "unreachable" };
   }
 
-  if (!response.ok) return { kind: "http-error", status: response.status };
+  if (!response.ok && !options.readAgentError) return { kind: "http-error", status: response.status };
   try {
     const data: unknown = await response.json();
-    return isExpected(data) ? { kind: "ok", data } : { kind: "invalid-response" };
+    if (isExpected(data)) return { kind: "ok", data };
+    return response.ok ? { kind: "invalid-response" } : { kind: "http-error", status: response.status };
   } catch {
-    return { kind: "invalid-response" };
+    return response.ok ? { kind: "invalid-response" } : { kind: "http-error", status: response.status };
   }
 }

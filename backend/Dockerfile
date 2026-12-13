@@ -29,6 +29,7 @@ COPY alembic ./alembic
 COPY alembic.ini .
 COPY evals ./evals
 
+ENV MALLOC_ARENA_MAX=2
 USER rolelens
 EXPOSE 8000
 CMD ["python", "-m", "app.docker_start"]

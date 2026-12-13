@@ -3,6 +3,7 @@ import "server-only";
 import { getBackendJson } from "@/lib/backend";
 import { demoNotConfigured, errorFor } from "@/lib/career";
 import { configuredDemoProfileId } from "@/lib/local-demo";
+import { publicDemo } from "@/lib/demo-access";
 import { diffProfile, hardConstraintIssues, isRecord, sameValues, toProfileDraft } from "@/lib/profile-edit";
 import type { CandidateProfile, CareerResult } from "@/types/career";
 import type { PreferenceHistoryEntry, ProfileDraft, ProfileField, ProfileSave } from "@/types/profile";
@@ -25,13 +26,16 @@ function isStringList(value: unknown): value is string[] {
   return Array.isArray(value) && value.every((item) => typeof item === "string");
 }
 
-function isStoredProfile(value: unknown): value is StoredProfile {
-  if (!isRecord(value) || typeof value.id !== "string" || typeof value.updated_at !== "string"
-    || !isRecord(value.constraints)) return false;
+function isCandidateProfile(value: unknown): value is CandidateProfile {
+  if (!isRecord(value) || !isRecord(value.constraints)) return false;
   const hard = value.constraints.hard_constraints;
   return profileFields.every((field) => isStringList(value[field]))
     && (value.constraints.employment_types === undefined || isStringList(value.constraints.employment_types))
     && (hard === undefined || (isRecord(hard) && hardFields.every((field) => hard[field] === undefined || isStringList(hard[field]))));
+}
+
+function isStoredProfile(value: unknown): value is StoredProfile {
+  return isRecord(value) && typeof value.id === "string" && typeof value.updated_at === "string" && isCandidateProfile(value);
 }
 
 function isStoredHistory(value: unknown): value is StoredEvent[] {
@@ -40,7 +44,7 @@ function isStoredHistory(value: unknown): value is StoredEvent[] {
     && typeof event.changed_at === "string" && Number.isFinite(Date.parse(event.changed_at)));
 }
 
-function publicProfile(profile: StoredProfile): CandidateProfile {
+function publicProfile(profile: CandidateProfile): CandidateProfile {
   const { preferred_roles, candidate_skills, location_preferences, work_mode_preferences, constraints } = profile;
   const hard = constraints.hard_constraints;
   return { preferred_roles, candidate_skills, location_preferences, work_mode_preferences, constraints: {
@@ -57,6 +61,10 @@ async function readProfile(id: string): Promise<CareerResult<StoredProfile>> {
 }
 
 export async function fetchDemoProfile(): Promise<CareerResult<CandidateProfile>> {
+  if (publicDemo()) {
+    const result = await getBackendJson("/api/demo/profile", isCandidateProfile, { timeoutMs: 8000 });
+    return result.kind === "ok" ? { ok: true, data: publicProfile(result.data) } : { ok: false, error: errorFor(result) };
+  }
   const id = configuredDemoProfileId();
   if (!id) return missingProfile;
   const result = await readProfile(id);

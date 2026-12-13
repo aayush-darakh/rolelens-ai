@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from collections.abc import Sequence
 from functools import cache
 from math import hypot, isclose
@@ -12,6 +13,7 @@ from app.core.config import (
     EMBEDDING_MODEL_ID,
     EMBEDDING_MODEL_REVISION,
 )
+from app.search.onnx_embeddings import OnnxMiniLM
 
 if TYPE_CHECKING:
     from sentence_transformers import SentenceTransformer
@@ -29,8 +31,10 @@ class ModelUnavailable(EmbeddingError):
 
 
 @cache
-def _get_model() -> SentenceTransformer:
+def _get_model() -> SentenceTransformer | OnnxMiniLM:
     try:
+        if os.environ.get("ROLELENS_EMBEDDING_BACKEND") == "onnx":
+            return OnnxMiniLM()
         from sentence_transformers import SentenceTransformer
 
         model = SentenceTransformer(
@@ -75,7 +79,7 @@ def _encode_texts(texts: Sequence[str], batch_size: int) -> list[list[float]]:
     with _inference_lock:
         model = _get_model()
         try:
-            vectors = model.encode(
+            vectors = model.encode(texts, batch_size) if isinstance(model, OnnxMiniLM) else model.encode(
                 list(texts),
                 batch_size=batch_size,
                 normalize_embeddings=True,

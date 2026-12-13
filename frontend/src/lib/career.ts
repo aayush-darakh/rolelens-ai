@@ -2,6 +2,7 @@ import "server-only";
 
 import { getBackendJson, type BackendResult } from "@/lib/backend";
 import { configuredDemoProfileId } from "@/lib/local-demo";
+import { publicDemo } from "@/lib/demo-access";
 import type { CareerError, CareerResult, ExcludedJob, Recommendation, SearchInput, SearchResults } from "@/types/career";
 
 export const demoNotConfigured = "Configure a valid ROLELENS_DEMO_PROFILE_ID in the frontend local environment.";
@@ -23,7 +24,7 @@ function isUnitScore(value: unknown): value is number {
   return typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 1;
 }
 
-function isRecommendation(value: unknown): value is Recommendation {
+export function isRecommendation(value: unknown): value is Recommendation {
   if (!isObject(value)) return false;
   return typeof value.job_id === "string" && typeof value.title === "string" && typeof value.company === "string"
     && [value.location, value.work_mode, value.employment_type].every(isOptionalString)
@@ -37,13 +38,13 @@ function isExcludedJob(value: unknown): value is ExcludedJob {
       isObject(reason) && typeof reason.code === "string" && typeof reason.message === "string");
 }
 
-function isSearchResult(value: unknown): value is SearchResults & { profile_id: string } {
-  return isObject(value) && typeof value.profile_id === "string" && typeof value.query === "string"
+function isSearchResult(value: unknown): value is SearchResults & { profile_id?: string } {
+  return isObject(value) && typeof value.query === "string"
     && Array.isArray(value.results) && value.results.every(isRecommendation) && value.total_returned === value.results.length
     && isStringList(value.evaluated_constraints) && Array.isArray(value.exclusions) && value.exclusions.every(isExcludedJob);
 }
 
-function readOptionalEvidence(result: Recommendation): Recommendation {
+export function readOptionalEvidence(result: Recommendation): Recommendation {
   const evidence = result.explanation;
   const scores = result.score_breakdown;
   const role = evidence?.preferred_role_alignment;
@@ -94,15 +95,17 @@ export function errorFor(result: Exclude<BackendResult<unknown>, { kind: "ok" }>
 }
 
 export async function searchDemoRecommendations(input: SearchInput): Promise<CareerResult<SearchResults>> {
-  const id = configuredDemoProfileId();
-  if (!id) return { ok: false, error: { code: "demo_not_configured", message: demoNotConfigured } };
-  const result = await getBackendJson("/api/jobs/search/personalized", isSearchResult, {
-    json: { ...input, profile_id: id },
+  const published = publicDemo();
+  const id = published ? undefined : configuredDemoProfileId();
+  if (!published && !id) return { ok: false, error: { code: "demo_not_configured", message: demoNotConfigured } };
+  const result = await getBackendJson(published ? "/api/demo/recommendations" : "/api/jobs/search/personalized", isSearchResult, {
+    json: published ? input : { ...input, profile_id: id },
     timeoutMs: 60000,
   });
   if (result.kind !== "ok") return { ok: false, error: errorFor(result) };
   const { profile_id, query, results, total_returned, evaluated_constraints, exclusions } = result.data;
-  if (profile_id !== id || query !== input.query || total_returned > input.limit) {
+  if (profile_id !== id || query !== input.query || total_returned > input.limit ||
+      (published && results.some((job) => !job.is_synthetic))) {
     return { ok: false, error: errorFor({ kind: "invalid-response" }) };
   }
   return { ok: true, data: {

@@ -104,9 +104,9 @@ def test_live_smoke_scenarios_with_real_sdk_and_postgresql(
         assert response.status_code == 200
 
     monkeypatch.setenv("ROLELENS_AGENT_DEMO_PROFILE_ID", profile["id"])
-    monkeypatch.setenv("ROLELENS_AGENT_MODEL", "gpt-5.4-mini")
+    monkeypatch.setenv("ROLELENS_AGENT_MODEL", "qwen/qwen3-32b")
     monkeypatch.setenv("ROLELENS_LLM_API_KEY", "offline-test-credential")
-    monkeypatch.setenv("ROLELENS_LLM_BASE_URL", "https://api.openai.com/v1")
+    monkeypatch.setenv("ROLELENS_LLM_BASE_URL", "https://api.groq.com/openai/v1")
     monkeypatch.setenv("ROLELENS_AGENT_MAX_TOOL_ROUNDS", "8")
     monkeypatch.setattr(smoke, "get_engine", lambda: db_connection)
     monkeypatch.setattr(semantic, "encode_search_query", Mock(return_value=VECTOR))
@@ -119,7 +119,7 @@ def test_live_smoke_scenarios_with_real_sdk_and_postgresql(
     payloads = []
 
     def provider(request: httpx.Request) -> httpx.Response:
-        assert str(request.url) == "https://api.openai.com/v1/chat/completions"
+        assert str(request.url) == "https://api.groq.com/openai/v1/chat/completions"
         payload = json.loads(request.content)
         payloads.append(payload)
         name, args = next(calls)
@@ -127,7 +127,7 @@ def test_live_smoke_scenarios_with_real_sdk_and_postgresql(
             "id": f"chatcmpl-{len(payloads)}",
             "object": "chat.completion",
             "created": 0,
-            "model": "gpt-5.4-mini",
+            "model": "openai/gpt-oss-120b",
             "choices": [{"index": 0, "finish_reason": "tool_calls", "message": {
                 "role": "assistant", "content": None, "tool_calls": [{
                     "id": f"call-{len(payloads)}", "type": "function",
@@ -144,8 +144,8 @@ def test_live_smoke_scenarios_with_real_sdk_and_postgresql(
     finally:
         get_agent_settings.cache_clear()
     assert len(payloads) == 4
-    assert all(payload["model"] == "gpt-5.4-mini" and "temperature" not in payload
-               and "reasoning_effort" not in payload for payload in payloads)
+    assert all(payload["model"] == "openai/gpt-oss-120b" and "temperature" not in payload
+               and payload["reasoning_effort"] == "low" for payload in payloads)
     assert all({tool["function"]["name"] for tool in payload["tools"]} == {
         "get_profile", "search_jobs", "update_preferences", "explain_match"
     } for payload in payloads)

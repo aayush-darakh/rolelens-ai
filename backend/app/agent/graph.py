@@ -8,7 +8,7 @@ from langgraph.checkpoint.base import BaseCheckpointSaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
-from openai import AuthenticationError, PermissionDeniedError, RateLimitError
+from openai import APITimeoutError, AuthenticationError, PermissionDeniedError, RateLimitError
 from pydantic import ValidationError
 
 from app.agent.history import JOB_REFERENCE_KEY, model_messages
@@ -26,6 +26,7 @@ def build_graph(
     *,
     max_tool_rounds: int,
     checkpointer: BaseCheckpointSaver | None = None,
+    system_prompt: str = SYSTEM_PROMPT,
 ) -> CompiledStateGraph:
     planner = model.bind_tools(list(tools.values()))
 
@@ -33,7 +34,7 @@ def build_graph(
         turn = runtime.context
         try:
             reply = planner.invoke([
-                SystemMessage(content=SYSTEM_PROMPT),
+                SystemMessage(content=system_prompt),
                 *model_messages(state["messages"]),
                 *turn.planning,
             ])
@@ -48,8 +49,10 @@ def build_graph(
             elif isinstance(exc, RateLimitError):
                 turn.error = AgentError(
                     code="model_rate_limited",
-                    message="The provider rejected the request due to a rate or quota limit.",
+                    message="The AI provider is at its rate or quota limit. Try again later or use Guided Mode.",
                 )
+            elif isinstance(exc, APITimeoutError):
+                turn.error = AgentError(code="model_unavailable", message="The AI provider timed out. Try again or use Guided Mode.")
             else:
                 turn.error = AgentError(
                     code="model_unavailable",

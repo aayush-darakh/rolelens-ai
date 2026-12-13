@@ -9,7 +9,7 @@ import { requestCandidateProfile, requestRecommendations } from "@/lib/career-cl
 import { parseSearchInput } from "@/lib/search-input";
 import type { Recommendation } from "@/types/career";
 
-export function GuidedAssistant() {
+export function GuidedAssistant({ readOnly = false }: { readOnly?: boolean }) {
   const [query, setQuery] = useState("");
   const [issue, setIssue] = useState("");
   const [turns, setTurns] = useState<GuidedTurn[]>([]);
@@ -87,13 +87,9 @@ export function GuidedAssistant() {
             onClick={() => document.querySelector<HTMLButtonElement>(`#guided-turn-${latestSearch} [data-explain-action]`)?.focus()}>
             <Icon name="chart" />Explain a Recommendation
           </button>
-          <Link className="guided-action" href="/profile?edit=1" prefetch={false}>
+          {!readOnly && <Link className="guided-action" href="/profile?edit=1" prefetch={false}>
             <Icon name="overview" />Manage Preferences
-          </Link>
-        </section>
-        <section className="detail-card guided-unavailable" aria-labelledby="conversation-mode-title">
-          <h2 id="conversation-mode-title">AI Conversation Mode</h2>
-          <p className="muted-copy">Live AI conversations will be available when an LLM provider is configured.</p>
+          </Link>}
         </section>
       </aside>
 

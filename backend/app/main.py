@@ -11,7 +11,8 @@ from sqlalchemy.exc import InterfaceError, OperationalError, SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.agent.checkpoint import CheckpointStore, CheckpointUnavailable
-from app.api import agent, evaluation, jobs, profiles
+from app.api import agent, evaluation, jobs, profiles, public_demo
+from app.core.config import public_demo_enabled
 from app.db.session import get_db
 
 
@@ -30,29 +31,6 @@ async def lifespan(application: FastAPI):
         await run_in_threadpool(store.close)
 
 
-app = FastAPI(
-    title="RoleLens AI",
-    description="Memory-aware AI job matching agent",
-    version="0.1.0",
-    lifespan=lifespan,
-    openapi_tags=[
-        {
-            "name": "profiles",
-            "description": (
-                "Local development only. Do not publicly expose these unauthenticated "
-                "endpoints as a multi-user service."
-            ),
-        }
-    ],
-)
-app.include_router(profiles.router)
-app.include_router(jobs.router)
-app.include_router(agent.router)
-app.include_router(evaluation.router)
-
-
-@app.exception_handler(OperationalError)
-@app.exception_handler(InterfaceError)
 async def database_connection_error(_request: Request, _error: SQLAlchemyError) -> JSONResponse:
     return JSONResponse(
         status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
@@ -60,7 +38,6 @@ async def database_connection_error(_request: Request, _error: SQLAlchemyError) 
     )
 
 
-@app.exception_handler(RequestValidationError)
 async def request_validation_error(
     _request: Request, error: RequestValidationError
 ) -> Response:
@@ -75,7 +52,6 @@ async def request_validation_error(
     )
 
 
-@app.get("/")
 def root() -> dict[str, str]:
     return {
         "message": "Welcome to RoleLens AI",
@@ -83,7 +59,6 @@ def root() -> dict[str, str]:
     }
 
 
-@app.get("/api/health")
 def health_check() -> dict[str, str]:
     return {
         "status": "healthy",
@@ -91,7 +66,6 @@ def health_check() -> dict[str, str]:
     }
 
 
-@app.get("/api/health/db")
 def database_health_check(db: Annotated[Session, Depends(get_db)]) -> dict[str, str]:
     try:
         db.execute(text("SELECT 1"))
@@ -115,3 +89,35 @@ def database_health_check(db: Annotated[Session, Depends(get_db)]) -> dict[str, 
         )
 
     return {"status": "healthy", "database": "reachable", "pgvector": "enabled"}
+
+
+@asynccontextmanager
+async def public_lifespan(_application: FastAPI):
+    await run_in_threadpool(public_demo.check_database)
+    yield
+
+
+def create_app(*, public: bool = False) -> FastAPI:
+    discovery = {"docs_url": None, "redoc_url": None, "openapi_url": None} if public else {}
+    application = FastAPI(
+        title="RoleLens AI", description="Memory-aware AI job matching agent", version="0.1.0",
+        lifespan=public_lifespan if public else lifespan, **discovery,
+    )
+    if public:
+        application.middleware("http")(public_demo.authenticate)
+        application.include_router(public_demo.router)
+    else:
+        application.add_api_route("/", root)
+        application.include_router(profiles.router)
+        application.include_router(jobs.router)
+        application.include_router(agent.router)
+    application.include_router(evaluation.router)
+    application.add_api_route("/api/health", health_check)
+    application.add_api_route("/api/health/db", database_health_check)
+    for error in (OperationalError, InterfaceError):
+        application.add_exception_handler(error, database_connection_error)
+    application.add_exception_handler(RequestValidationError, request_validation_error)
+    return application
+
+
+app = create_app(public=public_demo_enabled())

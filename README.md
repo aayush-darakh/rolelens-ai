@@ -11,7 +11,7 @@ RoleLens AI is a full-stack job recommendation platform that combines PostgreSQL
 - **Search the catalog.** Compare lexical search, MiniLM vector search, and hybrid retrieval with Reciprocal Rank Fusion (RRF).
 - **Personalize and explain results.** Apply mandatory eligibility rules before retrieving candidates, then rerank eligible results using skill and role evidence. Inspect score components and exclusion examples.
 - **Edit preferences.** Save candidate skills, roles, locations, and work modes, and review their change history.
-- **Use the Guided Career Assistant.** Search, inspect evidence, and open the profile editor through deterministic actions. Live LLM conversations are disabled in this demo.
+- **Use the Career Assistant.** Guided Mode works without an LLM key. AI Conversation Mode uses Groq to select a validated LangGraph tool. Local conversations resume from PostgreSQL checkpoints and explicit preference updates are audited.
 - **Inspect benchmark results.** The Insights dashboard reads an offline evaluation artifact with ranking metrics, failure examples, constraint checks, and provenance.
 
 ## Architecture
@@ -26,7 +26,8 @@ flowchart LR
     API --> Profile[Profile and preference history]
     Profile --> DB
     API --> Report[Stored evaluation report]
-    API -. provider disabled .-> Agent[LangGraph conversation graph]
+    API --> Agent[LangGraph conversation graph]
+    Agent --> Groq[GroqCloud tool selection]
     Agent -. shared services .-> Search
     Agent -. conversation checkpoints .-> DB
 ```
@@ -53,6 +54,14 @@ docker compose ps
 ```
 
 Open the [dashboard](http://localhost:3000) or [FastAPI documentation](http://localhost:8000/docs). PostgreSQL listens locally at `127.0.0.1:5433`. The backend warms the embedding model before serving. One measured restart with the model already cached took approximately **119.7 seconds** from restart command to a successful health response. Startup varies with the host and model cache.
+
+To enable AI Conversation Mode, configure `ROLELENS_AGENT_DEMO_PROFILE_ID`, `ROLELENS_LLM_API_KEY`, `ROLELENS_AGENT_MODEL=openai/gpt-oss-120b`, and `ROLELENS_LLM_BASE_URL=https://api.groq.com/openai/v1` in the ignored root `.env`. For native development, `backend/.env` takes precedence over the root file. With Compose, pass both files explicitly if settings are stored in `backend/.env`.
+
+```powershell
+docker compose --env-file .env --env-file backend/.env up -d --build
+```
+
+Use plain `docker compose up -d --build` when all settings are in the root `.env`. Visit `/assistant` and try “Find Python backend internships.” Conversation Mode sends the message to Groq for tool selection. Read and write actions remain in the backend. Use a disposable fictional profile for live write tests. [Groq local tool calling](https://console.groq.com/docs/tool-use/local-tool-calling) · [Groq rate limits](https://console.groq.com/docs/rate-limits)
 
 Stop with `docker compose stop`, or use `docker compose down` to remove the containers and network while preserving the named volumes. See the [demo walkthrough and test commands](docs/LOCAL_DEMO.md).
 
@@ -90,7 +99,7 @@ Hybrid led on the aggregate and fell below at least one baseline on seven querie
 
 ## Limitations and roadmap
 
-The stack is an unauthenticated local demo with one server-selected fictional identity. Public interactive deployment is blocked pending authentication, per-user authorization, least-privilege database credentials, and dependency and image advisory remediation. Live LLM conversations remain disabled. [Release-readiness assessment](docs/RELEASE_READINESS.md)
+Local mode uses a server-selected fictional identity. Public demo mode routes requests through Next.js to a token-protected FastAPI service backed by a separate, read-only PostgreSQL identity. It exposes synthetic catalog search, evaluation, and three read-only AI tools. Profile changes, PostgreSQL chat history, and the unrestricted local agent routes are absent from public mode. Public deployment requires the environment setup and release checks in the deployment guide. [Deployment guide](docs/DEPLOYMENT.md) · [Earlier release-readiness assessment](docs/RELEASE_READINESS.md)
 
 Next steps include adding those safeguards, sourcing real listings, commissioning human relevance review, and evaluating an optional LLM provider. A cloud deployment follows security hardening. The project owner should choose a license before a public repository release.
 

@@ -3,15 +3,17 @@ import { headers } from "next/headers";
 import { Suspense } from "react";
 import { DashboardShell } from "@/components/dashboard-shell";
 import { ProfileHeading, ProfileWorkspace } from "@/components/profile-workspace";
+import { ProfileOverview } from "@/components/profile-overview";
 import { RefreshStatus } from "@/components/refresh-status";
 import { fetchDemoProfile } from "@/lib/demo-profile";
-import { isLocalRequest } from "@/lib/local-demo";
+import { canReadDemo } from "@/lib/local-demo";
+import { publicDemo } from "@/lib/demo-access";
 
 export const metadata: Metadata = { title: "Candidate Profile | RoleLens AI" };
 export const dynamic = "force-dynamic";
 
 async function ProfileSnapshot({ searchParams }: { searchParams: PageProps<"/profile">["searchParams"] }) {
-  if (!isLocalRequest(await headers())) {
+  if (!canReadDemo(await headers())) {
     return <><ProfileHeading /><div className="content-state" role="alert">The candidate profile is available only in the local demo.</div></>;
   }
 
@@ -21,6 +23,10 @@ async function ProfileSnapshot({ searchParams }: { searchParams: PageProps<"/pro
     <div className="content-state content-state-error" role="alert">{result.error.message}</div>
   </>;
 
+  if (publicDemo()) return <>
+    <div className="page-heading"><div><h1>Candidate Profile</h1><p>Fictional profile used to rank recommendations.</p></div></div>
+    <ProfileOverview profile={result.data} />
+  </>;
   return <ProfileWorkspace initialProfile={result.data} initiallyEditing={(await searchParams).edit === "1"} />;
 }
 

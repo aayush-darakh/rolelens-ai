@@ -1,7 +1,8 @@
 import { careerReply } from "@/lib/career-response";
 import { fetchDemoProfile, updateDemoProfile } from "@/lib/demo-profile";
 import { readJsonBody } from "@/lib/json-body";
-import { isLocalRequest } from "@/lib/local-demo";
+import { canReadDemo } from "@/lib/local-demo";
+import { publicDemo } from "@/lib/demo-access";
 import { parseProfilePatch } from "@/lib/profile-edit";
 import type { ProfileIssues } from "@/types/profile";
 
@@ -10,7 +11,7 @@ function invalidInput(message: string, fields?: ProfileIssues) {
 }
 
 function authorize(request: Request) {
-  if (!isLocalRequest(request.headers)) {
+  if (!canReadDemo(request.headers, request.method)) {
     return careerReply({ ok: false, error: { code: "local_only", message: "The candidate profile is available only in the local demo." } });
   }
   if (new URL(request.url).search) return invalidInput("This route uses the configured demo profile.");
@@ -21,6 +22,7 @@ export async function GET(request: Request) {
 }
 
 export async function PATCH(request: Request) {
+  if (publicDemo()) return new Response(null, { status: 403 });
   const denied = authorize(request);
   if (denied) return denied;
   if (request.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json") {

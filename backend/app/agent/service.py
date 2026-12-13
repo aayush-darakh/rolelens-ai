@@ -8,7 +8,7 @@ from langsmith import tracing_context
 from psycopg import Error
 
 from app.agent.checkpoint import ConversationCheckpoint
-from app.agent.config import AgentSettings
+from app.agent.config import GROQ_BASE_URL, AgentSettings
 from app.agent.graph import build_graph
 from app.agent.history import ConversationIncomplete, prior_job_references
 from app.agent.responses import error_response
@@ -19,16 +19,20 @@ from app.schemas.agent import AgentChatResponse
 
 def get_chat_model(settings: AgentSettings) -> BaseChatModel | None:
     key = settings.api_key.get_secret_value().strip() if settings.api_key else ""
-    model = settings.model.strip() if settings.model else ""
+    model = settings.selected_model
     if not key or not model:
         return None
+    groq_options = {"max_tokens": 700, "reasoning_effort": "low"} if (
+        settings.endpoint == GROQ_BASE_URL and model.startswith("openai/gpt-oss-")
+    ) else {}
     return ChatOpenAI(
         model=model,
         api_key=key,
-        base_url=str(settings.base_url) if settings.base_url else "https://api.openai.com/v1",
-        timeout=20,
+        base_url=settings.endpoint,
+        timeout=12,
         max_retries=0,
         use_responses_api=False,
+        **groq_options,
     )
 
 

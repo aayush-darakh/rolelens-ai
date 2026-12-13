@@ -7,16 +7,19 @@ from pydantic_settings import SettingsError
 from sqlalchemy import Engine, create_engine
 from sqlalchemy.orm import Session
 
-from app.core.config import get_settings
+from app.core.config import get_settings, public_demo_enabled
 
 
 @cache
 def get_engine() -> Engine:
+    args: dict[str, int | str] = {"connect_timeout": 5}
+    if public_demo_enabled():
+        args["options"] = "-c default_transaction_read_only=on -c statement_timeout=5000"
     return create_engine(
         get_settings().database_url,
         pool_pre_ping=True,
         hide_parameters=True,
-        connect_args={"connect_timeout": 5},
+        connect_args=args,
     )
 
 

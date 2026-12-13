@@ -1,4 +1,4 @@
-"""Run four opt-in OpenAI chat turns against the local app and PostgreSQL."""
+"""Run four opt-in Groq chat turns against a disposable fictional profile."""
 
 import argparse
 import json
@@ -15,7 +15,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
-from app.agent.config import AgentSettings, get_agent_settings
+from app.agent.config import GROQ_BASE_URL, AgentSettings, get_agent_settings
 from app.db.session import get_engine
 from app.main import app
 from app.models import Job
@@ -205,10 +205,9 @@ def run_checks(profile_id: UUID) -> None:
 
 def live_profile(settings: AgentSettings) -> UUID:
     if settings.api_key is None or not settings.api_key.get_secret_value().strip():
-        raise SmokeFailure("Set ROLELENS_LLM_API_KEY in the ignored root .env (or set OPENAI_API_KEY).")
-    require(bool(settings.model and settings.model.strip()), "Set ROLELENS_AGENT_MODEL in the ignored root .env.")
-    require(settings.base_url is None or str(settings.base_url).rstrip("/") == "https://api.openai.com/v1",
-            "The live smoke uses the official OpenAI endpoint. Clear the custom provider base URL.")
+        raise SmokeFailure("Set ROLELENS_LLM_API_KEY in an ignored .env file.")
+    require(settings.endpoint == GROQ_BASE_URL and settings.selected_model in {"openai/gpt-oss-120b", "openai/gpt-oss-20b"},
+            "Set the official Groq base URL and a Free Plan GPT-OSS model.")
     if settings.demo_profile_id is None:
         raise SmokeFailure("Set ROLELENS_AGENT_DEMO_PROFILE_ID to the fictional demo profile UUID.")
     return settings.demo_profile_id
@@ -216,7 +215,7 @@ def live_profile(settings: AgentSettings) -> UUID:
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--live", action="store_true", help="Allow up to four billable OpenAI requests.")
+    parser.add_argument("--live", action="store_true", help="Allow up to four Groq requests using a disposable demo profile.")
     if not parser.parse_args(argv).live:
         print("Live smoke skipped. Pass --live to allow up to four provider requests.")
         return 0

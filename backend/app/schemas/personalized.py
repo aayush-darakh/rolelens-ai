@@ -17,9 +17,12 @@ ExclusionCode = Literal[
 ]
 
 
-class PersonalizedSearchRequest(SearchRequest):
-    profile_id: UUID
+class RecommendationQuery(SearchRequest):
     include_exclusions: StrictBool = False
+
+
+class PersonalizedSearchRequest(RecommendationQuery):
+    profile_id: UUID
 
 
 class SatisfiedConstraint(BaseModel):

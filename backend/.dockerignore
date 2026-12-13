@@ -1,5 +1,6 @@
 **
 !requirements.txt
+!requirements-onnx.txt
 !app/
 !app/**
 !alembic.ini
