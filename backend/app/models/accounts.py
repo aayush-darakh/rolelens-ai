@@ -63,10 +63,14 @@ class JobApplication(TimestampMixin, Base):
 
 class Conversation(TimestampMixin, Base):
     __tablename__ = "conversations"
-    __table_args__ = (Index("ix_conversations_account_id_updated_at", "account_id", "updated_at"),)
+    __table_args__ = (
+        Index("ix_conversations_account_id_updated_at", "account_id", "updated_at"),
+        Index("ix_conversations_account_id_created_at_id", "account_id", "created_at", "id"),
+    )
 
     id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, server_default=func.gen_random_uuid())
     account_id: Mapped[UUID] = mapped_column(ForeignKey("user_accounts.id"))
+    title: Mapped[str] = mapped_column(Text, server_default="New conversation")
 
 
 class AdminAuditEvent(Base):

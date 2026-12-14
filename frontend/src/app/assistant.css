@@ -10,6 +10,12 @@
 .guided-mode p { margin-top: .25rem; line-height: 1.55; }
 .guided-demo-notice { margin-bottom: 1.125rem; }
 .guided-layout { display: grid; grid-template-columns: minmax(13rem, 15.5rem) minmax(0, 1fr); align-items: start; gap: 1rem; }
+.candidate-conversations { margin-bottom: 1.5rem; }
+.conversation-list { display: grid; gap: .125rem; margin: .375rem 0; }
+.conversation-list button { overflow-wrap: anywhere; }
+.conversation-list [aria-pressed="true"] { background: #e7efff; }
+.conversation-turns { display: grid; gap: .75rem; margin-block: .625rem; overflow-wrap: anywhere; }
+.conversation-turns p { white-space: pre-wrap; }
 .guided-sidebar { display: grid; gap: 1rem; }
 .guided-actions { padding: 1rem; }
 .guided-actions .section-title { margin: 0 0 .625rem .25rem; }

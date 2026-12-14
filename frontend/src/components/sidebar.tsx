@@ -5,6 +5,7 @@ import { workspaceAreas, type WorkspacePage } from "@/lib/workspace";
 const candidateAreas = [
   { name: "Candidate Profile", icon: "person", href: "/account/profile" },
   { name: "Job Recommendations", icon: "briefcase", href: "/account/recommendations" },
+  { name: "Career Assistant", icon: "chat", href: "/account/assistant" },
 ] as const;
 
 function WorkspaceNavigation({ active }: { active: WorkspacePage }) {

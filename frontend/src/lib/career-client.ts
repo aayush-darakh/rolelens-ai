@@ -21,6 +21,6 @@ export function requestRecommendations(input: SearchInput, personal = false) {
   });
 }
 
-export function requestCandidateProfile() {
-  return requestCareer<CandidateProfile>("/api/profile", "The dashboard could not load the profile. Try again.");
+export function requestCandidateProfile(personal = false) {
+  return requestCareer<CandidateProfile>(personal ? "/api/candidate/profile" : "/api/profile", "The dashboard could not load the profile. Try again.");
 }

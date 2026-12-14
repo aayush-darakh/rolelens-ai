@@ -1,3 +1,4 @@
+from contextlib import nullcontext
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, HTTPException, Request, Response, status
@@ -11,6 +12,7 @@ from app.agent import service
 from app.agent.checkpoint import CheckpointStore, CheckpointUnavailable, ConversationBusy
 from app.agent.config import AgentSettings, get_agent_settings
 from app.agent.history import ConversationIncomplete, ConversationNotFound, completed_messages, display_messages
+from app.agent.limits import admit_turn
 from app.agent.responses import error_response
 from app.agent.tools import ToolContext
 from app.api import DatabaseSession
@@ -85,10 +87,11 @@ def chat(
     try:
         with _store(request).conversation(profile_id, conversation_id) as thread:
             history = completed_messages(thread) if payload.conversation_id is not None else []
-            result = service.run_agent(
-                ToolContext(profile_id, payload.message, sessions, read_only=authentication_enabled()),
-                settings, thread, history,
-            )
+            with admit_turn() if authentication_enabled() else nullcontext():
+                result = service.run_agent(
+                    ToolContext(profile_id, payload.message, sessions, read_only=authentication_enabled()),
+                    settings, thread, history,
+                )
     except ConversationNotFound:
         raise HTTPException(status.HTTP_404_NOT_FOUND, detail="Conversation not found") from None
     except (ConversationBusy, ConversationIncomplete, CheckpointUnavailable) as exc:

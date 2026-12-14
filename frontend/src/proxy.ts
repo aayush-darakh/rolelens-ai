@@ -11,7 +11,7 @@ export function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
   if (path === "/_next/image" || (request.method === "POST"
       && !["/api/assistant", "/api/recommendations", "/api/candidate/profile",
-        "/api/candidate/recommendations", ...AUTH_WRITES].includes(path))) {
+        "/api/candidate/recommendations", "/api/candidate/assistant", ...AUTH_WRITES].includes(path))) {
     return new NextResponse("Forbidden", { status: 403 });
   }
   return NextResponse.next();

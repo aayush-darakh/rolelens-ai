@@ -51,20 +51,23 @@ def run_agent(
                     "agent_not_configured", "Configure an LLM API key and a tool-capable model."
                 )
             context = replace(context, prior_job_ids=prior_job_references(history))
+            personal = context.account_id is not None
+            rounds = 1 if personal else settings.max_tool_rounds
             graph = build_graph(
                 model,
                 build_tools(context),
-                max_tool_rounds=settings.max_tool_rounds,
+                max_tool_rounds=rounds,
                 checkpointer=thread.saver,
+                compact=personal,
             )
         except Exception:
             return error_response("model_unavailable", "The agent could not initialize the chat model.")
         try:
             graph.invoke(
                 {"messages": [HumanMessage(content=context.message)], "turn_complete": False},
-                config={**thread.config, "recursion_limit": 2 * settings.max_tool_rounds + 4},
+                config={**thread.config, "recursion_limit": 2 * rounds + 4},
                 context=turn,
-                durability="sync",
+                durability="exit" if personal else "sync",
             )
         except Error:
             raise

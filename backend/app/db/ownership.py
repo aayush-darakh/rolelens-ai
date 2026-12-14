@@ -1,11 +1,13 @@
 import os
 from collections.abc import Iterator
 from contextlib import contextmanager
+from dataclasses import dataclass
 from functools import cache
 from uuid import UUID
 
 from fastapi import HTTPException
 from langgraph.checkpoint.postgres import PostgresSaver
+from psycopg import Error
 from sqlalchemy import create_engine, select, text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
@@ -13,6 +15,7 @@ from sqlalchemy.orm import Session
 from app.agent.checkpoint import ConversationCheckpoint, conversation_config
 from app.core.config import get_settings
 from app.models import Conversation, UserProfile
+from app.services.profile_service import own_profile
 
 _LOGIN_PASSWORDS = {
     "rolelens_candidate": "ROLELENS_CANDIDATE_DB_PASSWORD",
@@ -50,13 +53,23 @@ def owned_database(login: str, account_id: UUID) -> Iterator[Session]:
         raise HTTPException(503, "Workspace database unavailable") from None
 
 
+@dataclass(frozen=True)
+class OwnedCheckpoint(ConversationCheckpoint):
+    db: Session
+    profile_id: UUID
+
+
 @contextmanager
-def owned_checkpoint(account_id: UUID, conversation_id: UUID) -> Iterator[ConversationCheckpoint]:
+def owned_checkpoint(account_id: UUID, conversation_id: UUID, *, create: bool = False) -> Iterator[OwnedCheckpoint]:
     """Open a checkpoint using an owned conversation and its server-selected profile."""
     with owned_database("rolelens_checkpoint", account_id) as db:
+        if create:
+            own_profile(db, account_id)
+            db.add(Conversation(id=conversation_id, account_id=account_id))
+            db.flush()
         profile_id = db.scalar(select(UserProfile.id).join(
             Conversation, Conversation.account_id == UserProfile.account_id,
-        ).where(Conversation.id == conversation_id))
+        ).where(Conversation.id == conversation_id, Conversation.account_id == account_id))
         if profile_id is None:
             raise HTTPException(404, "Conversation not found")
         config = conversation_config(profile_id, conversation_id)
@@ -65,6 +78,11 @@ def owned_checkpoint(account_id: UUID, conversation_id: UUID) -> Iterator[Conver
         lock = db.scalar(text("SELECT pg_try_advisory_xact_lock(hashtextextended(:thread, 0))"), {"thread": thread})
         if not lock:
             raise HTTPException(409, "Conversation busy")
-        db.execute(text("SET LOCAL search_path TO rolelens_v2_checkpoints, pg_catalog"))
+        if not db.scalar(select(Conversation.id).where(Conversation.id == conversation_id)):
+            raise HTTPException(404, "Conversation not found")
+        db.execute(text("SET LOCAL search_path TO pg_catalog, rolelens_v2_checkpoints, public"))
         connection = db.connection().connection.driver_connection
-        yield ConversationCheckpoint(conversation_id, config, PostgresSaver(connection))
+        try:
+            yield OwnedCheckpoint(conversation_id, config, PostgresSaver(connection), db, profile_id)
+        except Error:
+            raise HTTPException(503, "Conversation database unavailable") from None

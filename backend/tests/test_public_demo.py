@@ -8,6 +8,7 @@ from fastapi.testclient import TestClient
 from psycopg import OperationalError as DriverError, errors
 from sqlalchemy.exc import OperationalError
 
+from app.agent import limits
 from app.agent.config import AgentSettings
 from app.agent.tools import ToolContext, build_tools
 from app.api import public_demo
@@ -55,7 +56,7 @@ def test_public_chat_rejects_identity_and_cannot_write(public_client):
 def test_public_chat_rate_limit_checks_before_provider(public_client, monkeypatch):
     provider = Mock()
     monkeypatch.setattr(public_demo, "get_chat_model", provider)
-    monkeypatch.setattr(public_demo, "_model_requests", deque([monotonic()] * 6))
+    monkeypatch.setattr(limits, "_requests", deque([(monotonic(), None)] * 4))
     result = public_client.post("/api/demo/chat", headers=HEADERS, json={"message": "Find AI jobs"})
     assert result.status_code == 429
     provider.assert_not_called()

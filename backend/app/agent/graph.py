@@ -27,6 +27,7 @@ def build_graph(
     max_tool_rounds: int,
     checkpointer: BaseCheckpointSaver | None = None,
     system_prompt: str = SYSTEM_PROMPT,
+    compact: bool = False,
 ) -> CompiledStateGraph:
     planner = model.bind_tools(list(tools.values()))
 
@@ -35,7 +36,7 @@ def build_graph(
         try:
             reply = planner.invoke([
                 SystemMessage(content=system_prompt),
-                *model_messages(state["messages"]),
+                *model_messages(state["messages"], compact=compact),
                 *turn.planning,
             ])
             if not isinstance(reply, AIMessage):
@@ -134,7 +135,7 @@ def build_graph(
             for name in turn.tools_invoked
         ]
         messages.append(AIMessage(
-            content=reply.assistant_response,
+            content=reply.assistant_response[:2500] if compact else reply.assistant_response,
             additional_kwargs={JOB_REFERENCE_KEY: [str(job.job_id) for job in reply.recommendations]},
         ))
         return {"messages": messages, "turn_complete": True}

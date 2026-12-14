@@ -5,19 +5,26 @@ import secrets
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
+from collections import deque
 from dataclasses import dataclass
+from itertools import count
 from pathlib import Path
 from uuid import UUID, uuid4
+from unittest.mock import Mock
 
 import pytest
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
+from langchain_core.messages import AIMessage, HumanMessage
+from langgraph.checkpoint.base import empty_checkpoint
+from langgraph.checkpoint.postgres import PostgresSaver
 from psycopg import sql
 from sqlalchemy import create_engine, delete, text
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session
 
+from app.agent import limits, service
 from app.agent.config import AgentSettings
 from app.api import account_auth, public_demo
 from app.core.config import EMBEDDING_DIMENSION
@@ -25,7 +32,7 @@ from app.core.config import get_settings
 from app.db.ownership import owned_checkpoint, runtime_engine
 from app.db.session import get_db, get_engine
 from app.main import create_app
-from app.models import Job
+from app.models import Conversation, Job
 from app.schemas.job import SYNTHETIC_SOURCE
 from app.search import semantic
 from app.search.embeddings import encode_job_documents
@@ -166,9 +173,9 @@ class Workspace:
                                 json={"session_id": str(self.sessions.get(label, uuid4())), **extra},
                                 headers=self.service if headers is None else headers)
 
-    def register_candidate(self):
+    def register_candidate(self, subject=None):
         response = self.client.post("/api/auth/internal/register", headers=self.service,
-                                    json={"issuer": "https://accounts.google.com", "subject": f"qa-{uuid4()}"})
+                                    json={"issuer": "https://accounts.google.com", "subject": subject or f"qa-{uuid4()}"})
         assert response.status_code == 200
         return response.json()
 
@@ -417,3 +424,180 @@ def test_candidate_recommendations_use_owned_skills_and_hard_constraints(workspa
     assert [job["title"] for job in restricted["results"]] == [titles[0]]
     assert set(restricted["evaluated_constraints"]) == {"active", "work_mode", "employment_type"}
     assert workspace.personal("recommendations", b, options | {"profile_id": str(uuid4())}).status_code == 422
+
+
+def _assistant_model(monkeypatch, *responses):
+    model = Mock()
+    planner = model.bind_tools.return_value
+    planner.invoke.side_effect = responses
+    monkeypatch.setattr(service, "get_chat_model", lambda _: model)
+    return planner
+
+
+def _tool(name, **arguments):
+    return AIMessage(content="", tool_calls=[{"name": name, "args": arguments, "id": str(uuid4())}])
+
+
+@pytest.fixture
+def assistant_budget(monkeypatch):
+    monkeypatch.setattr(limits, "_requests", deque())
+    clock = count(100_000, 61)
+    monkeypatch.setattr(limits, "monotonic", lambda: next(clock))
+
+
+@pytest.fixture
+def assistant_job(workspace, monkeypatch):
+    job_id = uuid4()
+    vector = [1.0] + [0.0] * (EMBEDDING_DIMENSION - 1)
+    with Session(get_engine()) as owner, owner.begin():
+        owner.add(Job(id=job_id, source=SYNTHETIC_SOURCE, source_job_id=str(job_id), title="Assisttest Python Intern",
+                      company="Fictional QA", description="Assisttest Python development", required_skills=["python"],
+                      work_mode="remote", employment_type="internship", embedding=vector))
+    monkeypatch.setattr(semantic, "encode_search_query", lambda _: vector)
+    try:
+        yield job_id
+    finally:
+        with get_engine().begin() as owner:
+            owner.execute(delete(Job).where(Job.id == job_id))
+
+
+def test_personal_assistant_tools_and_conversation_lifecycle(workspace, monkeypatch, assistant_budget, assistant_job):
+    subject = f"fixture-{uuid4()}"
+    a, b = workspace.register_candidate(subject), workspace.register_candidate()
+    assert workspace.personal("profile/update", a, {"candidate_skills": ["python"]}).status_code == 200
+    assert workspace.personal("profile/update", b, {"candidate_skills": ["java"]}).status_code == 200
+    job_id = assistant_job
+    planner = _assistant_model(
+        monkeypatch, _tool("get_profile"), _tool("get_profile"), _tool("search_jobs", query="Assisttest", limit=5),
+        _tool("explain_match", job_id=str(job_id)), _tool("update_preferences", candidate_skills=["postgresql"]),
+        _tool("update_preferences", candidate_skills=["cobol"]), _tool("get_profile", profile_id=str(uuid4())),
+    )
+
+    def ask(account, message, conversation=None):
+        response = workspace.personal("assistant/chat", account, {"conversation_id": conversation, "message": message})
+        assert response.status_code == 200, response.text
+        return response.json()
+
+    first = ask(a, "Show my profile")
+    second = ask(b, "Show my profile")
+    a_id, b_id = first["conversation_id"], second["conversation_id"]
+    assert "python" in first["assistant_response"] and "java" not in first["assistant_response"]
+    assert "java" in second["assistant_response"] and "python" not in second["assistant_response"]
+    search = ask(a, "Find Assisttest jobs", a_id)
+    assert search["tools_invoked"] == ["search_jobs"]
+    hit = next(job for job in search["recommendations"] if job["job_id"] == str(job_id))
+    assert hit["explanation"]["matched_required_skills"] == ["python"]
+    explained = ask(a, "Why did you recommend that job?", a_id)
+    assert explained["match_explanation"]["job_id"] == str(job_id)
+    assert str(job_id) in str(planner.invoke.call_args.args[0])
+    saved = ask(a, "Set my skills to postgresql", a_id)
+    assert saved["error"] is None and saved["tools_invoked"] == ["update_preferences"]
+    assert workspace.personal("profile", a).json()["candidate_skills"] == ["postgresql"]
+    rejected = ask(a, "Show my skills", a_id)
+    assert rejected["error"]["code"] == "clarification_required"
+    assert ask(a, "Show my profile", a_id)["error"]["code"] == "tool_limit_reached"
+    assert workspace.personal("profile", b).json()["candidate_skills"] == ["java"]
+    assert [event["new_value"] for event in workspace.personal("history", a).json()] == [["python"], ["postgresql"]]
+
+    renamed = workspace.personal("assistant/rename", a, {"conversation_id": a_id, "title": "Internship search"})
+    assert renamed.status_code == 200 and renamed.json()["title"] == "Internship search"
+    assert [row["id"] for row in workspace.personal("assistant/list", a, {}).json()["conversations"]] == [a_id]
+    for action, data in (("history", {}), ("chat", {"message": "Show profile"}), ("rename", {"title": "Other"}), ("delete", {})):
+        assert workspace.personal(f"assistant/{action}", a, {"conversation_id": b_id, **data}).status_code == 404
+    assert workspace.personal("assistant/chat", a, {"message": "Show profile", "account_id": b["account_id"]}).status_code == 422
+    assert workspace.personal("assistant/history", {"session_id": str(workspace.sessions["disabled"])},
+                              {"conversation_id": a_id}).status_code == 401
+    assert workspace.client.post("/api/auth/internal/revoke", headers=workspace.service,
+                                 json={"session_id": a["session_id"]}).status_code == 204
+    assert workspace.personal("assistant/history", a, {"conversation_id": a_id}).status_code == 401
+    signed_in_again = workspace.register_candidate(subject)
+    assert signed_in_again["account_id"] == a["account_id"] and signed_in_again["session_id"] != a["session_id"]
+    a = signed_in_again
+
+    # Recycle the runtime pool and load from PostgreSQL in a fresh application.
+    runtime_engine("rolelens_checkpoint").dispose()
+    with TestClient(create_app(public=True)) as restarted:
+        response = restarted.post("/api/auth/internal/candidate/assistant/history", headers=workspace.service,
+                                  json={"payload": {"session_id": a["session_id"]}, "data": {"conversation_id": a_id}})
+        assert response.status_code == 200 and len(response.json()["messages"]) == 12
+    with owned_checkpoint(UUID(a["account_id"]), UUID(a_id)):
+        assert workspace.personal("assistant/delete", a, {"conversation_id": a_id}).status_code == 409
+    assert workspace.personal("assistant/delete", a, {"conversation_id": a_id}).status_code == 204
+    assert workspace.personal("assistant/history", a, {"conversation_id": a_id}).status_code == 404
+    assert workspace.personal("assistant/history", b, {"conversation_id": b_id}).status_code == 200
+    with get_engine().connect() as owner:
+        for table in ("checkpoints", "checkpoint_blobs", "checkpoint_writes"):
+            assert owner.scalar(text(f"SELECT count(*) FROM rolelens_v2_checkpoints.{table} WHERE thread_id LIKE :suffix"),
+                                {"suffix": f"%:{a_id}"}) == 0
+
+
+def test_assistant_failure_rolls_back_preference_and_preserves_history(workspace, monkeypatch, assistant_budget):
+    account = workspace.register_candidate()
+    _assistant_model(monkeypatch, _tool("get_profile"), _tool("update_preferences", candidate_skills=["python"]), RuntimeError())
+    created = workspace.personal("assistant/chat", account, {"message": "Show my profile"}).json()
+    thread = {"conversation_id": created["conversation_id"]}
+    before = workspace.personal("assistant/history", account, thread).json()
+
+    def reject_checkpoint(*_args, **_kwargs):
+        raise RuntimeError("QA checkpoint write failure")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(PostgresSaver, "put", reject_checkpoint)
+        response = workspace.personal("assistant/chat", account, thread | {"message": "Set my skills to python"})
+        assert response.status_code == 503
+    assert workspace.personal("profile", account).json()["candidate_skills"] == []
+    assert workspace.personal("history", account).json() == []
+    assert workspace.personal("assistant/history", account, thread).json() == before
+    assert workspace.personal("assistant/chat", account, thread | {"message": "Show my profile"}).status_code == 503
+    assert workspace.personal("assistant/history", account, thread).json() == before
+    assert workspace.personal("profile", account).status_code == 200
+
+
+def test_assistant_rate_limits_are_shared_with_guest(workspace, monkeypatch):
+    monkeypatch.setattr(limits, "_requests", deque())
+    monkeypatch.setattr(limits, "monotonic", lambda: 100_000)
+    a, b = workspace.register_candidate(), workspace.register_candidate()
+    _assistant_model(monkeypatch, *(_tool("get_profile") for _ in range(3)))
+    for _ in range(2):
+        assert workspace.personal("assistant/chat", a, {"message": "Show my profile"}).status_code == 200
+    assert workspace.personal("assistant/chat", a, {"message": "Show my profile"}).status_code == 429
+    with limits.admit_turn():
+        assert workspace.personal("assistant/chat", b, {"message": "Show my profile"}).status_code == 429
+    assert workspace.personal("assistant/chat", b, {"message": "Show my profile"}).status_code == 200
+    guest = workspace.client.post("/api/demo/chat", json={"message": "Show the demo profile"}, headers=workspace.demo)
+    assert guest.status_code == 429
+    assert workspace.client.get("/api/demo/profile", headers=workspace.demo).status_code == 200
+    limits._requests.clear()
+    limits._requests.extend((99_000, UUID(a["account_id"])) for _ in range(12))
+    assert workspace.personal("assistant/chat", a, {"message": "Show my profile"}).status_code == 429
+
+
+def test_candidate_assistant_bounds_and_pages_history(workspace):
+    account = workspace.register_candidate()
+    owner_id = UUID(account["account_id"])
+    assert workspace.personal("profile", account).status_code == 200
+    with Session(get_engine()) as owner, owner.begin():
+        owner.add_all(Conversation(account_id=owner_id) for _ in range(23))
+    first = workspace.personal("assistant/list", account, {}).json()
+    second = workspace.personal("assistant/list", account, {"before": first["next_cursor"]}).json()
+    assert len(first["conversations"]) == 20 and len(second["conversations"]) == 3
+    assert second["next_cursor"] is None
+    ids = [row["id"] for page in (first, second) for row in page["conversations"]]
+    assert len(set(ids)) == 23
+    with owned_checkpoint(owner_id, UUID(ids[0])) as thread:
+        checkpoint = empty_checkpoint()
+        checkpoint["channel_values"] = {
+            "messages": [message for i in range(40) for message in
+                         (HumanMessage(content=f"Question {i}"), AIMessage(content=f"Answer {i}"))],
+            "turn_complete": True,
+        }
+        checkpoint["channel_versions"] = {"messages": "1", "turn_complete": "1"}
+        thread.saver.put(thread.config, checkpoint, {}, checkpoint["channel_versions"])
+    data = {"conversation_id": ids[0]}
+    recent = workspace.personal("assistant/history", account, data).json()
+    older = workspace.personal("assistant/history", account, data | {"offset": recent["next_offset"]}).json()
+    assert len(recent["messages"]) == len(older["messages"]) == 20
+    assert recent["messages"][-1]["content"] == "Answer 39"
+    assert older["messages"][-1]["content"] == "Answer 29"
+    assert workspace.personal("assistant/chat", account, data | {"message": "Show my profile"}).status_code == 409
+    assert workspace.personal("assistant/chat", account, {"message": "a" * 501}).status_code == 422

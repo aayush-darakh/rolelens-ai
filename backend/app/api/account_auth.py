@@ -21,11 +21,15 @@ CANDIDATE_PREFIX = f"{AUTH_PREFIX}/candidate"
 _BODY_LIMITS = {
     f"{CANDIDATE_PREFIX}/profile/update": 600_128,
     f"{CANDIDATE_PREFIX}/recommendations": 8_320,
+    f"{CANDIDATE_PREFIX}/assistant/chat": 8_320,
+    f"{CANDIDATE_PREFIX}/assistant/rename": 4_096,
 }
 AUTH_PATHS = frozenset(
     f"{AUTH_PREFIX}/{action}" for action in (
         "register", "session", "revoke", "access/candidate", "access/admin",
         "candidate/profile", "candidate/profile/update", "candidate/history", "candidate/recommendations",
+        "candidate/assistant/list", "candidate/assistant/history", "candidate/assistant/chat",
+        "candidate/assistant/rename", "candidate/assistant/delete",
     )
 )
 

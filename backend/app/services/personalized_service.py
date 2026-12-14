@@ -165,6 +165,10 @@ def explain_job_match(db: Session, profile_id: UUID, job_id: UUID, *, synthetic_
     profile = db.scalar(unowned_profile(profile_id))
     if profile is None:
         return None
+    return explain_for_profile(db, profile, job_id, synthetic_only=synthetic_only)
+
+
+def explain_for_profile(db: Session, profile: UserProfile, job_id: UUID, *, synthetic_only: bool = False) -> JobMatchEvidence | None:
     policy = validate_hard_constraints(profile.constraints.get(HARD_CONSTRAINTS_KEY, {}))
     rules = build_eligibility_rules(policy)
     scope = (Job.source == SYNTHETIC_SOURCE,) if synthetic_only else ()

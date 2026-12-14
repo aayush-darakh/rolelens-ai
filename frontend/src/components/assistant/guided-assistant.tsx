@@ -9,7 +9,7 @@ import { requestCandidateProfile, requestRecommendations } from "@/lib/career-cl
 import { parseSearchInput } from "@/lib/search-input";
 import type { Recommendation } from "@/types/career";
 
-export function GuidedAssistant({ readOnly = false }: { readOnly?: boolean }) {
+export function GuidedAssistant({ readOnly = false, personal = false }: { readOnly?: boolean; personal?: boolean }) {
   const [query, setQuery] = useState("");
   const [issue, setIssue] = useState("");
   const [turns, setTurns] = useState<GuidedTurn[]>([]);
@@ -56,14 +56,14 @@ export function GuidedAssistant({ readOnly = false }: { readOnly?: boolean }) {
     }
     setIssue("");
     void run(parsed.input.query, "Searching the catalog using your saved profile…", async () => {
-      const result = await requestRecommendations(parsed.input);
+      const result = await requestRecommendations(parsed.input, personal);
       return result.ok ? { kind: "search", results: result.data } : { kind: "error", message: result.error.message };
     });
   }
 
   function showProfile() {
     void run("Show My Profile", "Loading your saved profile…", async () => {
-      const result = await requestCandidateProfile();
+      const result = await requestCandidateProfile(personal);
       return result.ok ? { kind: "profile", profile: result.data } : { kind: "error", message: result.error.message };
     });
   }
@@ -87,7 +87,7 @@ export function GuidedAssistant({ readOnly = false }: { readOnly?: boolean }) {
             onClick={() => document.querySelector<HTMLButtonElement>(`#guided-turn-${latestSearch} [data-explain-action]`)?.focus()}>
             <Icon name="chart" />Explain a Recommendation
           </button>
-          {!readOnly && <Link className="guided-action" href="/profile?edit=1" prefetch={false}>
+          {!readOnly && <Link className="guided-action" href={personal ? "/account/profile" : "/profile?edit=1"} prefetch={false}>
             <Icon name="overview" />Manage Preferences
           </Link>}
         </section>

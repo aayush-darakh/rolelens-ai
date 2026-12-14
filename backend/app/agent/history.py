@@ -95,14 +95,15 @@ def prior_job_references(messages: Sequence[BaseMessage]) -> frozenset[UUID]:
     )
 
 
-def model_messages(messages: Sequence[BaseMessage]) -> list[HumanMessage | AIMessage]:
+def model_messages(messages: Sequence[BaseMessage], *, compact: bool = False) -> list[HumanMessage | AIMessage]:
     context = []
-    for message in _visible_context(messages):
-        content = message.content[:CONTEXT_MESSAGE_CHARS]
+    visible = _visible_context(messages)
+    for message in visible[-5:] if compact else visible:
+        content = message.content[:500 if compact else CONTEXT_MESSAGE_CHARS]
         if isinstance(message, HumanMessage):
             context.append(HumanMessage(content=content))
         else:
-            references = _job_references(message)
+            references = _job_references(message)[:5 if compact else 20]
             if references:
                 content += "\nPrior recommendation UUIDs in display order are " + ", ".join(map(str, references))
             context.append(AIMessage(content=content))

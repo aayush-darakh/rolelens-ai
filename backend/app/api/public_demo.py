@@ -1,10 +1,7 @@
 import logging
 import os
-from collections import deque
 from hmac import compare_digest
 from re import fullmatch
-from threading import BoundedSemaphore
-from time import monotonic
 from typing import Annotated
 from uuid import UUID
 
@@ -19,6 +16,7 @@ from sqlalchemy.orm import sessionmaker
 
 from app.agent.config import GROQ_BASE_URL, GROQ_MODEL, get_agent_settings
 from app.agent.graph import build_graph
+from app.agent.limits import admit_turn
 from app.agent.service import get_chat_model
 from app.agent.state import AgentTurn
 from app.agent.tools import ToolContext, build_tools
@@ -33,8 +31,6 @@ from app.services import personalized_service, profile_service
 
 router = APIRouter(prefix="/api/demo")
 logger = logging.getLogger(__name__)
-_inference = BoundedSemaphore(1)
-_model_requests: deque[float] = deque()
 _public_prompt = (
     "Use exactly one of the three supplied tools to search synthetic jobs, read the fictional profile, "
     "or explain a job explicitly identified by UUID. For remote or internship searches keep those terms "
@@ -197,18 +193,10 @@ class PublicMessage(BaseModel):
 def chat(payload: PublicMessage, request: Request):
     if request.query_params:
         raise HTTPException(422, "This route accepts only a message")
-    if not _inference.acquire(blocking=False):
-        raise HTTPException(429, "The demo is busy. Try again shortly.")
-    try:
-        now = monotonic()
-        while _model_requests and _model_requests[0] <= now - 86400:
-            _model_requests.popleft()
-        if len(_model_requests) >= 60 or sum(value > now - 60 for value in _model_requests) >= 6:
-            raise HTTPException(429, "AI demo limit reached. Guided Mode is available.")
+    with admit_turn():
         settings = get_agent_settings()
         if settings.endpoint != GROQ_BASE_URL or settings.selected_model not in {GROQ_MODEL, "openai/gpt-oss-20b"}:
             raise HTTPException(503, "AI Conversation Mode is unavailable. Try Guided Mode.")
-        _model_requests.append(now)
         turn = AgentTurn()
         context = ToolContext(_profile_id(), payload.message, sessionmaker(bind=get_engine()), read_only=True)
         try:
@@ -227,5 +215,3 @@ def chat(payload: PublicMessage, request: Request):
         if reply.error and reply.error.code == "model_rate_limited":
             raise HTTPException(429, reply.error.message)
         return reply.model_dump(exclude={"profile", "conversation_id"})
-    finally:
-        _inference.release()

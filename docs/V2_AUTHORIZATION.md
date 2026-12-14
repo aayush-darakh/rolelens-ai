@@ -8,7 +8,7 @@ Legacy local profile, recommendation, and agent routes are scoped to profiles wi
 | --- | --- |
 | `rolelens_candidate` | Read jobs and work only with owned profiles, preference history, saved jobs, applications, and conversation metadata. Ownership columns cannot be updated. Preference history is append-only. |
 | `rolelens_admin_runtime` | Read administrative audit events with an active admin context. |
-| `rolelens_checkpoint` | Read the owned profile and conversation IDs needed to map a thread, and read or write the matching thread in the private LangGraph schema. |
+| `rolelens_checkpoint` | Operate on the candidate's owned conversation and checkpoint, read the catalog, edit the owned profile's preference fields, and insert preference events. |
 | `rolelens_admin_operator` | Execute the audited promotion function. Direct account updates are outside its grants. |
 | `rolelens_account_auth` | Existing account registration and server session maintenance. |
 | `rolelens_demo_reader` | Existing fictional profile and synthetic catalog policies. |
@@ -36,3 +36,13 @@ The runtime tests are opt-in with `ROLELENS_TEST_RBAC=1` on the disposable `role
 Apply revision `0006` in the isolated v2 database before running the candidate workspace. The migration grants the existing candidate login permission to record onboarding completion when that login has already been provisioned. New setups grant it through the provisioning script. No additional runtime identity or credentials are required.
 
 Successful candidate sign-in opens `/account`. The first visit creates an empty owned profile and opens optional setup. Saving or skipping setup records completion. The candidate can edit preferences and mandatory eligibility filters and view preference history at `/account/profile`. The recommendation page uses the same hybrid search and ranking engine with the candidate's own profile. Guest routes continue to use their separate demo profile. When authentication is enabled, local guest profile edits and the local guest agent's preference mutation tool are disabled too. The legacy editable demo is available with authentication disabled in local development.
+
+## Candidate assistant
+
+Apply revision `0007` on the isolated database and use the existing `ROLELENS_CHECKPOINT_DB_PASSWORD` and Groq settings. The migration grants the assistant access to the owned profile and conversation operations it needs on an already provisioned database. Fresh installations load the same grants from `scripts/provision_authorization.sql`. Account identity and role fields stay outside these grants.
+
+The candidate's Career Assistant keeps messages in the private LangGraph checkpoint schema and lists saved conversations in pages of 20. It retrieves up to 20 messages at a time and saves up to 40 turns in each conversation. A transaction-level advisory lock serializes replies, renames, and deletion for each conversation. Final checkpoint writes, conversation metadata, and any authorized profile changes and preference events commit together. Deletion removes the checkpoint, blobs, and pending writes in the same transaction as the conversation row.
+
+Candidates send up to 500 characters per message. The model sees at most five recent visible messages, up to 500 characters and five prior job references per message, and receives one tool round per turn. The Groq client uses a 12-second timeout and zero retries. The frontend uses a 30-second backend timeout for AI chat. Guided Mode uses the existing deterministic services and remains available during provider outages and rate limits.
+
+One process admits one inference at a time and shares four requests per rolling minute and 60 per rolling day between the guest and candidate assistants. A candidate can use up to two requests per minute and 12 per day. These in-memory counters reset on process restart and apply per worker. Run one backend worker for the shared deployment budget. Groq applies its own organization-wide quotas, including token limits. [Groq Free Plan limits](https://console.groq.com/docs/rate-limits)

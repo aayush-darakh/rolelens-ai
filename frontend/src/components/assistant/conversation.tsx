@@ -4,8 +4,18 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { RecommendationCard } from "@/components/recommendation-card";
 import type { Recommendation } from "@/types/career";
 
-type Turn = { role: "user" | "assistant"; content: string; jobs?: Recommendation[] };
+export type Turn = { role: "user" | "assistant"; content: string; jobs?: Recommendation[] };
 const storageKey = "rolelens-local-conversation";
+
+export function ConversationTurns({ turns, explain }: { turns: Turn[]; explain: (job: Recommendation) => void }) {
+  return <ol className="conversation-turns" aria-live="polite">
+    {turns.map((turn, index) => <li key={index}>
+      <strong>{turn.role === "user" ? "You" : "RoleLens"}</strong>
+      <p>{turn.content}</p>
+      {turn.jobs?.map((job) => <RecommendationCard key={job.job_id} job={job} onExplain={() => explain(job)} />)}
+    </li>)}
+  </ol>;
+}
 
 export function Conversation({ readOnly }: { readOnly: boolean }) {
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -69,14 +79,7 @@ export function Conversation({ readOnly }: { readOnly: boolean }) {
   return <section className="detail-card guided-composer" aria-labelledby="conversation-mode-title">
     <h2 id="conversation-mode-title">AI Conversation Mode</h2>
     {readOnly && <p className="muted-copy">Search synthetic jobs, view the fictional profile or explain a recommendation. Messages are processed by Groq and are kept on this page only.</p>}
-    <ol aria-live="polite">
-      {turns.map((turn, index) => <li key={index}>
-        <strong>{turn.role === "user" ? "You" : "RoleLens"}</strong>
-        <p style={{ whiteSpace: "pre-wrap" }}>{turn.content}</p>
-        {turn.jobs?.map((job) => <RecommendationCard key={job.job_id} job={job}
-          onExplain={() => void send(`Explain why job ${job.job_id} matches the profile.`)} />)}
-      </li>)}
-    </ol>
+    <ConversationTurns turns={turns} explain={(job) => void send(`Explain why job ${job.job_id} matches the profile.`)} />
     <form className="search-form" onSubmit={submit}>
       <label htmlFor="conversation-message">Message</label>
       <textarea id="conversation-message" rows={2} value={message} maxLength={readOnly ? 500 : 2000} required

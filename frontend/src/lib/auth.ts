@@ -10,7 +10,8 @@ type Account = { id: string; role: "candidate" | "admin" };
 type AccountSession = { account_id: string; role: Account["role"]; session_id: string; expires_at: string };
 type AuthConfig = NonNullable<ReturnType<typeof authConfig>>;
 type AccountAction = "register" | "session" | "revoke" | "access/candidate" | "access/admin"
-  | `candidate/${"profile" | "profile/update" | "history" | "recommendations"}`;
+  | `candidate/${"profile" | "profile/update" | "history" | "recommendations"}`
+  | `candidate/assistant/${"list" | "history" | "chat" | "rename" | "delete"}`;
 
 declare module "next-auth" {
   interface Session {

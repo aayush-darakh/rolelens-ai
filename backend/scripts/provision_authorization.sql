@@ -84,4 +84,5 @@ BEGIN
     END LOOP;
 END
 $$;
+\ir grant_candidate_assistant.sql
 COMMIT;
