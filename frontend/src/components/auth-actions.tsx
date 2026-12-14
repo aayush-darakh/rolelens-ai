@@ -3,7 +3,7 @@
 import { signIn, signOut } from "next-auth/react";
 import { useState } from "react";
 
-export function AuthAction({ logout = false }: { logout?: boolean }) {
+export function AuthAction({ logout = false, reauthenticate = false }: { logout?: boolean; reauthenticate?: boolean }) {
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -12,6 +12,7 @@ export function AuthAction({ logout = false }: { logout?: boolean }) {
     setBusy(true);
     try {
       if (logout) await signOut({ redirectTo: "/" });
+      else if (reauthenticate) await signIn("google", { redirectTo: "/account/privacy" }, { prompt: "select_account" });
       else await signIn("google", { redirectTo: "/account" });
     } catch {
       setFailed(true);
@@ -22,7 +23,7 @@ export function AuthAction({ logout = false }: { logout?: boolean }) {
   return (
     <>
       <button type="button" className="auth-button" onClick={run} disabled={busy}>
-        {busy ? "Please wait…" : logout ? "Sign out" : "Sign in with Google"}
+        {busy ? "Please wait…" : logout ? "Sign out" : reauthenticate ? "Sign in again with Google" : "Sign in with Google"}
       </button>
       {failed && <p role="alert">Authentication is unavailable. Try again.</p>}
     </>

@@ -10,6 +10,18 @@ services:
     envVars:
       - key: ROLELENS_PUBLIC_DEMO
         value: "1"
+      - key: ROLELENS_AUTH_ENABLED
+        value: "0"
+      - key: ROLELENS_AUTH_SERVICE_TOKEN
+        sync: false
+      - key: ROLELENS_AUTH_DB_PASSWORD
+        sync: false
+      - key: ROLELENS_CANDIDATE_DB_PASSWORD
+        sync: false
+      - key: ROLELENS_ADMIN_DB_PASSWORD
+        sync: false
+      - key: ROLELENS_CHECKPOINT_DB_PASSWORD
+        sync: false
       - key: ROLELENS_AGENT_MODEL
         value: openai/gpt-oss-120b
       - key: ROLELENS_LLM_BASE_URL

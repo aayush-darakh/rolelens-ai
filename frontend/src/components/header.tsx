@@ -4,7 +4,7 @@ import { getCurrentAccount } from "@/lib/auth";
 import { authConfig } from "@/lib/auth-policy";
 import { publicDemo } from "@/lib/demo-access";
 
-export async function Header({ page, personal = false }: { page: string; personal?: boolean }) {
+export async function Header({ page, personal = false, candidate = false }: { page: string; personal?: boolean; candidate?: boolean }) {
   const configured = personal ? null : authConfig();
   const account = configured ? await getCurrentAccount() : null;
   return (
@@ -16,6 +16,7 @@ export async function Header({ page, personal = false }: { page: string; persona
             <summary>Account</summary>
             <div className="account-menu-items">
               <Link href="/account" prefetch={false}>My account</Link>
+              {candidate && <Link href="/account/privacy" prefetch={false}>Account privacy</Link>}
               <Link href="/" prefetch={false}>Explore as Guest</Link>
               <AuthAction logout />
             </div>
@@ -24,6 +25,7 @@ export async function Header({ page, personal = false }: { page: string; persona
             {account ? "My account" : "Sign in"}
           </Link>}
         </div>
+        <Link href="/privacy" className="secondary-link">Privacy</Link>
       </div>
     </header>
   );

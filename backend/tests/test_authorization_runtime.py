@@ -889,3 +889,74 @@ def test_admin_catalog_audit_embeddings_and_guest_isolation(workspace, admin_cat
                                  json={"payload": {"session_id": str(workspace.sessions["admin"])}, "data": {}}).status_code == 403
     assert workspace.client.post("/api/auth/internal/candidate/applications/list", headers=workspace.service,
                                  json={"payload": {"session_id": str(workspace.sessions["admin"])}, "data": {}}).status_code == 403
+
+
+def test_account_erasure_requires_recent_session_and_removes_only_owned_data(workspace):
+    subject = f"erasure-{uuid4()}"
+    candidate = workspace.register_candidate(subject)
+    other = workspace.register_candidate()
+    account_id = UUID(candidate["account_id"])
+    other_id = UUID(other["account_id"])
+    confirmation = {"confirmation": "DELETE MY ACCOUNT"}
+    job = {"job_id": str(workspace.job)}
+    for account in (candidate, other):
+        assert workspace.personal("profile/update", account, {"candidate_skills": ["Python"]}).status_code == 200
+        assert workspace.personal("bookmarks/save", account, job).status_code == 200
+        assert workspace.personal("applications/create", account, job).status_code == 200
+    profile = workspace.personal("profile", candidate).json()["id"]
+    threads = {}
+    for owner in (account_id, other_id):
+        with owned_checkpoint(owner, uuid4(), create=True) as thread:
+            stored = empty_checkpoint()
+            stored["channel_values"] = {"messages": [HumanMessage(content="QA checkpoint")], "turn_complete": True}
+            stored["channel_versions"] = {"messages": "1", "turn_complete": "1"}
+            checkpoint_config = thread.saver.put(thread.config, stored, {}, stored["channel_versions"])
+            thread.saver.put_writes(checkpoint_config, [("messages", [AIMessage(content="QA write")])], "qa")
+            threads[owner] = thread.config["configurable"]["thread_id"]
+
+    with get_engine().begin() as db:
+        audit = db.scalar(text("INSERT INTO admin_audit_events(actor_account_id,target_account_id,action) "
+                               "VALUES (:admin,:target,'test.erasure') RETURNING id"),
+                          {"admin": workspace.accounts["admin"], "target": account_id})
+        db.execute(text("UPDATE auth_sessions SET issued_at=now()-interval '11 minutes' WHERE id=:id"),
+                   {"id": candidate["session_id"]})
+    assert workspace.personal("account-delete", candidate, confirmation).status_code == 403
+    assert workspace.personal("account-delete", candidate, {"confirmation": "wrong"}).status_code == 422
+    assert workspace.personal("account-delete", candidate, confirmation | {"account_id": other["account_id"]}).status_code == 422
+    assert workspace.client.post("/api/auth/internal/candidate/account-delete", headers=workspace.demo, json={}).status_code == 404
+    admin = {"session_id": str(workspace.sessions["admin"])}
+    assert workspace.personal("account-delete", admin, confirmation).status_code == 403
+    refreshed = workspace.register_candidate(subject)
+    with runtime_engine("rolelens_candidate").begin() as db:
+        configure_account(db, account_id)
+        assert not db.scalar(text("SELECT rolelens_private.erase_candidate(:id)"), {"id": other["session_id"]})
+    with pytest.raises(DBAPIError) as denied, runtime_engine("rolelens_candidate").begin() as db:
+        configure_account(db, account_id)
+        db.execute(text("DELETE FROM public.user_accounts WHERE id=:id"), {"id": account_id})
+    assert denied.value.orig.sqlstate == "42501"
+    with ThreadPoolExecutor(max_workers=1) as workers:
+        with owned_checkpoint(account_id, uuid4(), create=True):
+            started = workers.submit(workspace.personal, "account-delete", refreshed, confirmation)
+            # The checkpoint transaction holds the same account's share lock.
+            with pytest.raises(TimeoutError):
+                started.result(timeout=0.15)
+        assert started.result(timeout=10).status_code == 204
+    for revoked in (candidate, refreshed):
+        assert workspace.personal("profile", revoked).status_code == 401
+    assert workspace.personal("profile", other).status_code == 200
+    with get_engine().connect() as db:
+        tables = {"user_accounts": "id", "auth_sessions": "account_id", "user_profiles": "account_id",
+                  "saved_jobs": "account_id", "job_applications": "account_id", "conversations": "account_id"}
+        for table, key in tables.items():
+            assert db.scalar(text(f"SELECT count(*) FROM {table} WHERE {key}=:id"), {"id": account_id}) == 0
+            assert db.scalar(text(f"SELECT count(*) FROM {table} WHERE {key}=:id"), {"id": other_id}) > 0
+        assert db.scalar(text("SELECT count(*) FROM preference_events WHERE user_profile_id=:id"), {"id": profile}) == 0
+        for table in ("checkpoints", "checkpoint_blobs", "checkpoint_writes"):
+            assert db.scalar(text(f"SELECT count(*) FROM rolelens_v2_checkpoints.{table} WHERE thread_id=:id"),
+                             {"id": threads[account_id]}) == 0
+            assert db.scalar(text(f"SELECT count(*) FROM rolelens_v2_checkpoints.{table} WHERE thread_id=:id"),
+                             {"id": threads[other_id]}) > 0
+        assert db.execute(text("SELECT actor_account_id,target_account_id FROM admin_audit_events WHERE id=:id"),
+                          {"id": audit}).one() == (workspace.accounts["admin"], None)
+        assert db.scalar(text("SELECT count(*) FROM jobs WHERE id=:id"), {"id": workspace.job}) == 1
+    assert workspace.client.get("/api/demo/profile", headers=workspace.demo).status_code == 200

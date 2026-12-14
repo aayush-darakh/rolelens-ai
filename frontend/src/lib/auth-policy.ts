@@ -5,7 +5,8 @@ export function authConfig(env: NodeJS.ProcessEnv = process.env) {
     AUTH_GOOGLE_SECRET: googleSecret, ROLELENS_AUTH_SERVICE_TOKEN: serviceToken,
     BACKEND_BASE_URL: backend } = env;
   if (env.ROLELENS_AUTH_ENABLED !== "1" || !origin || !secret || secret.length < 32 || !googleId
-      || !googleSecret || !serviceToken || !/^[a-f0-9]{64}$/.test(serviceToken) || secret === serviceToken || !backend) {
+      || !googleSecret || !serviceToken || !/^[a-f0-9]{64}$/.test(serviceToken) || secret === serviceToken
+      || serviceToken === env.ROLELENS_DEMO_SERVICE_TOKEN?.trim() || !backend) {
     return null;
   }
   try {

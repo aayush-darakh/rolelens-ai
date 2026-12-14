@@ -56,6 +56,6 @@ test("missing, malformed and offline reports do not expose a metrics payload", (
   const offline = evaluationState({ kind: "unreachable" });
   assert.equal(missing.title, "No benchmark report yet");
   assert.equal(invalid.title, "Benchmark report unavailable");
-  assert.equal(offline.title, "Backend unavailable");
+  assert.equal(offline.title, "Benchmark unavailable");
   for (const state of [missing, invalid, offline]) assert.equal("report" in state, false);
 });

@@ -97,7 +97,7 @@ export function errorFor(result: Exclude<BackendResult<unknown>, { kind: "ok" }>
     return { code: "invalid_profile_constraints", message: "FastAPI could not use the saved profile constraints. Check the profile configuration." };
   }
   if (result.kind === "unreachable" || (result.kind === "http-error" && result.status === 503)) {
-    return { code: "backend_unavailable", message: "FastAPI or its search services are unavailable. Check the local backend and try again." };
+    return { code: "backend_unavailable", message: "The service may be starting. Try again shortly." };
   }
   return { code: "backend_error", message: "FastAPI returned an unexpected response. Try again." };
 }

@@ -118,9 +118,9 @@ export function isEvaluationReport(value: unknown): value is EvaluationReport {
 
 export function evaluationState(result: BackendResult<EvaluationReport>) {
   if (result.kind === "ok") return { kind: "ready", report: result.data } as const;
-  if (result.kind === "unreachable") return { kind: "error", title: "Backend unavailable", message: "Start the local FastAPI server to view the latest benchmark." } as const;
+  if (result.kind === "unreachable") return { kind: "error", title: "Benchmark unavailable", message: "The service may be starting. Try again shortly." } as const;
   if (result.kind === "http-error" && result.status === 404) {
-    return { kind: "missing", title: "No benchmark report yet", message: "Run the retrieval benchmark from the backend directory to generate the report." } as const;
+    return { kind: "missing", title: "No benchmark report yet", message: "Benchmark results have not been published for this release." } as const;
   }
   return { kind: "error", title: "Benchmark report unavailable", message: "The backend did not provide a valid report. Regenerate the benchmark and try again." } as const;
 }

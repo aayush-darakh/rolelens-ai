@@ -34,6 +34,7 @@ AUTH_PATHS = frozenset(
     f"{AUTH_PREFIX}/{action}" for action in (
         "register", "session", "revoke", "access/candidate", "access/admin",
         "candidate/profile", "candidate/profile/update", "candidate/history", "candidate/recommendations",
+        "candidate/account-delete",
         "candidate/assistant/list", "candidate/assistant/history", "candidate/assistant/chat",
         "candidate/assistant/rename", "candidate/assistant/delete",
         "candidate/bookmarks/save", "candidate/bookmarks/remove", "candidate/bookmarks/list", "candidate/bookmarks/status",
@@ -47,7 +48,9 @@ AUTH_PATHS = frozenset(
 
 def accepts_service_request(request: Request) -> bool:
     secret = os.environ.get("ROLELENS_AUTH_SERVICE_TOKEN", "")
-    if not authentication_enabled() or not fullmatch(r"[a-f0-9]{64}", secret):
+    if not authentication_enabled() or not fullmatch(r"[a-f0-9]{64}", secret) or (
+        secret == os.environ.get("ROLELENS_DEMO_SERVICE_TOKEN", "").strip()
+    ):
         return False
     return compare_digest(request.headers.get("authorization", "").encode(), f"Bearer {secret}".encode())
 

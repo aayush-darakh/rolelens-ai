@@ -31,7 +31,7 @@ export function SystemStatus({ health }: { health: DashboardHealth }) {
           </div>
         </dl>
         <div className="status-actions">
-          {health.api === "disconnected" && <p>Start the local FastAPI server, then refresh to reconnect.</p>}
+          {health.api === "disconnected" && <p>The service may still be starting. Wait a moment and refresh.</p>}
           {health.api === "unexpected" && <p>The API health check returned an unexpected response.</p>}
           {health.database === "unhealthy" && <p>The database health check failed.</p>}
           {health.api === "connected" && health.database === "unknown" && <p>FastAPI is reachable, but the database health check did not return a status. Try refreshing.</p>}

@@ -1,4 +1,99 @@
-# Free-tier public demo
+# Free-tier deployment
+
+The [public portfolio site](https://rolelens-ai.vercel.app) runs the v1 guest demo. The v2 release on `feature/rolelens-v2` adds Google sign-in and private workspaces. Use the upgrade procedure after release approval. The original guest setup is retained below for a fresh v1 deployment.
+
+## Upgrade the live v1 demo to v2
+
+### 1. Back up Neon and rehearse restoration
+
+Keep both services on the current deployment. Record the deployed Render commit and Vercel deployment so they can be restored independently. In Neon, record the production branch, location, and pre-migration timestamp. If available within the free plan, take a manual snapshot and verify it can be restored into a separate branch.
+
+Take an encrypted, access-controlled logical backup outside Git. Use PostgreSQL 17 client tools and the direct Neon hostname. Point `PGSSLROOTCERT` at a trusted CA bundle on the operator workstation and set `PGSSLMODE=verify-full`. Use the password prompt in `pg_dump` and `pg_restore`, or an approved local PostgreSQL password store.
+
+```powershell
+pg_dump -h $directHost -U $owner -W -Fc -f $encryptedBackup rolelens_demo
+pg_restore --list $encryptedBackup
+pg_restore -h $restoreHost -U $restoreOwner -W -d rolelens_demo --no-owner --exit-on-error $encryptedBackup
+```
+
+The restore target must be a separate empty database. Create the v1 reader role in the target cluster before restoring policies or grants that name it. A database dump does not include cluster role definitions or passwords. A managed restore on the same Neon project can preserve role metadata. Verify the restored Alembic revision, job and embedding counts, the fictional profile UUID, and the reader's permissions. Store backups privately, with a defined expiration date. [Neon logical migration](https://neon.com/docs/import/migrate-from-postgres) · [Neon instant restore](https://neon.com/docs/introduction/branch-restore)
+
+### 2. Apply the schema and provision restricted roles
+
+Use the approved v2 checkout. In a private shell at `backend`, set `POSTGRES_HOST`, `POSTGRES_DB=rolelens_demo`, `POSTGRES_PORT=5432`, and the migration owner's `POSTGRES_USER` and `POSTGRES_PASSWORD`. Set `POSTGRES_SSLMODE=verify-full` and `POSTGRES_SSLROOTCERT=certifi` for Python, and keep `ROLELENS_PUBLIC_DEMO=0`. v1 is expected at revision `0002`. Stop and investigate any unexpected revision.
+
+```powershell
+.\.venv\Scripts\python.exe -m alembic current
+.\.venv\Scripts\python.exe -m alembic upgrade head
+.\.venv\Scripts\python.exe -m alembic check
+.\.venv\Scripts\python.exe -m scripts.initialize_v2_checkpoints
+psql -X -h $directHost -U $owner -d rolelens_demo -W -v ON_ERROR_STOP=1 -f scripts/provision_account_auth.sql
+psql -X -h $directHost -U $owner -d rolelens_demo -W -v ON_ERROR_STOP=1 -f scripts/provision_authorization.sql
+```
+
+Check the exit status after each command. The expected v2 revision is `0010`. Run the role-creation scripts once per cluster, after checkpoint initialization. Use `psql`'s `\password` to set independent credentials for `rolelens_account_auth`, `rolelens_candidate`, `rolelens_checkpoint`, `rolelens_admin_runtime`, and `rolelens_admin_operator`. Keep the migration owner and admin-operator passwords out of both hosting services. Keep the existing demo reader password, UUID, and policy. Recheck the v1 website while it still uses its original application builds.
+
+### 3. Create the Google OAuth client
+
+In Google Cloud, configure Google Auth Platform branding with a support email, a contact email and the public privacy URL `https://rolelens-ai.vercel.app/privacy`. Use an external audience for personal Google accounts. While in Testing, add the two designated candidate test accounts and the administrator test account. Request only `openid` and `profile`. Create a **Web application** OAuth client. Complete the Google publishing requirements for the intended audience before opening registration. Use a separate client for localhost if practical. [Google Cloud setup](https://developers.google.com/workspace/guides/configure-oauth-consent) · [Google OpenID Connect](https://developers.google.com/identity/openid-connect/openid-connect)
+
+| Environment | Authorized JavaScript origin | Authorized redirect URI |
+| --- | --- | --- |
+| Production | `https://rolelens-ai.vercel.app` | `https://rolelens-ai.vercel.app/api/auth/callback/google` |
+| Local | `http://localhost:3000` | `http://localhost:3000/api/auth/callback/google` |
+
+Do not use changing preview URLs as production origins. Each callback must match its `AUTH_URL` exactly. A fresh OAuth sign-in is required to delete an account. The Google account chooser does not guarantee a new Google password prompt.
+
+### 4. Deploy Render first, then Vercel
+
+1. Keep Render Free on one Docker worker with manual deploys. Use **Deploys → Manual Deploy → Deploy a specific commit**, enter the approved v2 SHA, and deploy with `ROLELENS_AUTH_ENABLED=0`. Keep every existing v1 setting, including the dedicated reader and verified Neon TLS. Set the new secrets below. Test public health, guest recommendations, Guided Mode, and the expected 404 for direct data requests. [Render manual deploys](https://render.com/docs/deploys#manual-deploys)
+2. On Vercel Hobby, keep the root directory `frontend`, the existing stable hostname, and all four existing v1 server-side environment variables. Use Node.js 26.x, the major version used for local verification, and install from the committed npm lockfile. Set `ROLELENS_AUTH_ENABLED=0` in the Production environment before deploying the approved v2 release through the production branch. Test the guest Overview, Recommendations, and Insights. Verify the public privacy URL before completing Google OAuth publishing. [Vercel builds](https://vercel.com/docs/builds) · [Vercel Node.js versions](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions)
+3. During an approved release window, enable `ROLELENS_AUTH_ENABLED=1` on Render and redeploy. Once healthy, enable it for the Vercel Production environment and redeploy. Production OAuth secrets belong only on Vercel. Never prefix these values with `NEXT_PUBLIC_`. Auth routes fail closed when required settings are invalid. A hosted backend URL must use HTTPS, the public origin and `AUTH_URL` must match, and the authentication and guest service tokens must differ. [Render manual deploys](https://render.com/docs/deploys#manual-deploys) · [Vercel environment variables](https://vercel.com/docs/environment-variables)
+
+| Service | New production settings |
+| --- | --- |
+| Render | `ROLELENS_AUTH_ENABLED`; `ROLELENS_AUTH_SERVICE_TOKEN`; `ROLELENS_AUTH_DB_PASSWORD`; `ROLELENS_CANDIDATE_DB_PASSWORD`; `ROLELENS_CHECKPOINT_DB_PASSWORD`; `ROLELENS_ADMIN_DB_PASSWORD` |
+| Vercel | `ROLELENS_AUTH_ENABLED`; `ROLELENS_AUTH_SERVICE_TOKEN` (same value as Render); `AUTH_URL=https://rolelens-ai.vercel.app`; `AUTH_GOOGLE_ID`; `AUTH_GOOGLE_SECRET`; `AUTH_SECRET` |
+
+Generate the auth service token and `AUTH_SECRET` independently using at least 32 bytes of secure randomness. Keep the guest service token separate. Enter secrets via the hosting dashboards.
+
+### 5. Promote and verify
+
+Have the designated administrator sign in once, then obtain their internal account UUID or verified Google subject in the private operator workflow. In the private shell configured for verified Neon TLS, set `ROLELENS_ADMIN_OPERATOR_DB_PASSWORD` and run the following command. The operator must sign in again after promotion.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.promote_admin --account-id <internal-uuid>
+```
+
+Use two separate browser profiles to verify real Google sign-in, sign-out and re-entry. Check each candidate's own profile, conversations, saved jobs, application tracker, and inaccessible peer records. Use a disposable candidate to exercise fresh sign-in, deletion and old-session rejection. Check that the administrator can edit and regenerate a synthetic job embedding and disable a disposable candidate, and that the resulting audit entries appear. Verify guest mode in a clean browser, signed-out access denials, wrong-origin rejection, and `Cache-Control: private, no-store` on private responses. Run a single approved Groq test with fictional content, then verify Guided Mode. Recheck from a browser after Render spins down. Compare hosted latency, memory and database connections against the local release measurements before opening sign-up.
+
+### Roll back
+
+If candidate access fails, disable Vercel authentication and redeploy first. Then disable Render authentication and redeploy. Restore the previous frontend deployment and backend commit if needed. Keep the migrated database in place when reverting app builds to preserve v2 candidate data. Verify the existing guest mode and record the incident.
+
+For database corruption, freeze writes and restore into a separate Neon branch or database first. Verify data, privileges, and URLs before changing any live connections. A restore to before an erasure can recover deleted records. Isolate the restore and reconcile verified deletions before exposing it to the app. Revision `0003` cannot safely unwind owned records, `0005` can block downgrade through its dependent policies and audit history, and `0008` can block downgrade with external or assessment applications and loses added fields on downgrade. Revision `0010` removes the erasure functions and session issuance field on downgrade. It cannot recover erased records.
+
+### Free-tier operating limits
+
+Render Free has 512 MB RAM, 0.1 CPU, an inactivity spin-down after 15 minutes, and 750 free instance-hours per workspace each month. It has no private network ingress. Render's HTTPS endpoint remains reachable, with only minimal health reachable without a token. Vercel Hobby is for personal, non-commercial projects, and Fluid Compute functions have a maximum of 300 seconds. The application applies shorter backend request deadlines. A cold wake can therefore return a retryable error. Avoid keepalive traffic used only to bypass spin-down. [Render Free](https://render.com/docs/free) · [Render compute plans](https://render.com/docs/compute-plans) · [Vercel Hobby](https://vercel.com/docs/plans/hobby) · [Vercel limits](https://vercel.com/docs/functions/limitations)
+
+Neon Free includes 1 GB storage, 100 compute unit-hours, and 5 GB public network transfer per project. Keep one worker with two connections per runtime pool and zero overflow, for at most 10 application connections. Reserve capacity for restore and migration tools. Monitor checkpoint growth and prune only according to an approved data-retention policy. Groq's organization-wide limits also apply. RoleLens permits one concurrent inference, four requests per rolling minute, and 60 per day across the guest and candidate assistants. Each candidate can submit two per minute and 12 per day. These process-local counters reset on restart. [Neon Free](https://neon.com/docs/introduction/plans) · [Neon connection pooling](https://neon.com/docs/connect/connection-pooling) · [Groq limits](https://console.groq.com/docs/rate-limits)
+
+### Local verification
+
+The isolated PostgreSQL verification ran the full Alembic chain and upgraded a separate v1 fixture from `0002` to `0010`. The upgraded fixture retained 200 jobs, all 180 populated vectors, and the fictional guest profile. The restricted guest reader could still read the synthetic data and lacked access to user accounts. Both databases passed `alembic check` with no drift. The full test suites passed with 223 backend tests and 19 frontend tests. Backend tests exercised restricted PostgreSQL roles, guest and private assistant tools, account erasure, old-session rejection, and two-candidate isolation.
+
+The disposable database also passed a rollback from `0010` to `0009`, re-upgrade, and drift check. ESLint, TypeScript, and the Next.js production build passed. Chrome verification at 1366px and 390px covered guest and candidate navigation, bookmark persistence, account deletion and session replay, administrative access, keyboard focus, private cache headers, and cross-origin rejection.
+
+The actual Render image occupies about 940 MB unpacked and 258 MB in compressed Docker content. A stock run with one-tenth of a CPU and 512 MiB with no swap reached healthy in 118.1 seconds after the other build and test jobs finished. It used 238.8 MiB idle and reached a 277.0 MiB peak. Guest recommendations took 0.40–1.00 s, candidate recommendations took 0.49 s, and administrator embedding regeneration took 1.31 s. Without Groq credentials, the assistant returned its expected retryable HTTP 503. The earlier run during concurrent builds missed the 15-minute deadline and Docker Desktop delayed stopping the container. Verify hosted cold starts before opening registration. [Render health checks](https://render.com/docs/health-checks)
+
+A separate run warmed the image at one CPU, then used one-tenth of a CPU and 512 MiB with no swap for requests. The container used 296.7 MiB while idle and reached a cumulative peak of 391.2 MiB. Guest and candidate recommendations took 1.15 s and 0.91 s. A candidate assistant search using a simulated Groq response took 2.30 s and persisted the conversation. The guest assistant took 0.57 s with the same simulated provider. Administrator embedding regeneration took 0.86 s. Five PostgreSQL connections were observed, one for each runtime identity. Removing the reader login produced a safe HTTP 503. Restoring it returned subsequent requests to HTTP 200. These are local measurements against a disposable PostgreSQL instance; hosted TLS, network latency, and live Groq responses were outside this measurement.
+
+The December 14, 2026 release scan found zero affected Python distributions across 100 packages. Full and production-only npm audits found no vulnerabilities after targeted updates to the development lockfile dependencies `cross-spawn` and `minimatch`. Gitleaks found no secrets in the tracked history or staged changes. Docker Scout reported one high-severity finding, CVE-2026-148636, and zero critical findings. Debian tracks the CVE against Perl source packages. The affected `CPAN::Meta::YAML` module is absent from the delivered runtime, and the application never invokes Perl. [Debian security tracker](https://security-tracker.debian.org/tracker/CVE-2026-148636)
+
+Local sign-in tests use synthetic Google identities and Auth.js cookies. Complete the real Google sign-in and hosted cold-start checks before opening authentication to the public. Review the new image scans at release time since upstream package advisories and base images can change.
+
+## Original v1 guest deployment
 
 The portfolio topology uses Vercel Hobby for Next.js, Render Free for one FastAPI instance, Neon Free for a dedicated PostgreSQL project, and a Groq Free Plan key on the backend only. The Next.js application is the public entry point. Render Free cannot receive private network traffic and its service URL is reachable on the internet. The FastAPI application serves a minimal health response there and requires the server-to-server token for all data endpoints. The Render service has no writes or checkpoint routes. Neon uses verified TLS and a dedicated restricted PostgreSQL reader. [Vercel Hobby](https://vercel.com/docs/plans/hobby) · [Render Free limitations](https://render.com/docs/free) · [Neon secure connections](https://neon.com/docs/connect/connect-securely)
 

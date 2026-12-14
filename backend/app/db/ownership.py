@@ -63,6 +63,8 @@ class OwnedCheckpoint(ConversationCheckpoint):
 def owned_checkpoint(account_id: UUID, conversation_id: UUID, *, create: bool = False) -> Iterator[OwnedCheckpoint]:
     """Open a checkpoint using an owned conversation and its server-selected profile."""
     with owned_database("rolelens_checkpoint", account_id) as db:
+        if not db.scalar(text("SELECT rolelens_private.lock_checkpoint_account()")):
+            raise HTTPException(403, "Forbidden")
         if create:
             own_profile(db, account_id)
             db.add(Conversation(id=conversation_id, account_id=account_id))

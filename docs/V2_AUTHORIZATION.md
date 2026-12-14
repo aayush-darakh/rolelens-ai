@@ -17,7 +17,7 @@ Use `Candidate`, `Administrator`, `CandidateDatabase` and `AdminDatabase` from `
 
 ## Isolated development setup
 
-1. Apply `alembic upgrade head` through revision `0005` as the isolated database owner. Complete the Step 2 account-auth role setup if needed.
+1. Apply `alembic upgrade head` through revision `0010` as the isolated database owner. Complete the [account-auth role setup](V2_AUTH.md#isolated-local-setup) if needed.
 2. From `backend`, run `python -m scripts.initialize_v2_checkpoints` as the migration owner. This prepares a separate schema for owned threads. The local demo checkpoint schema remains separate.
 3. In the owner `psql` session for that database, run `\i scripts/provision_authorization.sql` once. Use `\password` to set separate passwords for the four new roles. Set `ROLELENS_CANDIDATE_DB_PASSWORD`, `ROLELENS_ADMIN_DB_PASSWORD`, and `ROLELENS_CHECKPOINT_DB_PASSWORD` in the backend runtime. Keep the admin operator password in a private provisioning shell.
 4. To promote an existing active Google account, set `ROLELENS_ADMIN_OPERATOR_DB_PASSWORD` in that shell and run one of:
@@ -64,3 +64,9 @@ Revision `0009` enables the catalog row policies and adds PostgreSQL functions f
 Catalog operations use column grants and write audit events in the same transaction. Searchable content edits clear the stored vector. Generate embedding uses one prepared ONNX document at a time and holds a row lock while replacing the vector. The overview shows counts of accepted turns in the current backend process. Provider quota data is unavailable in this view.
 
 Downgrade removes the administration grants, policies, functions, and triggers while retaining catalog row security and existing audit events.
+
+## Privacy and account deletion
+
+Candidates open **Privacy settings** from the account menu. Erasure requires the exact confirmation phrase and an active session issued in the previous 10 minutes following verified Google sign-in. The candidate login can execute one narrowly scoped function. PostgreSQL checks the active role, account context and supplied session again under an account row lock. Checkpoint operations take a matching share lock, so erasure and conversation writes serialize.
+
+The same transaction removes the account, sessions, profile and preference history, bookmarks, application records, and conversations including LangGraph checkpoints, blobs, and pending writes. It preserves the shared catalog and keeps administrative audit events with references to the deleted candidate cleared. Old session cookies cannot authorize requests after deletion. Revision `0010` adds the session issuance timestamp and function grants. It backfills existing sessions from their eight-hour expiration and does not extend them. The [deployment guide](DEPLOYMENT.md#roll-back) describes backup handling after erasure.

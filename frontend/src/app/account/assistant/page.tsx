@@ -14,6 +14,7 @@ export default async function CandidateAssistantPage() {
         {result.ok && <a className="secondary-link" href="#candidate-guided">Go to Guided Mode</a>}
       </div>
       {result.ok ? <>
+        <p className="demo-notice">AI Conversation Mode may send relevant messages and profile context to Groq. Guided Mode uses database search and ranking.</p>
         <CandidateConversation />
         <section className="guided-mode" id="candidate-guided" aria-labelledby="candidate-guided-title">
           <h2 id="candidate-guided-title" className="section-title">Guided Mode</h2>

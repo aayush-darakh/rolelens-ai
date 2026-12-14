@@ -2,6 +2,8 @@
 
 RoleLens AI is a full-stack job recommendation platform that combines PostgreSQL text search, local semantic embeddings, and profile-aware ranking. It shows which skills, preferences, and mandatory requirements contributed to each result. The local demo uses 200 fictional job listings, including 180 active listings, and a single fictional candidate profile.
 
+The [live site](https://rolelens-ai.vercel.app) runs the read-only v1 guest demo. The `feature/rolelens-v2` branch adds private candidate workspaces, Google sign-in, and administration. See the [v2 local setup](docs/V2_AUTHORIZATION.md#isolated-development-setup) and [v1-to-v2 deployment guide](docs/DEPLOYMENT.md#upgrade-the-live-v1-demo-to-v2).
+
 ![RoleLens AI overview with workspace navigation and live backend and database status](docs/assets/overview.webp)
 
 [Run the demo](docs/LOCAL_DEMO.md) · [Architecture](docs/ARCHITECTURE.md) · [Evaluation](docs/EVALUATION.md) · [Release readiness](docs/RELEASE_READINESS.md)
@@ -13,17 +15,21 @@ RoleLens AI is a full-stack job recommendation platform that combines PostgreSQL
 - **Edit preferences.** Save candidate skills, roles, locations, and work modes, and review their change history.
 - **Use the Career Assistant.** Guided Mode works without an LLM key. AI Conversation Mode uses Groq to select a validated LangGraph tool. Local conversations resume from PostgreSQL checkpoints and explicit preference updates are audited.
 - **Inspect benchmark results.** The Insights dashboard reads an offline evaluation artifact with ranking metrics, failure examples, constraint checks, and provenance.
+- **Candidate workspace in v2.** Sign in with Google, create a private profile, save jobs, track the status of applications, and revisit assistant conversations. The tracker records progress and does not submit applications. The privacy settings explain Groq processing and provide account deletion after a recent sign-in.
+- **Administrator workspace in v2.** Review activity and audit events, manage the synthetic catalog and embeddings, and disable or reactivate candidate accounts.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    Browser[Browser] --> Next[Next.js dashboard and server routes]
-    Next --> API[FastAPI]
+    Browser[Guest, candidate or administrator] --> Next[Next.js and Auth.js]
+    Next <-->|OpenID Connect| Google[Google sign-in]
+    Next -->|Separate guest and auth tokens| API[FastAPI]
+    API -->|Verify opaque session and role| DB[(PostgreSQL with pgvector)]
     API --> Search[Retrieval and personalized ranking]
-    Search --> DB[(PostgreSQL with pgvector)]
-    Search --> Model[Local Sentence Transformers model]
-    API --> Profile[Profile and preference history]
+    Search --> DB
+    Search --> Model[MiniLM using local Sentence Transformers or hosted ONNX]
+    API --> Profile[Profiles, preferences, bookmarks and applications]
     Profile --> DB
     API --> Report[Stored evaluation report]
     API --> Agent[LangGraph conversation graph]
@@ -34,12 +40,16 @@ flowchart LR
 
 | Stack | Responsibility |
 | --- | --- |
-| Next.js 16.4.6, React 19.3.0, TypeScript, Tailwind CSS | Dashboard and server-side routing for the fixed demo identity |
+| Next.js 16.4.6, React 19.3.0, TypeScript, Tailwind CSS, Auth.js | Guest dashboard, Google login and private server-rendered workspaces |
 | Python 3.13.17, FastAPI, SQLAlchemy, Alembic | APIs, transactions, schema migrations, and application services |
 | PostgreSQL 17.12 and pgvector 0.8.7 | Full-text search, 384-dimensional vectors, profiles, history, and checkpoints |
-| Sentence Transformers and CPU PyTorch | Local job and query embeddings using pinned `all-MiniLM-L6-v2` |
-| LangGraph | Backend conversation graph and PostgreSQL-backed state for future provider-enabled sessions |
+| Sentence Transformers, CPU PyTorch and ONNX Runtime | Pinned `all-MiniLM-L6-v2` embeddings and offline startup in the Render runtime |
+| LangGraph and Groq | Bounded tool selection, authorized tool execution and PostgreSQL-backed conversation state |
 | Docker Compose | Local frontend, backend, database, and persistent volumes |
+
+Guest reads use a dedicated PostgreSQL login scoped to the fictional profile and catalog. Candidates own their profiles, preference events, bookmarks, tracked applications and conversations. Auth.js resolves a revocable server session and FastAPI sets transaction-local account context for PostgreSQL row-level security. Administration, account registration, and checkpoints each have separate database logins. See [authorization and ownership](docs/V2_AUTHORIZATION.md).
+
+Search applies hard eligibility filters before retrieval, combines weighted text search with 384-dimensional vector similarity through RRF, then reranks for skill and role fit. The LangGraph workflow offers search, profile lookup, match explanation, and a separately confirmed preference update in the private assistant. Guest mode keeps read-only tools, and Guided Mode uses the same application services without calling Groq. See [architecture](docs/ARCHITECTURE.md) and [free-tier limits](docs/DEPLOYMENT.md#free-tier-operating-limits).
 
 ## Quick start
 

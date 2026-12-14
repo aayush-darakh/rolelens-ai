@@ -15,11 +15,13 @@ def get_engine() -> Engine:
     args: dict[str, int | str] = {"connect_timeout": 5}
     if public_demo_enabled():
         args["options"] = "-c default_transaction_read_only=on -c statement_timeout=5000"
+    pool = {"pool_size": 2, "max_overflow": 0, "pool_timeout": 4} if public_demo_enabled() else {}
     return create_engine(
         get_settings().database_url,
         pool_pre_ping=True,
         hide_parameters=True,
         connect_args=args,
+        **pool,
     )
 
 

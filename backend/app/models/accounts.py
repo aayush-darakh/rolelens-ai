@@ -32,6 +32,7 @@ class AuthSession(Base):
     id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, server_default=func.gen_random_uuid())
     account_id: Mapped[UUID] = mapped_column(ForeignKey("user_accounts.id"))
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    issued_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 
 class SavedJob(Base):

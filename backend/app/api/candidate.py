@@ -1,4 +1,8 @@
+from typing import Literal
+
 from fastapi import APIRouter, Depends, HTTPException, Request
+from pydantic import BaseModel, ConfigDict
+from sqlalchemy import text
 
 from app.api.account_auth import CANDIDATE_PREFIX, require_service
 from app.api.authorization import Candidate, CandidateDatabase
@@ -19,6 +23,11 @@ router = APIRouter(
 )
 
 
+class AccountDeletion(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    confirmation: Literal["DELETE MY ACCOUNT"]
+
+
 async def validate_envelope(request: Request) -> None:
     # FastAPI checks each body model, while this rejects extra envelope fields.
     try:
@@ -27,6 +36,12 @@ async def validate_envelope(request: Request) -> None:
         raise HTTPException(422, "Invalid candidate request") from None
     if not isinstance(body, dict) or body.keys() != {"payload", "data"}:
         raise HTTPException(422, "Invalid candidate request")
+
+
+@router.post("/account-delete", dependencies=[Depends(validate_envelope)], status_code=204)
+def erase_account(data: AccountDeletion, account: Candidate, db: CandidateDatabase) -> None:
+    if not db.scalar(text("SELECT rolelens_private.erase_candidate(:session)"), {"session": account.session_id}):
+        raise HTTPException(403, "Sign in again before deleting your account")
 
 
 @router.post("/profile")

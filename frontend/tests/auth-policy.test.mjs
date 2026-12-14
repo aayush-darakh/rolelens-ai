@@ -19,6 +19,7 @@ test("authentication requires complete configuration and secure hosted transport
   const hosted = { ...local, AUTH_URL: "https://demo.example", ROLELENS_PUBLIC_DEMO: "1",
     ROLELENS_PUBLIC_ORIGIN: "https://demo.example", BACKEND_BASE_URL: "https://api.example" };
   assert.ok(authConfig(hosted));
+  assert.equal(authConfig({ ...hosted, ROLELENS_DEMO_SERVICE_TOKEN: hosted.ROLELENS_AUTH_SERVICE_TOKEN }), null);
   assert.equal(authConfig({ ...hosted, BACKEND_BASE_URL: "http://127.0.0.1:8000" }), null);
 });
 
