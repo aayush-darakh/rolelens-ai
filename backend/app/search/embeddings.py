@@ -4,6 +4,7 @@ import os
 from collections.abc import Sequence
 from functools import cache
 from math import hypot, isclose
+from pathlib import Path
 from threading import Lock
 from typing import TYPE_CHECKING
 
@@ -34,7 +35,8 @@ class ModelUnavailable(EmbeddingError):
 def _get_model() -> SentenceTransformer | OnnxMiniLM:
     try:
         if os.environ.get("ROLELENS_EMBEDDING_BACKEND") == "onnx":
-            return OnnxMiniLM()
+            artifacts = os.environ.get("ROLELENS_ONNX_ARTIFACTS")
+            return OnnxMiniLM(Path(artifacts) if artifacts else None)
         from sentence_transformers import SentenceTransformer
 
         model = SentenceTransformer(

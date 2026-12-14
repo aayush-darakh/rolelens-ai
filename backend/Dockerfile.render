@@ -1,4 +1,4 @@
-FROM python:3.13.17-slim-trixie
+FROM python:3.13.17-slim-trixie AS build
 
 ENV PATH="/opt/venv/bin:${PATH}" \
     PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 \
@@ -11,23 +11,36 @@ RUN --mount=type=cache,target=/root/.cache/pip python -m venv /opt/venv \
     && sed -E '/^(--extra-index-url|sentence-transformers==|torch==|pytest==)/d' requirements.txt > /tmp/requirements-runtime.txt \
     && pip install -r /tmp/requirements-runtime.txt -r requirements-onnx.txt \
     && pip check \
-    && groupadd --gid 10001 rolelens \
-    && useradd --uid 10001 --gid rolelens --create-home rolelens \
-    && install -d -o rolelens -g rolelens /app/.cache/models
+    && python -c 'from importlib.util import find_spec; assert find_spec("orjson") is None' \
+    && python -m pip uninstall -y pip
 
 COPY app ./app
-COPY evals ./evals
-USER rolelens
-RUN python -c 'from app.search.embeddings import encode_search_query; encode_search_query("RoleLens embedding readiness")'
+RUN --mount=type=cache,target=/app/.cache/models \
+    python -c 'from pathlib import Path; from app.search.onnx_embeddings import prepare_onnx_artifacts; prepare_onnx_artifacts(Path("/opt/onnx"))' \
+    && ROLELENS_ONNX_ARTIFACTS=/opt/onnx python -c 'from app.search.embeddings import encode_search_query; encode_search_query("RoleLens embedding readiness")'
+
+FROM python:3.13.17-slim-trixie AS runtime
+
+ENV PATH="/opt/venv/bin:${PATH}" \
+    PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 \
+    ROLELENS_EMBEDDING_BACKEND=onnx ROLELENS_ONNX_ARTIFACTS=/opt/onnx \
+    HF_HUB_OFFLINE=1 MALLOC_ARENA_MAX=2 OMP_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
 
 # Apply fixes for the Debian packages flagged in the Python slim base image.
-USER root
 RUN apt-get update \
     && apt-get install -y --no-install-recommends --only-upgrade \
         apt libc-bin libc6 libssl3t64 openssl zlib1g \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -rf /var/lib/apt/lists/* \
+    && python -m pip uninstall -y pip \
+    && rm -f /usr/local/lib/python3.13/ensurepip/_bundled/*.whl \
+    && groupadd --gid 10001 rolelens \
+    && useradd --uid 10001 --gid rolelens --create-home rolelens
 
+WORKDIR /app
+COPY --from=build /opt/venv /opt/venv
+COPY --from=build /opt/onnx /opt/onnx
+COPY app ./app
+COPY evals ./evals
 USER rolelens
-ENV HF_HUB_OFFLINE=1
 EXPOSE 8000
 CMD ["python", "-m", "app.docker_start"]
