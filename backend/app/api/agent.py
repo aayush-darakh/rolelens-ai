@@ -14,6 +14,7 @@ from app.agent.history import ConversationIncomplete, ConversationNotFound, comp
 from app.agent.responses import error_response
 from app.agent.tools import ToolContext
 from app.api import DatabaseSession
+from app.core.config import authentication_enabled
 from app.models import UserProfile
 from app.schemas.agent import AgentChatRequest, AgentChatResponse, AgentErrorCode, ConversationHistory
 
@@ -84,7 +85,10 @@ def chat(
     try:
         with _store(request).conversation(profile_id, conversation_id) as thread:
             history = completed_messages(thread) if payload.conversation_id is not None else []
-            result = service.run_agent(ToolContext(profile_id, payload.message, sessions), settings, thread, history)
+            result = service.run_agent(
+                ToolContext(profile_id, payload.message, sessions, read_only=authentication_enabled()),
+                settings, thread, history,
+            )
     except ConversationNotFound:
         raise HTTPException(status.HTTP_404_NOT_FOUND, detail="Conversation not found") from None
     except (ConversationBusy, ConversationIncomplete, CheckpointUnavailable) as exc:

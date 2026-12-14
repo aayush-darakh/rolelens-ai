@@ -33,6 +33,7 @@ def test_job_document_contains_only_searchable_fields() -> None:
 
 
 def test_encoding_loads_and_reuses_cpu_model_lazily(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("ROLELENS_EMBEDDING_BACKEND", raising=False)
     unit_vector = np.zeros(EMBEDDING_DIMENSION, dtype=np.float32)
     unit_vector[0] = 1
     model = Mock()

@@ -26,7 +26,7 @@ function isStringList(value: unknown): value is string[] {
   return Array.isArray(value) && value.every((item) => typeof item === "string");
 }
 
-function isCandidateProfile(value: unknown): value is CandidateProfile {
+export function isCandidateProfile(value: unknown): value is CandidateProfile {
   if (!isRecord(value) || !isRecord(value.constraints)) return false;
   const hard = value.constraints.hard_constraints;
   return profileFields.every((field) => isStringList(value[field]))
@@ -38,13 +38,13 @@ function isStoredProfile(value: unknown): value is StoredProfile {
   return isRecord(value) && typeof value.id === "string" && typeof value.updated_at === "string" && isCandidateProfile(value);
 }
 
-function isStoredHistory(value: unknown): value is StoredEvent[] {
+export function isStoredHistory(value: unknown): value is StoredEvent[] {
   return Array.isArray(value) && value.every((event) => isRecord(event)
     && typeof event.user_profile_id === "string" && typeof event.changed_field === "string"
     && typeof event.changed_at === "string" && Number.isFinite(Date.parse(event.changed_at)));
 }
 
-function publicProfile(profile: CandidateProfile): CandidateProfile {
+export function profileView(profile: CandidateProfile): CandidateProfile {
   const { preferred_roles, candidate_skills, location_preferences, work_mode_preferences, constraints } = profile;
   const hard = constraints.hard_constraints;
   return { preferred_roles, candidate_skills, location_preferences, work_mode_preferences, constraints: {
@@ -63,12 +63,12 @@ async function readProfile(id: string): Promise<CareerResult<StoredProfile>> {
 export async function fetchDemoProfile(): Promise<CareerResult<CandidateProfile>> {
   if (publicDemo()) {
     const result = await getBackendJson("/api/demo/profile", isCandidateProfile, { timeoutMs: 8000 });
-    return result.kind === "ok" ? { ok: true, data: publicProfile(result.data) } : { ok: false, error: errorFor(result) };
+    return result.kind === "ok" ? { ok: true, data: profileView(result.data) } : { ok: false, error: errorFor(result) };
   }
   const id = configuredDemoProfileId();
   if (!id) return missingProfile;
   const result = await readProfile(id);
-  return result.ok ? { ok: true, data: publicProfile(result.data) } : result;
+  return result.ok ? { ok: true, data: profileView(result.data) } : result;
 }
 
 export async function updateDemoProfile(changes: Partial<ProfileDraft>): Promise<CareerResult<ProfileSave>> {
@@ -80,7 +80,7 @@ export async function updateDemoProfile(changes: Partial<ProfileDraft>): Promise
   const draft = { ...before, ...changes };
   const patch = diffProfile(before, draft);
   if (!Object.keys(patch).length) {
-    return { ok: true, data: { profile: publicProfile(current.data), changed: false } };
+    return { ok: true, data: { profile: profileView(current.data), changed: false } };
   }
   const fields = hardConstraintIssues(draft);
   if (Object.keys(fields).length) {
@@ -92,7 +92,7 @@ export async function updateDemoProfile(changes: Partial<ProfileDraft>): Promise
   if (result.kind !== "ok") return { ok: false, error: errorFor(result) };
   if (result.data.id !== id) return unexpectedProfile;
   return { ok: true, data: {
-    profile: publicProfile(result.data), changed: result.data.updated_at !== current.data.updated_at,
+    profile: profileView(result.data), changed: result.data.updated_at !== current.data.updated_at,
   } };
 }
 
@@ -117,11 +117,15 @@ function historyEntries(event: StoredEvent): PreferenceHistoryEntry[] {
   return entries;
 }
 
+export function preferenceHistoryView(events: StoredEvent[]): PreferenceHistoryEntry[] {
+  return events.toReversed().flatMap(historyEntries);
+}
+
 export async function fetchDemoProfileHistory(): Promise<CareerResult<PreferenceHistoryEntry[]>> {
   const id = configuredDemoProfileId();
   if (!id) return missingProfile;
   const result = await getBackendJson(`/api/profiles/${id}/history`, isStoredHistory, { timeoutMs: 5000 });
   if (result.kind !== "ok") return { ok: false, error: errorFor(result) };
   if (result.data.some((event) => event.user_profile_id !== id)) return unexpectedProfile;
-  return { ok: true, data: result.data.toReversed().flatMap(historyEntries) };
+  return { ok: true, data: preferenceHistoryView(result.data) };
 }

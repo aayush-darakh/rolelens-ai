@@ -3,6 +3,7 @@ from uuid import UUID
 from fastapi import APIRouter, HTTPException, status
 
 from app.api import DatabaseSession
+from app.core.config import authentication_enabled
 from app.schemas.constraints import InvalidHardConstraints
 from app.schemas.profile import PreferenceEventRead, ProfileCreate, ProfilePatch, ProfileRead
 from app.services import profile_service
@@ -25,6 +26,8 @@ def get_profile(profile_id: UUID, db: DatabaseSession) -> ProfileRead:
 
 @router.patch("/{profile_id}")
 def update_profile(profile_id: UUID, payload: ProfilePatch, db: DatabaseSession) -> ProfileRead:
+    if authentication_enabled():
+        raise HTTPException(status.HTTP_403_FORBIDDEN, detail="Guest profiles are read-only")
     try:
         profile = profile_service.update_profile(db, profile_id, payload)
     except InvalidHardConstraints as exc:

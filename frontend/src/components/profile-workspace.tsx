@@ -17,7 +17,9 @@ export function ProfileHeading({ children }: { children?: ReactNode }) {
   );
 }
 
-export function ProfileWorkspace({ initialProfile, initiallyEditing = false }: { initialProfile: CandidateProfile; initiallyEditing?: boolean }) {
+export function ProfileWorkspace({ initialProfile, initiallyEditing = false, personal = false }: {
+  initialProfile: CandidateProfile; initiallyEditing?: boolean; personal?: boolean;
+}) {
   const [profile, setProfile] = useState(initialProfile);
   const [editing, setEditing] = useState(initiallyEditing);
   const [refreshing, setRefreshing] = useState(false);
@@ -28,7 +30,7 @@ export function ProfileWorkspace({ initialProfile, initiallyEditing = false }: {
     if (refreshing || editing) return;
     setNotice(undefined);
     setRefreshing(true);
-    const result = await requestProfile<CandidateProfile>("/api/profile");
+    const result = await requestProfile<CandidateProfile>(personal ? "/api/candidate/profile" : "/api/profile");
     if (result.ok) setProfile(result.data);
     else setNotice({ text: result.error.message, tone: "error" });
     setRevision((value) => value + 1);
@@ -55,8 +57,8 @@ export function ProfileWorkspace({ initialProfile, initiallyEditing = false }: {
       </ProfileHeading>
       {notice && <div className={`content-state profile-notice ${notice.tone === "error" ? "content-state-error" : notice.tone === "saved" ? "profile-success" : ""}`}
         role={notice.tone === "error" ? "alert" : "status"}>{notice.text}</div>}
-      {editing ? <ProfileEditor profile={profile} onCancel={() => setEditing(false)} onSaved={saved} /> : <ProfileOverview profile={profile} />}
-      <PreferenceHistory revision={revision} />
+      {editing ? <ProfileEditor profile={profile} onCancel={() => setEditing(false)} onSaved={saved} personal={personal} /> : <ProfileOverview profile={profile} />}
+      <PreferenceHistory revision={revision} personal={personal} />
     </>
   );
 }

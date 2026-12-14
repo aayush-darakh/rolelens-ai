@@ -1,4 +1,5 @@
-export const publicDemo = () => process.env.ROLELENS_PUBLIC_DEMO === "1";
+export const publicDemo = (env = process.env) => env.ROLELENS_PUBLIC_DEMO === "1";
+export const guestProfileReadOnly = (env = process.env) => publicDemo(env) || env.ROLELENS_AUTH_ENABLED === "1";
 
 export function allowsPublicRequest(headers: Pick<Headers, "get">, method = "GET") {
   const configured = process.env.ROLELENS_PUBLIC_ORIGIN;

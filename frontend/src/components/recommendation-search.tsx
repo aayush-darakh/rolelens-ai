@@ -7,7 +7,7 @@ import { requestRecommendations } from "@/lib/career-client";
 import { parseSearchInput, searchLimits } from "@/lib/search-input";
 import type { SearchResults } from "@/types/career";
 
-export function RecommendationSearch() {
+export function RecommendationSearch({ personal = false }: { personal?: boolean }) {
   const [query, setQuery] = useState("");
   const [limit, setLimit] = useState(String(searchLimits.default));
   const [audit, setAudit] = useState(false);
@@ -30,7 +30,7 @@ export function RecommendationSearch() {
     setPending(true);
     setLastSearch(null);
     try {
-      const result = await requestRecommendations(parsed.input);
+      const result = await requestRecommendations(parsed.input, personal);
       if (result.ok) {
         setLastSearch({ results: result.data, showAudit: parsed.input.include_exclusions });
       } else {
@@ -68,7 +68,7 @@ export function RecommendationSearch() {
       </form>
 
       {error && <div className="content-state content-state-error search-feedback" role="alert">{error}</div>}
-      {pending && <div className="content-state search-feedback" role="status">Searching the demo catalog using your saved profile…</div>}
+      {pending && <div className="content-state search-feedback" role="status">Searching the catalog using your saved profile…</div>}
       {!error && !pending && !results && (
         <div className="content-state search-feedback">Enter a job-search query to see personalized recommendations.</div>
       )}

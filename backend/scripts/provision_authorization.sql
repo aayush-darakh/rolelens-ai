@@ -21,6 +21,15 @@ GRANT INSERT (account_id, preferred_roles, candidate_skills, location_preference
 GRANT UPDATE (preferred_roles, candidate_skills, location_preferences, work_mode_preferences, constraints, updated_at)
     ON public.user_profiles TO rolelens_candidate;
 GRANT INSERT (user_profile_id, changed_field, previous_value, new_value) ON public.preference_events TO rolelens_candidate;
+DO $$ BEGIN
+    IF EXISTS (SELECT FROM information_schema.columns WHERE table_schema = 'public'
+               AND table_name = 'user_profiles' AND column_name = 'onboarding_completed_at') THEN
+        GRANT UPDATE (onboarding_completed_at) ON public.user_profiles TO rolelens_candidate;
+        GRANT INSERT (changed_at) ON public.preference_events TO rolelens_candidate;
+        CREATE POLICY v2_candidate_catalog ON public.jobs FOR SELECT TO rolelens_candidate
+            USING ((SELECT rolelens_private.active_role('candidate')));
+    END IF;
+END $$;
 GRANT INSERT (account_id, job_id), DELETE ON public.saved_jobs TO rolelens_candidate;
 GRANT INSERT (account_id, job_id, status), UPDATE (status, updated_at) ON public.job_applications TO rolelens_candidate;
 GRANT INSERT (id, account_id), UPDATE (updated_at) ON public.conversations TO rolelens_candidate;

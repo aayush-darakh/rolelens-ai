@@ -87,6 +87,16 @@ def test_langgraph_construction_and_registered_provider_schemas() -> None:
         assert "profile_id" not in schema["parameters"].get("properties", {})
 
 
+def test_v2_local_guest_agent_has_read_only_tools(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    profile = create_profile(client, candidate_skills=["python"])
+    configure(monkeypatch, profile["id"])
+    monkeypatch.setenv("ROLELENS_AUTH_ENABLED", "1")
+    use_model(monkeypatch, AIMessage(content="I can search the demo catalog."))
+    assert post(client, profile, "What can you do?").status_code == 200
+    tools = service.get_chat_model.return_value.bind_tools.call_args.args[0]
+    assert {tool.name for tool in tools} == {"search_jobs", "get_profile", "explain_match"}
+
+
 @pytest.mark.usefixtures("isolated_jobs")
 def test_search_calls_real_service_and_keeps_untrusted_job_data_out_of_model(
     client: TestClient, db_session: Session, monkeypatch: pytest.MonkeyPatch

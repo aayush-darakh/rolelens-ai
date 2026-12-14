@@ -12,28 +12,40 @@ from sqlalchemy import create_engine, delete, func, insert, select, text
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.exc import SQLAlchemyError
 
-from app.core.config import get_settings
+from app.core.config import authentication_enabled, get_settings
 from app.models import AuthSession, UserAccount
 
 GOOGLE_ISSUER = "https://accounts.google.com"
 AUTH_PREFIX = "/api/auth/internal"
+CANDIDATE_PREFIX = f"{AUTH_PREFIX}/candidate"
+_BODY_LIMITS = {
+    f"{CANDIDATE_PREFIX}/profile/update": 600_128,
+    f"{CANDIDATE_PREFIX}/recommendations": 8_320,
+}
 AUTH_PATHS = frozenset(
-    f"{AUTH_PREFIX}/{action}" for action in ("register", "session", "revoke", "access/candidate", "access/admin")
+    f"{AUTH_PREFIX}/{action}" for action in (
+        "register", "session", "revoke", "access/candidate", "access/admin",
+        "candidate/profile", "candidate/profile/update", "candidate/history", "candidate/recommendations",
+    )
 )
 
 
 def accepts_service_request(request: Request) -> bool:
     secret = os.environ.get("ROLELENS_AUTH_SERVICE_TOKEN", "")
-    if os.environ.get("ROLELENS_AUTH_ENABLED") != "1" or not fullmatch(r"[a-f0-9]{64}", secret):
+    if not authentication_enabled() or not fullmatch(r"[a-f0-9]{64}", secret):
         return False
     return compare_digest(request.headers.get("authorization", "").encode(), f"Bearer {secret}".encode())
+
+
+def valid_service_body_size(request: Request) -> bool:
+    length = request.headers.get("content-length", "")
+    return bool(fullmatch(r"[0-9]{1,6}", length)) and int(length) <= _BODY_LIMITS.get(request.url.path, 1024)
 
 
 def require_service(request: Request) -> None:
     if not accepts_service_request(request):
         raise HTTPException(404, "Not found")
-    length = request.headers.get("content-length", "")
-    if not fullmatch(r"[0-9]{1,4}", length) or int(length) > 1024:
+    if not valid_service_body_size(request):
         raise HTTPException(413, "Invalid request size")
 
 

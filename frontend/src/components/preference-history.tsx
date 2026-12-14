@@ -10,19 +10,19 @@ import type { PreferenceHistoryEntry } from "@/types/profile";
 
 const timeFormat = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" });
 
-export function PreferenceHistory({ revision }: { revision: number }) {
+export function PreferenceHistory({ revision, personal = false }: { revision: number; personal?: boolean }) {
   const [loaded, setLoaded] = useState<{ revision: number; result: CareerResult<PreferenceHistoryEntry[]> }>();
   useEffect(() => {
     const controller = new AbortController();
-    void requestProfile<PreferenceHistoryEntry[]>("/api/profile/history", { signal: controller.signal }).then((result) => {
+    void requestProfile<PreferenceHistoryEntry[]>(personal ? "/api/candidate/history" : "/api/profile/history", { signal: controller.signal }).then((result) => {
       if (!controller.signal.aborted) setLoaded({ revision, result });
     });
     return () => controller.abort();
-  }, [revision]);
+  }, [personal, revision]);
 
   const result = loaded?.revision === revision ? loaded.result : undefined;
   return (
-    <section className="detail-card preference-history" aria-labelledby="history-title">
+    <section id={personal ? "preference-history" : undefined} className="detail-card preference-history" aria-labelledby="history-title">
       <h2 id="history-title" className="section-title">Preference History</h2>
       {!result ? <p className="muted-copy" role="status">Loading preference history…</p>
         : !result.ok ? <p className="muted-copy" role="alert">{result.error.message}</p>

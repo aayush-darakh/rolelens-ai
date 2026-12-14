@@ -2,7 +2,7 @@ import { careerReply } from "@/lib/career-response";
 import { fetchDemoProfile, updateDemoProfile } from "@/lib/demo-profile";
 import { readJsonBody } from "@/lib/json-body";
 import { canReadDemo } from "@/lib/local-demo";
-import { publicDemo } from "@/lib/demo-access";
+import { guestProfileReadOnly } from "@/lib/demo-access";
 import { parseProfilePatch } from "@/lib/profile-edit";
 import type { ProfileIssues } from "@/types/profile";
 
@@ -22,7 +22,7 @@ export async function GET(request: Request) {
 }
 
 export async function PATCH(request: Request) {
-  if (publicDemo()) return new Response(null, { status: 403 });
+  if (guestProfileReadOnly()) return new Response(null, { status: 403 });
   const denied = authorize(request);
   if (denied) return denied;
   if (request.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json") {

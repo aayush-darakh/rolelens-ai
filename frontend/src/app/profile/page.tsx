@@ -7,7 +7,7 @@ import { ProfileOverview } from "@/components/profile-overview";
 import { RefreshStatus } from "@/components/refresh-status";
 import { fetchDemoProfile } from "@/lib/demo-profile";
 import { canReadDemo } from "@/lib/local-demo";
-import { publicDemo } from "@/lib/demo-access";
+import { guestProfileReadOnly } from "@/lib/demo-access";
 
 export const metadata: Metadata = { title: "Candidate Profile | RoleLens AI" };
 export const dynamic = "force-dynamic";
@@ -23,7 +23,7 @@ async function ProfileSnapshot({ searchParams }: { searchParams: PageProps<"/pro
     <div className="content-state content-state-error" role="alert">{result.error.message}</div>
   </>;
 
-  if (publicDemo()) return <>
+  if (guestProfileReadOnly()) return <>
     <div className="page-heading"><div><h1>Candidate Profile</h1><p>Fictional profile used to rank recommendations.</p></div></div>
     <ProfileOverview profile={result.data} />
   </>;

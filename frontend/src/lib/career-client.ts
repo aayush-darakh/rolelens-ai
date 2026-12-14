@@ -1,6 +1,8 @@
 import type { CandidateProfile, CareerResult, SearchInput, SearchResults } from "@/types/career";
 
-export async function requestCareer<T>(path: "/api/profile" | "/api/profile/history" | "/api/recommendations", fallback: string, init?: RequestInit): Promise<CareerResult<T>> {
+export async function requestCareer<T>(path: "/api/profile" | "/api/profile/history" | "/api/recommendations"
+  | "/api/candidate/profile" | "/api/candidate/history" | "/api/candidate/recommendations",
+fallback: string, init?: RequestInit): Promise<CareerResult<T>> {
   try {
     const response = await fetch(path, { ...init, cache: "no-store" });
     const result: CareerResult<T> = await response.json();
@@ -11,8 +13,8 @@ export async function requestCareer<T>(path: "/api/profile" | "/api/profile/hist
   return { ok: false, error: { code: "backend_unavailable", message: fallback } };
 }
 
-export function requestRecommendations(input: SearchInput) {
-  return requestCareer<SearchResults>("/api/recommendations", "The dashboard could not complete the search. Try again.", {
+export function requestRecommendations(input: SearchInput, personal = false) {
+  return requestCareer<SearchResults>(personal ? "/api/candidate/recommendations" : "/api/recommendations", "The dashboard could not complete the search. Try again.", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(input),

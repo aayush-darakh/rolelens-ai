@@ -23,7 +23,7 @@ from app.agent.service import get_chat_model
 from app.agent.state import AgentTurn
 from app.agent.tools import ToolContext, build_tools
 from app.api import DatabaseSession
-from app.api.account_auth import AUTH_PATHS, accepts_service_request
+from app.api.account_auth import AUTH_PATHS, accepts_service_request, valid_service_body_size
 from app.api.jobs import _search_errors
 from app.core.config import PUBLIC_DATABASE, PUBLIC_READER, get_settings
 from app.db.session import get_engine
@@ -93,6 +93,8 @@ async def authenticate(request: Request, call_next):
         return await call_next(request)
     if request.url.path in AUTH_PATHS:
         if request.method == "POST" and accepts_service_request(request):
+            if not valid_service_body_size(request):
+                return JSONResponse({"detail": "Invalid request size"}, status_code=413)
             return await call_next(request)
         return JSONResponse({"detail": "Not found"}, status_code=404)
     if not accepts_guest_request(request):

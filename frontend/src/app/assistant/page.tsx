@@ -4,7 +4,7 @@ import { GuidedAssistant } from "@/components/assistant/guided-assistant";
 import { Conversation } from "@/components/assistant/conversation";
 import { DashboardShell } from "@/components/dashboard-shell";
 import { canReadDemo } from "@/lib/local-demo";
-import { publicDemo } from "@/lib/demo-access";
+import { guestProfileReadOnly, publicDemo } from "@/lib/demo-access";
 
 export const metadata: Metadata = { title: "Career Assistant | RoleLens AI" };
 
@@ -23,7 +23,7 @@ export default async function CareerAssistantPage() {
           <p>Guided actions use deterministic search and profile services.</p>
         </section>
         <p className="guided-demo-notice muted-copy"><strong>Demo data</strong> — These are synthetic job listings, not active vacancies.</p>
-        <GuidedAssistant readOnly={readOnly} />
+        <GuidedAssistant readOnly={guestProfileReadOnly()} />
       </> : <div className="content-state" role="alert">The Career Assistant is available only in the local demo.</div>}
     </DashboardShell>
   );

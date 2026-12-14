@@ -1,17 +1,25 @@
 import Link from "next/link";
+import { AuthAction } from "@/components/auth-actions";
 import { getCurrentAccount } from "@/lib/auth";
 import { authConfig } from "@/lib/auth-policy";
 import { publicDemo } from "@/lib/demo-access";
 
-export async function Header({ page }: { page: string }) {
-  const configured = authConfig();
+export async function Header({ page, personal = false }: { page: string; personal?: boolean }) {
+  const configured = personal ? null : authConfig();
   const account = configured ? await getCurrentAccount() : null;
   return (
     <header className="topbar">
       <div className="topbar-content mx-auto flex items-center justify-between">
         <p className="breadcrumbs"><span>Workspace</span><span aria-hidden="true">/</span>{page}</p>
         <div className="header-session">
-          <p className="environment-label">{publicDemo() ? "Read-only demo" : "Local development"}</p>
+          {personal ? <details className="account-menu">
+            <summary>Account</summary>
+            <div className="account-menu-items">
+              <Link href="/account" prefetch={false}>My account</Link>
+              <Link href="/" prefetch={false}>Explore as Guest</Link>
+              <AuthAction logout />
+            </div>
+          </details> : <p className="environment-label">{publicDemo() ? "Read-only demo" : "Local development"}</p>}
           {configured && <Link href={account ? "/account" : "/sign-in"} prefetch={false}>
             {account ? "My account" : "Sign in"}
           </Link>}

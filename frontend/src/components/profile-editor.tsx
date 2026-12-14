@@ -5,7 +5,7 @@ import { displayCategory } from "@/lib/display";
 import { diffProfile, employmentTypes, hardConstraintIssues, profileFields, toProfileDraft, validateProfileList, workModes } from "@/lib/profile-edit";
 import { requestProfile } from "@/lib/profile-request";
 import type { CandidateProfile } from "@/types/career";
-import type { ProfileField, ProfileIssues, ProfileSave } from "@/types/profile";
+import type { ProfileField, ProfileIssues, ProfilePatch, ProfileSave } from "@/types/profile";
 
 type FieldProps = { field: ProfileField; values: string[]; update: (values: string[]) => void; issue?: string };
 
@@ -83,10 +83,12 @@ function PreferenceOptions({ field, values, update, issue, options, empty }: Fie
 
 const textFields = ["candidate_skills", "preferred_roles", "location_preferences", "constraints.hard_constraints.locations"] as const;
 
-export function ProfileEditor({ profile, onCancel, onSaved }: {
+export function ProfileEditor({ profile, onCancel, onSaved, personal = false, onboarding = false }: {
   profile: CandidateProfile;
-  onCancel: () => void;
+  onCancel?: () => void;
   onSaved: (result: ProfileSave) => void;
+  personal?: boolean;
+  onboarding?: boolean;
 }) {
   const [draft, setDraft] = useState(() => toProfileDraft(profile));
   const [issues, setIssues] = useState<ProfileIssues>({});
@@ -120,17 +122,21 @@ export function ProfileEditor({ profile, onCancel, onSaved }: {
       return;
     }
     const patch = diffProfile(toProfileDraft(profile), draft);
-    if (!Object.keys(patch).length) {
+    if (!onboarding && !Object.keys(patch).length) {
       onSaved({ profile, changed: false });
       return;
     }
+    await persist(patch);
+  }
 
+  async function persist(patch: ProfilePatch) {
+    if (inFlight.current) return;
     setError("");
     setIssues({});
     inFlight.current = true;
     setSaving(true);
-    const result = await requestProfile<ProfileSave>("/api/profile", {
-      method: "PATCH",
+    const result = await requestProfile<ProfileSave>(personal ? "/api/candidate/profile" : "/api/profile", {
+      method: personal ? "POST" : "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(patch),
     });
@@ -163,7 +169,7 @@ export function ProfileEditor({ profile, onCancel, onSaved }: {
             <PreferenceOptions {...props("constraints.employment_types")} options={employmentTypes} empty="Leave all unchecked for no preference." />
           </div>
         </section>
-        <section className="detail-card" aria-labelledby="edit-hard-title">
+        {!onboarding && <section className="detail-card" aria-labelledby="edit-hard-title">
           <h2 id="edit-hard-title" className="section-title">Hard constraints</h2>
           <p className="muted-copy">Jobs must meet these requirements. When Remote and another mode are allowed, the location restriction applies to non-remote jobs.</p>
           <div className="profile-field-grid">
@@ -171,11 +177,14 @@ export function ProfileEditor({ profile, onCancel, onSaved }: {
             <PreferenceOptions {...props("constraints.hard_constraints.employment_types")} options={employmentTypes} empty="Leave all unchecked to allow any employment type." />
             <EditableList {...props("constraints.hard_constraints.locations")} name="allowed location" placeholder="City or full location label" />
           </div>
-        </section>
+        </section>}
         {error && <div className="content-state content-state-error" role="alert">{error}</div>}
         <div className="profile-actions profile-editor-actions">
-          <button className="refresh-button" type="button" onClick={onCancel}>Cancel</button>
-          <button className="primary-link profile-primary" type="submit">{saving ? "Saving changes…" : "Save Changes"}</button>
+          {onboarding ? <button className="refresh-button" type="button" onClick={() => void persist({})}>Skip for now</button>
+            : <button className="refresh-button" type="button" onClick={onCancel}>Cancel</button>}
+          <button className="primary-link profile-primary" type="submit">
+            {saving ? "Saving changes…" : onboarding ? "Save and continue" : "Save Changes"}
+          </button>
         </div>
       </fieldset>
     </form>

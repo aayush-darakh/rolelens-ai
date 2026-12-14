@@ -4,6 +4,7 @@ import os
 import secrets
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 from uuid import UUID, uuid4
@@ -12,17 +13,22 @@ import pytest
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
 from psycopg import sql
-from sqlalchemy import create_engine, text
+from sqlalchemy import create_engine, delete, text
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session
 
 from app.agent.config import AgentSettings
 from app.api import account_auth, public_demo
+from app.core.config import EMBEDDING_DIMENSION
 from app.core.config import get_settings
 from app.db.ownership import owned_checkpoint, runtime_engine
 from app.db.session import get_db, get_engine
 from app.main import create_app
+from app.models import Job
+from app.schemas.job import SYNTHETIC_SOURCE
+from app.search import semantic
+from app.search.embeddings import encode_job_documents
 
 pytestmark = pytest.mark.skipif(os.environ.get("ROLELENS_TEST_RBAC") != "1", reason="requires disposable RBAC database")
 
@@ -160,6 +166,17 @@ class Workspace:
                                 json={"session_id": str(self.sessions.get(label, uuid4())), **extra},
                                 headers=self.service if headers is None else headers)
 
+    def register_candidate(self):
+        response = self.client.post("/api/auth/internal/register", headers=self.service,
+                                    json={"issuer": "https://accounts.google.com", "subject": f"qa-{uuid4()}"})
+        assert response.status_code == 200
+        return response.json()
+
+    def personal(self, path, account, data=None, **extra):
+        session = {"session_id": account["session_id"]}
+        body = session if data is None else {"payload": session, "data": data}
+        return self.client.post(f"/api/auth/internal/candidate/{path}", json=body | extra, headers=self.service)
+
 
 def test_verified_sessions_roles_and_guest(workspace):
     assert workspace.access("candidate", "a").status_code == 200
@@ -239,7 +256,8 @@ def test_legacy_routes_cannot_access_owned_profiles(workspace):
     assert client.get(f"/api/profiles/{legacy}").status_code == 200
     assert client.get(f"/api/profiles/{owned}").status_code == 404
     assert client.get(f"/api/profiles/{owned}/history").status_code == 404
-    assert client.patch(f"/api/profiles/{owned}", json={"preferred_roles": ["Changed"]}).status_code == 404
+    for profile_id in (legacy, owned):
+        assert client.patch(f"/api/profiles/{profile_id}", json={"preferred_roles": ["Changed"]}).status_code == 403
     assert client.post("/api/jobs/search/personalized", json={"profile_id": owned, "query": "Python"}).status_code == 404
 
 
@@ -294,3 +312,108 @@ def test_checkpoint_thread_isolation(workspace):
             configure_account(connection, workspace.accounts["a"])
             connection.execute(text(f"INSERT INTO rolelens_v2_checkpoints.{table} {row}"), {"id": thread_b})
         assert denial.value.orig.sqlstate == "42501"
+
+
+def test_first_profile_access_is_concurrent_and_skip_persists(workspace):
+    account = workspace.register_candidate()
+    with ThreadPoolExecutor(max_workers=4) as workers:
+        replies = list(workers.map(lambda _: workspace.personal("profile", account), range(4)))
+    assert all(reply.status_code == 200 for reply in replies)
+    empty = replies[0].json()
+    assert {reply.json()["id"] for reply in replies} == {empty["id"]}
+    for field in ("preferred_roles", "candidate_skills", "location_preferences", "work_mode_preferences"):
+        assert empty[field] == []
+    assert empty["constraints"] == {} and empty["onboarding_completed_at"] is None
+    skipped = workspace.personal("profile/update", account, {})
+    assert skipped.status_code == 200 and not skipped.json()["changed"]
+    assert workspace.personal("profile", account).json()["onboarding_completed_at"] is not None
+    assert workspace.personal("history", account).json() == []
+    with get_engine().connect() as owner:
+        assert owner.scalar(text("SELECT count(*) FROM user_profiles WHERE account_id=:id"), {"id": account["account_id"]}) == 1
+
+
+def test_personal_edit_history_validation_and_isolation(workspace):
+    a, b = workspace.register_candidate(), workspace.register_candidate()
+    patch = {
+        "preferred_roles": ["Backend Engineer"], "candidate_skills": ["Postgres", " Python ", "python"],
+        "location_preferences": ["Bengaluru, India"], "work_mode_preferences": ["Remote"],
+        "constraints": {"employment_types": ["FULL TIME"], "hard_constraints": {"locations": ["Bengaluru"]}},
+    }
+    saved = workspace.personal("profile/update", a, patch)
+    assert saved.status_code == 200
+    profile = saved.json()["profile"]
+    assert saved.json()["changed"] and workspace.personal("profile", a).json() == profile
+    assert profile["candidate_skills"] == ["postgresql", "python"]
+    assert profile["work_mode_preferences"] == ["remote"]
+    assert profile["constraints"]["employment_types"] == ["full-time"]
+    b_profile = workspace.personal("profile", b).json()
+    assert b_profile["id"] != profile["id"] and b_profile["candidate_skills"] == []
+    assert workspace.personal("history", b).json() == []
+    events = workspace.personal("history", a).json()
+    assert {event["changed_field"] for event in events} == set(patch)
+    assert len({event["changed_at"] for event in events}) == 1
+    assert all(event["user_profile_id"] == profile["id"] for event in events)
+
+    for invalid in (
+        {"candidate_skills": [""]}, {"constraints": {"account_id": a["account_id"]}},
+        {"constraints": {"hard_constraints": {"work_modes": ["remote"]}}, "preferred_roles": ["Changed"]},
+        {"profile_id": b_profile["id"], "candidate_skills": ["Cobol"]},
+    ):
+        assert workspace.personal("profile/update", a, invalid).status_code == 422
+    assert workspace.personal("profile/update", a, {}, profile_id=b_profile["id"]).status_code == 422
+    assert workspace.personal(f"profile?profile_id={b_profile['id']}", a).status_code == 422
+    assert workspace.personal("profile", a).json() == profile
+    assert workspace.personal("history", a).json() == events
+    assert workspace.personal("profile", b).json() == b_profile
+
+
+def test_candidate_routes_deny_guest_admin_and_disabled_accounts(workspace):
+    for action, data in (("profile", None), ("profile/update", {}), ("history", None),
+                         ("recommendations", {"query": "Python"})):
+        disabled = {"session_id": str(workspace.sessions["disabled"])}
+        admin = {"session_id": str(workspace.sessions["admin"])}
+        assert workspace.personal(action, disabled, data).status_code == 401
+        assert workspace.personal(action, admin, data).status_code == 403
+        assert workspace.client.post(f"/api/auth/internal/candidate/{action}", json={}, headers=workspace.demo).status_code == 404
+    assert workspace.client.patch("/api/demo/profile", json={"candidate_skills": ["Injected"]}, headers=workspace.demo).status_code == 405
+    assert workspace.client.get("/api/demo/profile", headers=workspace.demo).json()["preferred_roles"] == ["guest"]
+
+
+def test_candidate_recommendations_use_owned_skills_and_hard_constraints(workspace, monkeypatch):
+    titles = ["Quartzscope Python Engineer", "Quartzscope Java Engineer"]
+    if os.environ.get("ROLELENS_EMBEDDING_BACKEND") == "onnx":
+        vectors = encode_job_documents(titles)
+    else:
+        vector = [1.0] + [0.0] * (EMBEDDING_DIMENSION - 1)
+        monkeypatch.setattr(semantic, "encode_search_query", lambda _: vector)
+        vectors = [vector, vector]
+    with Session(get_engine()) as owner, owner.begin():
+        fixture_ids = ("qa-candidate-quartz-python", "qa-candidate-quartz-java")
+        owner.execute(delete(Job).where(Job.source == SYNTHETIC_SOURCE, Job.source_job_id.in_(fixture_ids)))
+        for source_id, title, skills, mode, employment, vector in zip(
+            fixture_ids, titles, (["python", "fastapi"], ["java", "spring"]), ("remote", "hybrid"),
+            ("internship", "contract"), vectors, strict=True,
+        ):
+            owner.add(Job(source=SYNTHETIC_SOURCE, source_job_id=source_id, title=title,
+                          company="Fictional QA", description="Quartzscope development", required_skills=skills,
+                          work_mode=mode, employment_type=employment, embedding=vector))
+
+    a, b = workspace.register_candidate(), workspace.register_candidate()
+    assert workspace.personal("profile/update", a, {"candidate_skills": ["Python"]}).status_code == 200
+    assert workspace.personal("profile/update", b, {"candidate_skills": ["Java"]}).status_code == 200
+    options = {"query": "Quartzscope", "include_exclusions": True}
+    for account, title, matched, missing in zip((a, b), titles, ("python", "java"), ("fastapi", "spring"), strict=True):
+        response = workspace.personal("recommendations", account, options)
+        assert response.status_code == 200
+        assert "profile_id" not in response.json()
+        top = response.json()["results"][0]
+        assert top["title"] == title and top["is_synthetic"]
+        assert top["semantic_rank"] and top["keyword_rank"] and top["rrf_score"] > 0
+        assert top["explanation"]["matched_required_skills"] == [matched]
+        assert top["explanation"]["required_skills_not_listed"] == [missing]
+    policy = {"work_modes": ["remote"], "employment_types": ["internship"]}
+    assert workspace.personal("profile/update", a, {"constraints": {"hard_constraints": policy}}).status_code == 200
+    restricted = workspace.personal("recommendations", a, options).json()
+    assert [job["title"] for job in restricted["results"]] == [titles[0]]
+    assert set(restricted["evaluated_constraints"]) == {"active", "work_mode", "employment_type"}
+    assert workspace.personal("recommendations", b, options | {"profile_id": str(uuid4())}).status_code == 422

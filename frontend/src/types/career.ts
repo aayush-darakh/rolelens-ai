@@ -70,7 +70,8 @@ export type SearchResults = {
 
 export type CareerError = {
   code: "local_only" | "invalid_input" | "demo_not_configured" | "profile_not_found"
-    | "backend_unavailable" | "invalid_profile_constraints" | "backend_error";
+    | "backend_unavailable" | "invalid_profile_constraints" | "backend_error"
+    | "authentication_required" | "candidate_required";
   message: string;
   fields?: ProfileIssues;
 };

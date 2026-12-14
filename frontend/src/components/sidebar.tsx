@@ -2,17 +2,25 @@ import Link from "next/link";
 import { Icon } from "@/components/icon";
 import { workspaceAreas, type WorkspacePage } from "@/lib/workspace";
 
+const candidateAreas = [
+  { name: "Candidate Profile", icon: "person", href: "/account/profile" },
+  { name: "Job Recommendations", icon: "briefcase", href: "/account/recommendations" },
+] as const;
+
 function WorkspaceNavigation({ active }: { active: WorkspacePage }) {
+  const personal = active.startsWith("/account");
+  const overview = personal ? "/account" : "/";
   return (
     <nav aria-label="Workspace">
       <ul className="nav-list">
         <li>
-          <Link className={`nav-item${active === "/" ? " nav-active" : ""}`} href="/" aria-current={active === "/" ? "page" : undefined}>
+          <Link className={`nav-item${active === overview ? " nav-active" : ""}`} href={overview}
+            aria-current={active === overview ? "page" : undefined} prefetch={personal ? false : undefined}>
             <Icon name="overview" />
             Overview
           </Link>
         </li>
-        {workspaceAreas.map(({ name, icon, href }) => (
+        {(personal ? candidateAreas : workspaceAreas).map(({ name, icon, href }) => (
           <li key={name}>
             {href ? (
               <Link className={`nav-item${active === href ? " nav-active" : ""}`} href={href}
@@ -38,7 +46,7 @@ export function Sidebar({ active }: { active: WorkspacePage }) {
   return (
     <aside className="sidebar">
       <div className="brand-row">
-        <Link className="brand" href="/">
+        <Link className="brand" href={active.startsWith("/account") ? "/account" : "/"} prefetch={false}>
           <span className="brand-icon" aria-hidden="true"><span className="lens-mark" /></span>
           <span>RoleLens<span className="brand-ai"> AI</span></span>
         </Link>

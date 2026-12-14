@@ -10,6 +10,8 @@ const errorStatus: Record<CareerError["code"], number> = {
   backend_unavailable: 503,
   invalid_profile_constraints: 422,
   backend_error: 502,
+  authentication_required: 401,
+  candidate_required: 403,
 };
 
 export function careerReply<T>(result: CareerResult<T>) {

@@ -38,10 +38,18 @@ function isExcludedJob(value: unknown): value is ExcludedJob {
       isObject(reason) && typeof reason.code === "string" && typeof reason.message === "string");
 }
 
-function isSearchResult(value: unknown): value is SearchResults & { profile_id?: string } {
+export function isSearchResult(value: unknown): value is SearchResults & { profile_id?: string } {
   return isObject(value) && typeof value.query === "string"
     && Array.isArray(value.results) && value.results.every(isRecommendation) && value.total_returned === value.results.length
     && isStringList(value.evaluated_constraints) && Array.isArray(value.exclusions) && value.exclusions.every(isExcludedJob);
+}
+
+export function searchResultsView(result: SearchResults, includeExclusions: boolean): SearchResults {
+  return {
+    query: result.query, total_returned: result.total_returned, evaluated_constraints: result.evaluated_constraints,
+    results: result.results.map(readOptionalEvidence),
+    exclusions: includeExclusions ? result.exclusions.slice(0, auditLimit) : [],
+  };
 }
 
 export function readOptionalEvidence(result: Recommendation): Recommendation {
@@ -103,14 +111,10 @@ export async function searchDemoRecommendations(input: SearchInput): Promise<Car
     timeoutMs: 60000,
   });
   if (result.kind !== "ok") return { ok: false, error: errorFor(result) };
-  const { profile_id, query, results, total_returned, evaluated_constraints, exclusions } = result.data;
+  const { profile_id, query, results, total_returned } = result.data;
   if (profile_id !== id || query !== input.query || total_returned > input.limit ||
       (published && results.some((job) => !job.is_synthetic))) {
     return { ok: false, error: errorFor({ kind: "invalid-response" }) };
   }
-  return { ok: true, data: {
-    query, total_returned, evaluated_constraints,
-    results: results.map(readOptionalEvidence),
-    exclusions: input.include_exclusions ? exclusions.slice(0, auditLimit) : [],
-  } };
+  return { ok: true, data: searchResultsView(result.data, input.include_exclusions) };
 }

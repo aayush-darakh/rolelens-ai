@@ -65,6 +65,14 @@ class ProfilePatch(ProfileCreate):
     """Update supplied preferences and merge each supplied hard-constraint field."""
 
 
+class CandidateConstraints(ProfileConstraints):
+    model_config = ConfigDict(extra="forbid")
+
+
+class CandidateProfilePatch(ProfilePatch):
+    constraints: CandidateConstraints = Field(default_factory=CandidateConstraints)
+
+
 class ProfileRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -87,3 +95,12 @@ class PreferenceEventRead(BaseModel):
     previous_value: JsonValue
     new_value: JsonValue
     changed_at: datetime
+
+
+class CandidateProfileRead(ProfileRead):
+    onboarding_completed_at: datetime | None
+
+
+class CandidateProfileSave(BaseModel):
+    profile: CandidateProfileRead
+    changed: bool

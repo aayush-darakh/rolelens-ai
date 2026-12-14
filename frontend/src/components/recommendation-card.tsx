@@ -76,7 +76,7 @@ export function RecommendationEvidence({ job, includeRequired = true }: { job: R
 }
 
 export function RecommendationCard({ job, onExplain }: { job: Recommendation; onExplain?: (job: Recommendation) => void }) {
-  const metadata = [job.location, job.work_mode && displayCategory(job.work_mode),
+  const metadata = [job.is_synthetic && "Synthetic", job.location, job.work_mode && displayCategory(job.work_mode),
     job.employment_type && displayCategory(job.employment_type)].filter(Boolean);
   return (
     <article className="detail-card recommendation-card">

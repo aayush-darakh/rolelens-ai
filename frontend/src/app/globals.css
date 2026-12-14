@@ -496,3 +496,19 @@ body {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+
+.account-menu { position: relative; }
+.account-menu > summary { cursor: pointer; padding: .5rem .625rem; font-size: .875rem; font-weight: 650; }
+.account-menu-items {
+  position: absolute;
+  inset-inline-end: 0;
+  z-index: 3;
+  width: min(12rem, 70vw);
+  display: grid;
+  gap: .75rem;
+  padding: .875rem;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: var(--surface);
+  box-shadow: 0 8px 24px #16376819;
+}

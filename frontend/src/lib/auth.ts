@@ -9,6 +9,8 @@ import { allowsAuthRequest, authConfig, verifiedGoogleIdentity } from "@/lib/aut
 type Account = { id: string; role: "candidate" | "admin" };
 type AccountSession = { account_id: string; role: Account["role"]; session_id: string; expires_at: string };
 type AuthConfig = NonNullable<ReturnType<typeof authConfig>>;
+type AccountAction = "register" | "session" | "revoke" | "access/candidate" | "access/admin"
+  | `candidate/${"profile" | "profile/update" | "history" | "recommendations"}`;
 
 declare module "next-auth" {
   interface Session {
@@ -33,10 +35,10 @@ async function accountRequest(config: AuthConfig, action: "register" | "session"
   return null;
 }
 
-async function sendToAccountService(config: AuthConfig, action: "register" | "session" | "revoke" | "access/candidate" | "access/admin", body: object) {
+export async function sendToAccountService(config: AuthConfig, action: AccountAction, body: object, timeout = 8000) {
   try {
     return await fetch(new URL(`/api/auth/internal/${action}`, config.backend), {
-      method: "POST", cache: "no-store", redirect: "error", signal: AbortSignal.timeout(8000),
+      method: "POST", cache: "no-store", redirect: "error", signal: AbortSignal.timeout(timeout),
       headers: { Authorization: `Bearer ${config.serviceToken}`, "Content-Type": "application/json" },
       body: JSON.stringify(body),
     });
@@ -97,10 +99,9 @@ export const getCurrentAccount = cache(async () => {
   return (await createAuthentication(config).auth())?.account ?? null;
 });
 
-export async function getWorkspaceAccount(): Promise<Account | null> {
+export async function getSessionReference(incoming: Pick<Headers, "get">, method = "GET") {
   const config = authConfig();
-  const incoming = await headers();
-  if (!config || !allowsAuthRequest(incoming, config.origin)) return null;
+  if (!config || !allowsAuthRequest(incoming, config.origin, method)) return null;
 
   // getToken also accepts a bearer header. Supply only the Auth.js cookie here.
   const token = await getToken({
@@ -108,10 +109,16 @@ export async function getWorkspaceAccount(): Promise<Account | null> {
     secret: config.secret, secureCookie: true,
   });
   if (typeof token?.sid !== "string" || !uuid.test(token.sid)) return null;
+  return { config, sessionId: token.sid };
+}
 
-  const body = { session_id: token.sid };
+export async function getWorkspaceAccount(): Promise<Account | null> {
+  const session = await getSessionReference(await headers());
+  if (!session) return null;
+  const { config, sessionId } = session;
+  const body = { session_id: sessionId };
   const current = await accountRequest(config, "session", body);
-  if (!current || current.session_id !== token.sid) return null;
+  if (!current || current.session_id !== sessionId) return null;
   const authorized = await sendToAccountService(config, `access/${current.role}`, body);
   return authorized?.ok ? { id: current.account_id, role: current.role } : null;
 }

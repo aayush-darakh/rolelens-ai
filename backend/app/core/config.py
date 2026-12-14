@@ -16,6 +16,10 @@ PUBLIC_DATABASE = "rolelens_demo"
 PUBLIC_READER = "rolelens_demo_reader"
 
 
+def authentication_enabled() -> bool:
+    return os.environ.get("ROLELENS_AUTH_ENABLED") == "1"
+
+
 def public_demo_enabled() -> bool:
     mode = os.environ.get("ROLELENS_PUBLIC_DEMO", "0")
     if mode not in {"0", "1"}:

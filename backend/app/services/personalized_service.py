@@ -13,6 +13,7 @@ from app.schemas.personalized import (
     PersonalizedJobResult,
     PersonalizedSearchRequest,
     PersonalizedSearchResponse,
+    RecommendationQuery,
 )
 from app.schemas.search import SearchJobMetadata
 from app.search.explanations import explain_evidence, explain_recommendation
@@ -69,7 +70,7 @@ def _exclusion_examples(
 
 def _recommendations(
     db: Session,
-    request: PersonalizedSearchRequest,
+    request: RecommendationQuery,
     profile: UserProfile,
     rules: tuple[EligibilityRule, ...],
     policy: HardConstraints,
@@ -135,13 +136,23 @@ def search_personalized(
     profile = db.scalar(unowned_profile(request.profile_id))
     if profile is None:
         return None
+    return search_for_profile(db, request, profile, additional_policy=additional_policy, synthetic_only=synthetic_only)
 
+
+def search_for_profile(
+    db: Session,
+    request: RecommendationQuery,
+    profile: UserProfile,
+    *,
+    additional_policy: HardConstraints | None = None,
+    synthetic_only: bool = False,
+) -> PersonalizedSearchResponse:
     policy = validate_hard_constraints(profile.constraints.get(HARD_CONSTRAINTS_KEY, {}))
     rules = build_eligibility_rules(policy)
     scope = (Job.source == SYNTHETIC_SOURCE,) if synthetic_only else ()
     results = _recommendations(db, request, profile, rules, policy, additional_policy, scope)
     return PersonalizedSearchResponse(
-        profile_id=request.profile_id,
+        profile_id=profile.id,
         query=request.query,
         results=results,
         total_returned=len(results),
