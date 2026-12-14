@@ -115,7 +115,7 @@ export function GuidedAssistant({ readOnly = false, personal = false }: { readOn
             <p className="muted-copy">Kept on this page while it is open.</p>
           </div>
           {turns.length ? (
-            <ol>{turns.map((turn) => <GuidedTurnView key={turn.id} turn={turn} explain={explain} />)}</ol>
+            <ol>{turns.map((turn) => <GuidedTurnView key={turn.id} turn={turn} explain={explain} personal={personal} />)}</ol>
           ) : <p className="content-state">Search the catalog or choose Show My Profile to get started.</p>}
         </section>
       </section>

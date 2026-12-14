@@ -32,7 +32,7 @@ from app.core.config import get_settings
 from app.db.ownership import owned_checkpoint, runtime_engine
 from app.db.session import get_db, get_engine
 from app.main import create_app
-from app.models import Conversation, Job
+from app.models import Conversation, Job, SavedJob
 from app.schemas.job import SYNTHETIC_SOURCE
 from app.search import semantic
 from app.search.embeddings import encode_job_documents
@@ -601,3 +601,69 @@ def test_candidate_assistant_bounds_and_pages_history(workspace):
     assert older["messages"][-1]["content"] == "Answer 29"
     assert workspace.personal("assistant/chat", account, data | {"message": "Show my profile"}).status_code == 409
     assert workspace.personal("assistant/chat", account, {"message": "a" * 501}).status_code == 422
+
+
+def test_bookmarks_are_idempotent_owned_and_persistent(workspace):
+    subject = f"bookmarks-{uuid4()}"
+    a, b = workspace.register_candidate(subject), workspace.register_candidate()
+    assert workspace.personal("bookmarks/list", a, {}).json() == {"items": [], "next_cursor": None}
+    job_id = str(workspace.job)
+    item = {"job_id": job_id}
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        replies = list(pool.map(lambda _: workspace.personal("bookmarks/save", a, item), range(4)))
+    assert all(reply.status_code == 200 and reply.json() == {"saved": True} for reply in replies)
+    page = workspace.personal("bookmarks/list", a, {}).json()
+    assert [row["job"]["id"] for row in page["items"]] == [job_id]
+    assert page["items"][0]["job"]["is_synthetic"]
+    assert workspace.personal("bookmarks/status", b, {"job_ids": [job_id]}).json() == {"saved_ids": []}
+    assert workspace.personal("bookmarks/remove", b, item).json() == {"saved": False}
+    assert workspace.personal("bookmarks/list", b, {"before": job_id}).status_code == 404
+    assert workspace.personal("bookmarks/save", b, item | {"account_id": a["account_id"]}).status_code == 422
+    assert workspace.personal("bookmarks/save", {"session_id": str(workspace.sessions["disabled"])}, item).status_code == 401
+    assert workspace.client.post("/api/auth/internal/candidate/bookmarks/save", json={}, headers=workspace.demo).status_code == 404
+    assert workspace.client.post("/api/auth/internal/revoke", headers=workspace.service,
+                                 json={"session_id": a["session_id"]}).status_code == 204
+    assert workspace.personal("bookmarks/list", a, {}).status_code == 401
+    a = workspace.register_candidate(subject)
+    runtime_engine("rolelens_candidate").dispose()
+    with TestClient(create_app(public=True)) as restarted:
+        status = restarted.post("/api/auth/internal/candidate/bookmarks/status", headers=workspace.service,
+                                json={"payload": {"session_id": a["session_id"]}, "data": {"job_ids": [job_id]}})
+        assert status.json() == {"saved_ids": [job_id]}
+    for _ in range(2):
+        assert workspace.personal("bookmarks/remove", a, item).json() == {"saved": False}
+    assert workspace.personal("bookmarks/list", a, {}).json()["items"] == []
+
+
+def test_bookmark_pagination_eligibility_and_inactive_retention(workspace):
+    account = workspace.register_candidate()
+    ids = [uuid4() for _ in range(14)]
+    with Session(get_engine()) as owner, owner.begin():
+        owner.add_all(Job(id=job, title=f"Bookmark QA {index}", company="Fictional QA", description="Python testing",
+                          source=SYNTHETIC_SOURCE, source_job_id=str(job), work_mode="remote" if index else "onsite",
+                          required_skills=["python", "fastapi"]) for index, job in enumerate(ids))
+    try:
+        profile = {"candidate_skills": ["Python"], "constraints": {"hard_constraints": {"work_modes": ["remote"]}}}
+        assert workspace.personal("profile/update", account, profile).status_code == 200
+        assert workspace.personal("bookmarks/save", account, {"job_id": str(ids[0])}).status_code == 409
+        assert workspace.personal("bookmarks/save", account, {"job_id": str(uuid4())}).status_code == 404
+        assert workspace.personal("bookmarks/save", account, {"job_id": "invalid"}).status_code == 422
+        for job in ids[1:]:
+            assert workspace.personal("bookmarks/save", account, {"job_id": str(job)}).status_code == 200
+        with get_engine().begin() as owner:
+            owner.execute(text("UPDATE jobs SET is_active=false WHERE id IN (:saved,:never_saved)"),
+                          {"saved": ids[-1], "never_saved": ids[0]})
+        assert workspace.personal("bookmarks/save", account, {"job_id": str(ids[-1])}).json() == {"saved": True}
+        assert workspace.personal("bookmarks/save", account, {"job_id": str(ids[0])}).status_code == 409
+        first = workspace.personal("bookmarks/list", account, {}).json()
+        second = workspace.personal("bookmarks/list", account, {"before": first["next_cursor"]}).json()
+        assert len(first["items"]) == 12 and len(second["items"]) == 1 and second["next_cursor"] is None
+        combined = first["items"] + second["items"]
+        assert {row["job"]["id"] for row in combined} == set(map(str, ids[1:]))
+        inactive = next(row for row in combined if row["job"]["id"] == str(ids[-1]))
+        assert not inactive["job"]["is_active"]
+        assert inactive["matched_skills"] == ["python"] and inactive["missing_skills"] == ["fastapi"]
+    finally:
+        with get_engine().begin() as owner:
+            owner.execute(delete(SavedJob).where(SavedJob.job_id.in_(ids)))
+            owner.execute(delete(Job).where(Job.id.in_(ids)))

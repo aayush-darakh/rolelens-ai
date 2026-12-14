@@ -4,7 +4,9 @@ import { RecommendationCard, RecommendationEvidence } from "@/components/recomme
 import { searchSummary, type GuidedTurn } from "@/lib/assistant-timeline";
 import type { Recommendation } from "@/types/career";
 
-export function GuidedTurnView({ turn, explain }: { turn: GuidedTurn; explain: (job: Recommendation) => void }) {
+export function GuidedTurnView({ turn, explain, personal = false }: {
+  turn: GuidedTurn; explain: (job: Recommendation) => void; personal?: boolean;
+}) {
   const { reply } = turn;
   return (
     <li className="guided-turn">
@@ -18,7 +20,7 @@ export function GuidedTurnView({ turn, explain }: { turn: GuidedTurn; explain: (
           {reply.results.results.length ? <>
             <p className="muted-copy score-note">Ranking scores order these results. They do not represent hiring probabilities.</p>
             <div className="guided-results">
-              {reply.results.results.map((job) => <RecommendationCard key={job.job_id} job={job} onExplain={explain} />)}
+              {reply.results.results.map((job) => <RecommendationCard key={job.job_id} job={job} personal={personal} onExplain={explain} />)}
             </div>
           </> : <p className="muted-copy">Try a broader query or review your mandatory requirements in Candidate Profile.</p>}
         </>}

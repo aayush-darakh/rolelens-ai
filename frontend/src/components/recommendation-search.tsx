@@ -83,7 +83,7 @@ export function RecommendationSearch({ personal = false }: { personal?: boolean 
             <>
               <p className="score-note muted-copy">Ranking scores order results for this request. They do not represent hiring probabilities.</p>
               <div className="recommendation-grid">
-                {results.results.map((job) => <RecommendationCard job={job} key={job.job_id} />)}
+                {results.results.map((job) => <RecommendationCard job={job} key={job.job_id} personal={personal} />)}
               </div>
             </>
           ) : <div className="content-state">

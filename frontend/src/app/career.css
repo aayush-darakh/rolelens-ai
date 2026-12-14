@@ -233,3 +233,6 @@
   .page-heading { flex-wrap: wrap; }
   .profile-grid, .recommendation-grid, .profile-field-grid { grid-template-columns: minmax(0, 1fr); }
 }
+.bookmark-action { margin-block: .75rem; }
+.bookmark-action [aria-pressed="true"] { background: #e7efff; }
+.saved-job-description { white-space: pre-wrap; overflow-wrap: anywhere; }

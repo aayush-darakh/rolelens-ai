@@ -1,4 +1,5 @@
 import { TagList } from "@/components/tag-list";
+import { BookmarkButton } from "@/components/bookmark-button";
 import { displayCategory } from "@/lib/display";
 import type { RankingComponents, Recommendation } from "@/types/career";
 
@@ -75,7 +76,9 @@ export function RecommendationEvidence({ job, includeRequired = true }: { job: R
   </>;
 }
 
-export function RecommendationCard({ job, onExplain }: { job: Recommendation; onExplain?: (job: Recommendation) => void }) {
+export function RecommendationCard({ job, onExplain, personal = false }: {
+  job: Recommendation; onExplain?: (job: Recommendation) => void; personal?: boolean;
+}) {
   const metadata = [job.is_synthetic && "Synthetic", job.location, job.work_mode && displayCategory(job.work_mode),
     job.employment_type && displayCategory(job.employment_type)].filter(Boolean);
   return (
@@ -87,6 +90,7 @@ export function RecommendationCard({ job, onExplain }: { job: Recommendation; on
       {metadata.length > 0 && <p className="job-metadata">{metadata.join(" · ")}</p>}
       {job.explanation?.reasons?.[0] && <p className="job-reason">{job.explanation.reasons[0]}</p>}
       <RequiredSkills job={job} />
+      {personal && <BookmarkButton key={job.job_id} jobId={job.job_id} title={job.title} />}
       {onExplain ? (
         <button type="button" className="secondary-link assistant-explain" data-explain-action
           aria-label={`Explain ${job.title} at ${job.company}`} onClick={() => onExplain(job)}>Explain this match</button>

@@ -153,7 +153,7 @@ export function CandidateConversation() {
           const page = await requestAssistant<HistoryPage>("history", { conversation_id: selected.id, offset: history.next_offset });
           setHistory({ messages: [...page.messages, ...history.messages], next_offset: page.next_offset });
         })}>Load earlier messages</button>}
-      <ConversationTurns turns={history.messages} explain={(job) => send(`Explain why job ${job.job_id} matches my profile.`)} />
+      <ConversationTurns turns={history.messages} personal explain={(job) => send(`Explain why job ${job.job_id} matches my profile.`)} />
       <form className="search-form" onSubmit={(event) => { event.preventDefault(); send(message.trim()); }}>
         <label htmlFor="candidate-assistant-message">Message</label>
         <textarea id="candidate-assistant-message" rows={2} value={message} maxLength={500} required

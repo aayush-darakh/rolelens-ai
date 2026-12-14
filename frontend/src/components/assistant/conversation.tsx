@@ -7,12 +7,14 @@ import type { Recommendation } from "@/types/career";
 export type Turn = { role: "user" | "assistant"; content: string; jobs?: Recommendation[] };
 const storageKey = "rolelens-local-conversation";
 
-export function ConversationTurns({ turns, explain }: { turns: Turn[]; explain: (job: Recommendation) => void }) {
+export function ConversationTurns({ turns, explain, personal = false }: {
+  turns: Turn[]; explain: (job: Recommendation) => void; personal?: boolean;
+}) {
   return <ol className="conversation-turns" aria-live="polite">
     {turns.map((turn, index) => <li key={index}>
       <strong>{turn.role === "user" ? "You" : "RoleLens"}</strong>
       <p>{turn.content}</p>
-      {turn.jobs?.map((job) => <RecommendationCard key={job.job_id} job={job} onExplain={() => explain(job)} />)}
+      {turn.jobs?.map((job) => <RecommendationCard key={job.job_id} job={job} personal={personal} onExplain={() => explain(job)} />)}
     </li>)}
   </ol>;
 }
