@@ -1,5 +1,6 @@
 import { TagList } from "@/components/tag-list";
 import { BookmarkButton } from "@/components/bookmark-button";
+import { TrackApplicationButton } from "@/components/track-application-button";
 import { displayCategory } from "@/lib/display";
 import type { RankingComponents, Recommendation } from "@/types/career";
 
@@ -91,6 +92,7 @@ export function RecommendationCard({ job, onExplain, personal = false }: {
       {job.explanation?.reasons?.[0] && <p className="job-reason">{job.explanation.reasons[0]}</p>}
       <RequiredSkills job={job} />
       {personal && <BookmarkButton key={job.job_id} jobId={job.job_id} title={job.title} />}
+      {personal && <TrackApplicationButton key={job.job_id + "-tracker"} jobId={job.job_id} title={job.title} />}
       {onExplain ? (
         <button type="button" className="secondary-link assistant-explain" data-explain-action
           aria-label={`Explain ${job.title} at ${job.company}`} onClick={() => onExplain(job)}>Explain this match</button>

@@ -12,7 +12,8 @@ type AuthConfig = NonNullable<ReturnType<typeof authConfig>>;
 type AccountAction = "register" | "session" | "revoke" | "access/candidate" | "access/admin"
   | `candidate/${"profile" | "profile/update" | "history" | "recommendations"}`
   | `candidate/assistant/${"list" | "history" | "chat" | "rename" | "delete"}`
-  | `candidate/bookmarks/${"list" | "save" | "remove" | "status"}`;
+  | `candidate/bookmarks/${"list" | "save" | "remove" | "status"}`
+  | `candidate/applications/${"list" | "create" | "edit" | "delete" | "stats"}`;
 
 declare module "next-auth" {
   interface Session {

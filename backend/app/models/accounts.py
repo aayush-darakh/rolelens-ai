@@ -1,7 +1,7 @@
-from datetime import datetime
+from datetime import date, datetime
 from uuid import UUID
 
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Index, Text, UniqueConstraint, Uuid, func, text
+from sqlalchemy import CheckConstraint, Date, DateTime, ForeignKey, Index, Text, UniqueConstraint, Uuid, func, text
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -48,17 +48,26 @@ class JobApplication(TimestampMixin, Base):
     __table_args__ = (
         UniqueConstraint("account_id", "job_id"),
         CheckConstraint(
-            "status IN ('planned', 'applied', 'interviewing', 'offer', 'accepted', 'rejected', 'withdrawn')",
+            "status IN ('planned', 'applied', 'assessment', 'interviewing', 'offer', 'accepted', 'rejected', 'withdrawn')",
             name="valid_status",
         ),
+        CheckConstraint("job_id IS NOT NULL OR (company IS NOT NULL AND title IS NOT NULL AND btrim(company) <> '' AND btrim(title) <> '')",
+                        name="external_details"),
         Index("ix_job_applications_job_id", "job_id"),
         Index("ix_job_applications_account_id_updated_at", "account_id", "updated_at"),
     )
 
     id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, server_default=func.gen_random_uuid())
     account_id: Mapped[UUID] = mapped_column(ForeignKey("user_accounts.id"))
-    job_id: Mapped[UUID] = mapped_column(ForeignKey("jobs.id"))
+    job_id: Mapped[UUID | None] = mapped_column(ForeignKey("jobs.id"))
     status: Mapped[str] = mapped_column(Text, server_default="planned")
+    company: Mapped[str | None] = mapped_column(Text)
+    title: Mapped[str | None] = mapped_column(Text)
+    external_url: Mapped[str | None] = mapped_column(Text)
+    applied_on: Mapped[date | None] = mapped_column(Date)
+    deadline: Mapped[date | None] = mapped_column(Date)
+    next_event_on: Mapped[date | None] = mapped_column(Date)
+    notes: Mapped[str | None] = mapped_column(Text)
 
 
 class Conversation(TimestampMixin, Base):

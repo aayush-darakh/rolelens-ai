@@ -7,6 +7,7 @@ const candidateAreas = [
   { name: "Job Recommendations", icon: "briefcase", href: "/account/recommendations" },
   { name: "Career Assistant", icon: "chat", href: "/account/assistant" },
   { name: "Saved Jobs", icon: "briefcase", href: "/account/saved" },
+  { name: "Application Tracker", icon: "briefcase", href: "/account/applications" },
 ] as const;
 
 function WorkspaceNavigation({ active }: { active: WorkspacePage }) {

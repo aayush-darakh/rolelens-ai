@@ -11,7 +11,7 @@ from sqlalchemy.exc import InterfaceError, OperationalError, SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.agent.checkpoint import CheckpointStore, CheckpointUnavailable
-from app.api import account_auth, agent, authorization, candidate, candidate_assistant, evaluation, jobs, profiles, public_demo, saved_jobs
+from app.api import account_auth, agent, applications, authorization, candidate, candidate_assistant, evaluation, jobs, profiles, public_demo, saved_jobs
 from app.core.config import public_demo_enabled
 from app.db.session import get_db
 
@@ -117,6 +117,7 @@ def create_app(*, public: bool = False) -> FastAPI:
     application.include_router(candidate.router)
     application.include_router(candidate_assistant.router)
     application.include_router(saved_jobs.router)
+    application.include_router(applications.router)
     application.add_api_route("/api/health", health_check)
     application.add_api_route("/api/health/db", database_health_check)
     for error in (OperationalError, InterfaceError):

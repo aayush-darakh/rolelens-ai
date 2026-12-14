@@ -85,4 +85,5 @@ BEGIN
 END
 $$;
 \ir grant_candidate_assistant.sql
+\ir grant_application_tracker.sql
 COMMIT;

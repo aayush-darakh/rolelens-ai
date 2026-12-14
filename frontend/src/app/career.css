@@ -236,3 +236,12 @@
 .bookmark-action { margin-block: .75rem; }
 .bookmark-action [aria-pressed="true"] { background: #e7efff; }
 .saved-job-description { white-space: pre-wrap; overflow-wrap: anywhere; }
+.tracker, .tracker-card { display: grid; gap: .85rem; min-width: 0; overflow-wrap: anywhere; }
+.tracker-stats, .tracker-filters { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem 1.25rem; }
+.tracker-stats dd { font-weight: 700; }
+.tracker-stats dt { color: var(--muted); font-size: .875rem; }
+.tracker-filters label { flex: 1 1 12rem; min-width: 0; }
+.tracker select, .tracker input, .tracker textarea {
+  display: block; width: 100%; min-height: 2.5rem; border: 1px solid var(--line);
+  background: var(--surface); border-radius: .5rem; padding: .375rem .625rem;
+}

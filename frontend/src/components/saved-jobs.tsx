@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { TagList } from "@/components/tag-list";
+import { TrackApplicationButton } from "@/components/track-application-button";
 import { bookmarkRequest } from "@/lib/bookmarks";
 import { displayCategory } from "@/lib/display";
 
@@ -73,6 +74,7 @@ export function SavedJobs() {
         </div>}
         <div className="bookmark-action"><button type="button" className="secondary-link" disabled={busy}
           aria-label={`Remove bookmark for ${job.title}`} onClick={() => void perform(() => remove(job.id))}>Remove bookmark</button></div>
+        <TrackApplicationButton jobId={job.id} title={job.title} />
       </article>)}
     </div>}
     {page?.next_cursor && <div className="bookmark-action">

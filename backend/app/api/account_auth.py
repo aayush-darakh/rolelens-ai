@@ -19,6 +19,8 @@ GOOGLE_ISSUER = "https://accounts.google.com"
 AUTH_PREFIX = "/api/auth/internal"
 CANDIDATE_PREFIX = f"{AUTH_PREFIX}/candidate"
 _BODY_LIMITS = {
+    f"{CANDIDATE_PREFIX}/applications/create": 29_000,
+    f"{CANDIDATE_PREFIX}/applications/edit": 29_000,
     f"{CANDIDATE_PREFIX}/bookmarks/status": 4096,
     f"{CANDIDATE_PREFIX}/profile/update": 600_128,
     f"{CANDIDATE_PREFIX}/recommendations": 8_320,
@@ -32,6 +34,8 @@ AUTH_PATHS = frozenset(
         "candidate/assistant/list", "candidate/assistant/history", "candidate/assistant/chat",
         "candidate/assistant/rename", "candidate/assistant/delete",
         "candidate/bookmarks/save", "candidate/bookmarks/remove", "candidate/bookmarks/list", "candidate/bookmarks/status",
+        "candidate/applications/create", "candidate/applications/list", "candidate/applications/edit",
+        "candidate/applications/delete", "candidate/applications/stats",
     )
 )
 

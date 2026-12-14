@@ -50,3 +50,9 @@ One process admits one inference at a time and shares four requests per rolling 
 ## Saved jobs
 
 Candidate recommendation cards and the candidate assistant can bookmark listings. Saved Jobs uses the existing composite key and candidate row policy. The server checks active status and the candidate's mandatory eligibility filters when accepting a new bookmark. Previously saved listings stay visible even after deactivation or a change in preferences. The Saved Jobs page shows inactive and synthetic labels, current required-skill matches, and removal controls. Pagination is scoped to the signed-in candidate. No schema upgrade or extra database permissions are required.
+
+## Application tracker
+
+Revision `0008` extends the existing applications table. It backfills company and title for existing catalog records and adds external opportunities, assessment status, dates, URLs, and notes. The candidate role retains its account row policy and gains column-specific write access and permission to remove its own records. Tracking from a catalog card reuses the existing record for that account and job. Bookmarking and tracking use independent records. The tracker stores external URLs without fetching them or submitting applications.
+
+Rollback is intended for disposable data or a reviewed restoration plan. PostgreSQL refuses rollback while external records or assessment statuses exist, and a supported rollback drops the newly added detail fields.

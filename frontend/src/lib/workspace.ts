@@ -1,7 +1,8 @@
 import type { IconName } from "@/components/icon";
 
 export type WorkspacePage = "/" | "/recommendations" | "/profile" | "/assistant" | "/insights"
-  | "/account" | "/account/onboarding" | "/account/profile" | "/account/recommendations" | "/account/assistant" | "/account/saved";
+  | "/account" | "/account/onboarding" | "/account/profile" | "/account/recommendations" | "/account/assistant"
+  | "/account/saved" | "/account/applications";
 
 export type WorkspaceArea = {
   name: string;

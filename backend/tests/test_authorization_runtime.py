@@ -667,3 +667,58 @@ def test_bookmark_pagination_eligibility_and_inactive_retention(workspace):
         with get_engine().begin() as owner:
             owner.execute(delete(SavedJob).where(SavedJob.job_id.in_(ids)))
             owner.execute(delete(Job).where(Job.id.in_(ids)))
+
+
+def test_application_tracker_persistence_statuses_filters_and_isolation(workspace):
+    subject = f"tracker-{uuid4()}"
+    a, b = workspace.register_candidate(subject), workspace.register_candidate()
+    item = {"job_id": str(workspace.job)}
+    assert workspace.personal("bookmarks/save", a, item).status_code == 200
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        replies = list(pool.map(lambda _: workspace.personal("applications/create", a, item), range(4)))
+    assert all(reply.status_code == 200 for reply in replies)
+    catalog = replies[0].json()
+    assert {reply.json()["id"] for reply in replies} == {catalog["id"]}
+    assert catalog["is_synthetic"] and catalog["job_id"] == item["job_id"]
+    assert workspace.personal("bookmarks/remove", a, item).status_code == 200
+    assert workspace.personal("applications/list", a, {}).json()["total"] == 1
+    payload = {"company": "QA External", "title": "Backend Engineer", "external_url": "https://example.test/apply",
+               "applied_on": "2026-12-01", "deadline": "2027-01-14", "next_event_on": "2027-01-05",
+               "notes": "<script>QA plain text</script>"}
+    created = workspace.personal("applications/create", a, payload)
+    assert created.status_code == 200, created.text
+    external = created.json()
+    assert external["job_id"] is None and not external["is_synthetic"]
+    assert all(external[key] == value for key, value in payload.items())
+    assert workspace.personal("applications/create", a, payload).json()["id"] != external["id"]
+    for status in ("planned", "applied", "assessment", "interviewing", "offer", "accepted", "rejected", "withdrawn"):
+        assert workspace.personal("applications/edit", a, {"id": external["id"], "status": status}).json()["status"] == status
+    assert workspace.personal("applications/edit", a, {"id": external["id"], "deadline": None, "notes": "Updated"}).json()["deadline"] is None
+    filtered = workspace.personal("applications/list", a, {"search": "qa external", "status": "withdrawn"}).json()
+    assert filtered["total"] == 1 and filtered["items"][0]["notes"] == "Updated"
+    for _ in range(12):
+        assert workspace.personal("applications/create", a, {"company": "QA Page", "title": "Test Role"}).status_code == 200
+    page_one = workspace.personal("applications/list", a, {"page": 1}).json()
+    page_two = workspace.personal("applications/list", a, {"page": 2}).json()
+    assert page_one["total"] == 15 and len(page_one["items"]) == 12 and len(page_two["items"]) == 3
+    assert {row["id"] for row in page_one["items"]}.isdisjoint(row["id"] for row in page_two["items"])
+    assert workspace.personal("applications/stats", a, {}).json() == {"planned": 14, "withdrawn": 1}
+    assert workspace.personal("applications/list", b, {}).json()["total"] == 0
+    for action in ("edit", "delete"):
+        assert workspace.personal(f"applications/{action}", b, {"id": external["id"]}).status_code == 404
+    for invalid in (payload | {"external_url": "javascript:alert(1)"}, payload | {"external_url": "https://user:pass@example.test"},
+                    payload | {"deadline": "2027-02-31"}, payload | {"account_id": b["account_id"]}, {}):
+        assert workspace.personal("applications/create", a, invalid).status_code == 422
+    assert workspace.personal("applications/create", a, {"job_id": str(uuid4())}).status_code == 404
+    assert workspace.personal("applications/list", {"session_id": str(workspace.sessions["disabled"])}, {}).status_code == 401
+    assert workspace.client.post("/api/auth/internal/candidate/applications/create", json={}, headers=workspace.demo).status_code == 404
+    assert workspace.client.post("/api/auth/internal/revoke", headers=workspace.service,
+                                 json={"session_id": a["session_id"]}).status_code == 204
+    a = workspace.register_candidate(subject)
+    runtime_engine("rolelens_candidate").dispose()
+    with TestClient(create_app(public=True)) as restarted:
+        read = restarted.post("/api/auth/internal/candidate/applications/stats", headers=workspace.service,
+                              json={"payload": {"session_id": a["session_id"]}, "data": {}})
+        assert read.json() == {"planned": 14, "withdrawn": 1}
+    assert workspace.personal("applications/delete", a, {"id": external["id"]}).status_code == 204
+    assert workspace.personal("applications/stats", a, {}).json() == {"planned": 14}
