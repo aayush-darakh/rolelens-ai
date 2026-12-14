@@ -79,7 +79,7 @@ class AdminAuditEvent(Base):
     )
 
     id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, server_default=func.gen_random_uuid())
-    actor_account_id: Mapped[UUID] = mapped_column(ForeignKey("user_accounts.id"))
+    actor_account_id: Mapped[UUID | None] = mapped_column(ForeignKey("user_accounts.id"))
     target_account_id: Mapped[UUID | None] = mapped_column(ForeignKey("user_accounts.id"))
     action: Mapped[str] = mapped_column(Text)
     details: Mapped[dict] = mapped_column(JSONB, server_default=text("'{}'::jsonb"))

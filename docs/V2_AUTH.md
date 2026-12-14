@@ -4,7 +4,7 @@ Auth.js handles Google OpenID Connect, including the authorization code exchange
 
 The browser receives a Secure, HttpOnly, SameSite=Lax Auth.js cookie with an encrypted session reference. The session expires eight hours after issuance. Next.js verifies the session with FastAPI on protected requests. FastAPI checks the PostgreSQL expiry and current account status on every lookup. Sign-out revokes the server session during normal operation and clears the browser cookie. A revocation outage is logged and the record still expires at its original deadline. The account page verifies the session and links to the separate guest experience.
 
-Next.js sends a distinct bearer credential to the exact internal authentication endpoints over HTTPS in hosted mode. Native development allows HTTP to the loopback backend. Only the server's OAuth callback and decrypted session can supply identity to this service. The role is read from PostgreSQL. The auth database login can read selected account fields, insert a Google subject, and issue or delete sessions. Administration of existing accounts requires the migration owner or a separately trusted administrative identity. Role authorization for user data remains Step 3.
+Next.js sends a distinct bearer credential to the exact internal authentication endpoints over HTTPS in hosted mode. Native development allows HTTP to the loopback backend. Only the server's OAuth callback and decrypted session can supply identity to this service. The role is read from PostgreSQL. The auth database login can read selected account fields, insert a Google subject, and issue or delete sessions. See [v2 authorization setup](V2_AUTHORIZATION.md) for the additional database roles and protected account page.
 
 ## Isolated local setup
 

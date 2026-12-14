@@ -31,7 +31,9 @@ def _authorize(profile_id: UUID, db: DatabaseSession) -> AgentSettings:
     if profile_id != settings.demo_profile_id:
         raise HTTPException(status.HTTP_404_NOT_FOUND, detail="Profile not found")
     with db.begin():
-        exists = db.scalar(select(UserProfile.id).where(UserProfile.id == profile_id)) is not None
+        exists = db.scalar(select(UserProfile.id).where(
+            UserProfile.id == profile_id, UserProfile.account_id.is_(None),
+        )) is not None
     if not exists:
         raise HTTPException(status.HTTP_404_NOT_FOUND, detail="Profile not found")
     return settings

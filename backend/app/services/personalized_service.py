@@ -26,6 +26,7 @@ from app.search.ranking import (
     match_role,
     rerank_jobs,
 )
+from app.services.profile_service import unowned_profile
 
 MAX_EXCLUSION_EXAMPLES = 5
 
@@ -131,7 +132,7 @@ def search_personalized(
     additional_policy: HardConstraints | None = None,
     synthetic_only: bool = False,
 ) -> PersonalizedSearchResponse | None:
-    profile = db.get(UserProfile, request.profile_id)
+    profile = db.scalar(unowned_profile(request.profile_id))
     if profile is None:
         return None
 
@@ -150,7 +151,7 @@ def search_personalized(
 
 
 def explain_job_match(db: Session, profile_id: UUID, job_id: UUID, *, synthetic_only: bool = False) -> JobMatchEvidence | None:
-    profile = db.get(UserProfile, profile_id)
+    profile = db.scalar(unowned_profile(profile_id))
     if profile is None:
         return None
     policy = validate_hard_constraints(profile.constraints.get(HARD_CONSTRAINTS_KEY, {}))

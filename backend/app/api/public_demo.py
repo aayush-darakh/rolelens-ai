@@ -83,6 +83,11 @@ def _token() -> bytes:
     return os.environ.get("ROLELENS_DEMO_SERVICE_TOKEN", "").encode()
 
 
+def accepts_guest_request(request: Request) -> bool:
+    token = _token()
+    return len(token) >= 32 and compare_digest(request.headers.get("x-rolelens-demo-token", "").encode(), token)
+
+
 async def authenticate(request: Request, call_next):
     if request.url.path == "/api/health" and request.method == "GET":
         return await call_next(request)
@@ -90,8 +95,7 @@ async def authenticate(request: Request, call_next):
         if request.method == "POST" and accepts_service_request(request):
             return await call_next(request)
         return JSONResponse({"detail": "Not found"}, status_code=404)
-    token = _token()
-    if len(token) < 32 or not compare_digest(request.headers.get("x-rolelens-demo-token", "").encode(), token):
+    if not accepts_guest_request(request):
         return JSONResponse({"detail": "Not found"}, status_code=404)
     if request.method == "POST":
         length = request.headers.get("content-length", "")

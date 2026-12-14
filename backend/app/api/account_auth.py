@@ -17,7 +17,9 @@ from app.models import AuthSession, UserAccount
 
 GOOGLE_ISSUER = "https://accounts.google.com"
 AUTH_PREFIX = "/api/auth/internal"
-AUTH_PATHS = frozenset(f"{AUTH_PREFIX}/{action}" for action in ("register", "session", "revoke"))
+AUTH_PATHS = frozenset(
+    f"{AUTH_PREFIX}/{action}" for action in ("register", "session", "revoke", "access/candidate", "access/admin")
+)
 
 
 def accepts_service_request(request: Request) -> bool:
@@ -92,12 +94,16 @@ def register(identity: GoogleIdentity):
 
 @router.post("/session", response_model=AccountSession)
 def session(request: SessionRequest):
+    return active_session(request.session_id)
+
+
+def active_session(session_id: UUID) -> AccountSession:
     try:
         with _auth_engine().connect() as db:
             row = db.execute(select(
                 AuthSession.account_id, UserAccount.role, AuthSession.id.label("session_id"), AuthSession.expires_at,
             ).join(UserAccount, UserAccount.id == AuthSession.account_id).where(
-                AuthSession.id == request.session_id,
+                AuthSession.id == session_id,
                 AuthSession.expires_at > func.now(),
                 UserAccount.status == "active",
             )).mappings().one_or_none()

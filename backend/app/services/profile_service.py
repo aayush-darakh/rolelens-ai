@@ -35,16 +35,20 @@ def create_profile(db: Session, payload: ProfileCreate) -> ProfileRead:
         return ProfileRead.model_validate(profile)
 
 
+def unowned_profile(profile_id: UUID):
+    """Scope legacy profile features to profiles without an account owner."""
+    return select(UserProfile).where(UserProfile.id == profile_id, UserProfile.account_id.is_(None))
+
+
 def get_profile(db: Session, profile_id: UUID) -> ProfileRead | None:
-    profile = db.get(UserProfile, profile_id)
+    profile = db.scalar(unowned_profile(profile_id))
     return ProfileRead.model_validate(profile) if profile is not None else None
 
 
 def update_profile(db: Session, profile_id: UUID, payload: ProfilePatch) -> ProfileRead | None:
     with db.begin():
         profile = db.scalar(
-            select(UserProfile)
-            .where(UserProfile.id == profile_id)
+            unowned_profile(profile_id)
             .with_for_update()
             .execution_options(populate_existing=True)
         )
@@ -81,7 +85,7 @@ def update_profile(db: Session, profile_id: UUID, payload: ProfilePatch) -> Prof
 
 
 def get_profile_history(db: Session, profile_id: UUID) -> list[PreferenceEventRead] | None:
-    if db.get(UserProfile, profile_id) is None:
+    if db.scalar(unowned_profile(profile_id)) is None:
         return None
     events = db.scalars(
         select(PreferenceEvent)

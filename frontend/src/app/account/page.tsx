@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { AuthAction } from "@/components/auth-actions";
-import { getCurrentAccount } from "@/lib/auth";
+import { getWorkspaceAccount } from "@/lib/auth";
 import { authConfig } from "@/lib/auth-policy";
 
 export const dynamic = "force-dynamic";
 
 export default async function AccountPage() {
   if (!authConfig()) notFound();
-  const account = await getCurrentAccount();
+  const account = await getWorkspaceAccount();
   if (!account) redirect("/sign-in?reason=session");
 
   return (

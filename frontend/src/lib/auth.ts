@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { headers } from "next/headers";
 import NextAuth from "next-auth";
+import { getToken } from "next-auth/jwt";
 import Google from "next-auth/providers/google";
 import { allowsAuthRequest, authConfig, verifiedGoogleIdentity } from "@/lib/auth-policy";
 
@@ -32,7 +33,7 @@ async function accountRequest(config: AuthConfig, action: "register" | "session"
   return null;
 }
 
-async function sendToAccountService(config: AuthConfig, action: string, body: object) {
+async function sendToAccountService(config: AuthConfig, action: "register" | "session" | "revoke" | "access/candidate" | "access/admin", body: object) {
   try {
     return await fetch(new URL(`/api/auth/internal/${action}`, config.backend), {
       method: "POST", cache: "no-store", redirect: "error", signal: AbortSignal.timeout(8000),
@@ -95,3 +96,22 @@ export const getCurrentAccount = cache(async () => {
   if (!config || !allowsAuthRequest(await headers(), config.origin)) return null;
   return (await createAuthentication(config).auth())?.account ?? null;
 });
+
+export async function getWorkspaceAccount(): Promise<Account | null> {
+  const config = authConfig();
+  const incoming = await headers();
+  if (!config || !allowsAuthRequest(incoming, config.origin)) return null;
+
+  // getToken also accepts a bearer header. Supply only the Auth.js cookie here.
+  const token = await getToken({
+    req: { headers: new Headers({ cookie: incoming.get("cookie") ?? "" }) },
+    secret: config.secret, secureCookie: true,
+  });
+  if (typeof token?.sid !== "string" || !uuid.test(token.sid)) return null;
+
+  const body = { session_id: token.sid };
+  const current = await accountRequest(config, "session", body);
+  if (!current || current.session_id !== token.sid) return null;
+  const authorized = await sendToAccountService(config, `access/${current.role}`, body);
+  return authorized?.ok ? { id: current.account_id, role: current.role } : null;
+}
