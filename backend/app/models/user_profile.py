@@ -1,7 +1,7 @@
 from uuid import UUID
 
 from pydantic import JsonValue
-from sqlalchemy import CheckConstraint, Uuid, func, text
+from sqlalchemy import CheckConstraint, ForeignKey, Uuid, func, text
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.ext.mutable import MutableDict, MutableList
 from sqlalchemy.orm import Mapped, mapped_column
@@ -34,6 +34,7 @@ class UserProfile(TimestampMixin, Base):
     id: Mapped[UUID] = mapped_column(
         Uuid, primary_key=True, server_default=func.gen_random_uuid()
     )
+    account_id: Mapped[UUID | None] = mapped_column(ForeignKey("user_accounts.id"), unique=True)
     preferred_roles: Mapped[list[str]] = mapped_column(
         MutableList.as_mutable(JSONB), server_default=text("'[]'::jsonb")
     )
