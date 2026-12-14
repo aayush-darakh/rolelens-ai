@@ -6,6 +6,7 @@ from fastapi import APIRouter, HTTPException, Query, status
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.api import DatabaseSession
+from app.core.config import authentication_enabled
 from app.schemas.constraints import InvalidHardConstraints
 from app.schemas.job import JobPage, JobQuery
 from app.schemas.personalized import PersonalizedSearchRequest, PersonalizedSearchResponse
@@ -63,7 +64,7 @@ def personalized_search(
 ) -> PersonalizedSearchResponse:
     with _search_errors():
         try:
-            response = personalized_service.search_personalized(db, payload)
+            response = personalized_service.search_personalized(db, payload, synthetic_only=authentication_enabled())
         except InvalidHardConstraints as exc:
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,

@@ -12,7 +12,8 @@ const candidateAreas = [
 
 function WorkspaceNavigation({ active }: { active: WorkspacePage }) {
   const personal = active.startsWith("/account");
-  const overview = personal ? "/account" : "/";
+  const admin = active === "/admin";
+  const overview = admin ? "/admin" : personal ? "/account" : "/";
   return (
     <nav aria-label="Workspace">
       <ul className="nav-list">
@@ -20,10 +21,10 @@ function WorkspaceNavigation({ active }: { active: WorkspacePage }) {
           <Link className={`nav-item${active === overview ? " nav-active" : ""}`} href={overview}
             aria-current={active === overview ? "page" : undefined} prefetch={personal ? false : undefined}>
             <Icon name="overview" />
-            Overview
+            {admin ? "Admin Dashboard" : "Overview"}
           </Link>
         </li>
-        {(personal ? candidateAreas : workspaceAreas).map(({ name, icon, href }) => (
+        {(admin ? [] : personal ? candidateAreas : workspaceAreas).map(({ name, icon, href }) => (
           <li key={name}>
             {href ? (
               <Link className={`nav-item${active === href ? " nav-active" : ""}`} href={href}
@@ -49,7 +50,7 @@ export function Sidebar({ active }: { active: WorkspacePage }) {
   return (
     <aside className="sidebar">
       <div className="brand-row">
-        <Link className="brand" href={active.startsWith("/account") ? "/account" : "/"} prefetch={false}>
+        <Link className="brand" href={active === "/admin" ? "/admin" : active.startsWith("/account") ? "/account" : "/"} prefetch={false}>
           <span className="brand-icon" aria-hidden="true"><span className="lens-mark" /></span>
           <span>RoleLens<span className="brand-ai"> AI</span></span>
         </Link>

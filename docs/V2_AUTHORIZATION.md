@@ -7,7 +7,7 @@ Legacy local profile, recommendation, and agent routes are scoped to profiles wi
 | Database login | Access |
 | --- | --- |
 | `rolelens_candidate` | Read jobs and work only with owned profiles, preference history, saved jobs, applications, and conversation metadata. Ownership columns cannot be updated. Preference history is append-only. |
-| `rolelens_admin_runtime` | Read administrative audit events with an active admin context. |
+| `rolelens_admin_runtime` | Read audit metadata, run scoped candidate and aggregate operations, and manage catalog jobs with an active admin context. |
 | `rolelens_checkpoint` | Operate on the candidate's owned conversation and checkpoint, read the catalog, edit the owned profile's preference fields, and insert preference events. |
 | `rolelens_admin_operator` | Execute the audited promotion function. Direct account updates are outside its grants. |
 | `rolelens_account_auth` | Existing account registration and server session maintenance. |
@@ -56,3 +56,11 @@ Candidate recommendation cards and the candidate assistant can bookmark listings
 Revision `0008` extends the existing applications table. It backfills company and title for existing catalog records and adds external opportunities, assessment status, dates, URLs, and notes. The candidate role retains its account row policy and gains column-specific write access and permission to remove its own records. Tracking from a catalog card reuses the existing record for that account and job. Bookmarking and tracking use independent records. The tracker stores external URLs without fetching them or submitting applications.
 
 Rollback is intended for disposable data or a reviewed restoration plan. PostgreSQL refuses rollback while external records or assessment statuses exist, and a supported rollback drops the newly added detail fields.
+
+## Administrator workspace
+
+Revision `0009` enables the catalog row policies and adds PostgreSQL functions for aggregate totals, limited candidate listings, and candidate status changes. The functions use a fixed search path, check the active administrator context, and expose only their defined operations. Candidate Accounts lists the internal UUID, status, and registration date. Disabling and reactivating revoke prior sessions. A session-issuance trigger checks account status under a row lock, so a concurrent sign-in cannot restore a revoked session. [PostgreSQL function security](https://www.postgresql.org/docs/current/sql-createfunction.html) · [PostgreSQL row locks](https://www.postgresql.org/docs/current/explicit-locking.html)
+
+Catalog operations use column grants and write audit events in the same transaction. Searchable content edits clear the stored vector. Generate embedding uses one prepared ONNX document at a time and holds a row lock while replacing the vector. The overview shows counts of accepted turns in the current backend process. Provider quota data is unavailable in this view.
+
+Downgrade removes the administration grants, policies, functions, and triggers while retaining catalog row security and existing audit events.

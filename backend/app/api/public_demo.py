@@ -16,7 +16,7 @@ from sqlalchemy.orm import sessionmaker
 
 from app.agent.config import GROQ_BASE_URL, GROQ_MODEL, get_agent_settings
 from app.agent.graph import build_graph
-from app.agent.limits import admit_turn
+from app.agent.limits import admit_turn, inference_slot
 from app.agent.service import get_chat_model
 from app.agent.state import AgentTurn
 from app.agent.tools import ToolContext, build_tools
@@ -168,17 +168,13 @@ def profile_snapshot(request: Request, db: DatabaseSession):
 def recommendations(payload: RecommendationQuery, request: Request, db: DatabaseSession):
     if request.query_params:
         raise HTTPException(422, "Send search options in the request body")
-    if not _inference.acquire(blocking=False):
-        raise HTTPException(429, "The demo is busy. Try again shortly.")
-    try:
-        with _search_errors():
+    with inference_slot(), _search_errors():
+        try:
             result = personalized_service.search_personalized(
                 db, PersonalizedSearchRequest(profile_id=_profile_id(), **payload.model_dump()), synthetic_only=True,
             )
-    except InvalidHardConstraints:
-        raise HTTPException(503, "Public demo profile unavailable") from None
-    finally:
-        _inference.release()
+        except InvalidHardConstraints:
+            raise HTTPException(503, "Public demo profile unavailable") from None
     if result is None:
         raise HTTPException(503, "Public demo profile unavailable")
     return result.model_dump(exclude={"profile_id"})

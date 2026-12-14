@@ -12,7 +12,7 @@ export function proxy(request: NextRequest) {
   if (path === "/_next/image" || (request.method === "POST"
       && !["/api/assistant", "/api/recommendations", "/api/candidate/profile",
         "/api/candidate/recommendations", "/api/candidate/assistant", "/api/candidate/bookmarks",
-        "/api/candidate/applications", ...AUTH_WRITES].includes(path))) {
+        "/api/candidate/applications", "/api/admin", ...AUTH_WRITES].includes(path))) {
     return new NextResponse("Forbidden", { status: 403 });
   }
   return NextResponse.next();

@@ -722,3 +722,170 @@ def test_application_tracker_persistence_statuses_filters_and_isolation(workspac
         assert read.json() == {"planned": 14, "withdrawn": 1}
     assert workspace.personal("applications/delete", a, {"id": external["id"]}).status_code == 204
     assert workspace.personal("applications/stats", a, {}).json() == {"planned": 14}
+
+
+def admin_call(workspace, action, data=None, label="admin", headers=None):
+    return workspace.client.post(f"/api/auth/internal/admin/{action}",
+                                 json={"payload": {"session_id": str(workspace.sessions[label])}, "data": data or {}},
+                                 headers=workspace.service if headers is None else headers)
+
+
+def test_admin_overview_accounts_and_direct_permissions(workspace, monkeypatch):
+    actor = workspace.accounts["admin"]
+    subject = f"admin-qa-{uuid4()}"
+    candidate = workspace.register_candidate(subject)
+    db_admin = runtime_engine("rolelens_admin_runtime")
+    monkeypatch.setattr(limits, "_requests", deque([(100, UUID(candidate["account_id"])), (168, None)]))
+    monkeypatch.setattr(limits, "monotonic", lambda: 170)
+    with get_engine().connect() as owner:
+        expected = owner.execute(text("""
+            SELECT (SELECT count(*) FROM user_accounts) AS accounts,
+                (SELECT count(*) FROM user_accounts WHERE role='candidate' AND status='active') AS active_candidates,
+                (SELECT count(*) FROM user_accounts WHERE role='candidate' AND status='disabled') AS disabled_candidates,
+                (SELECT count(*) FROM jobs) AS jobs, (SELECT count(*) FROM jobs WHERE is_active) AS active_jobs,
+                (SELECT count(*) FROM jobs WHERE NOT is_active) AS inactive_jobs,
+                (SELECT count(*) FROM saved_jobs) AS saved_jobs,
+                (SELECT count(*) FROM job_applications) AS applications
+        """)).mappings().one()
+    overview = admin_call(workspace, "overview")
+    assert overview.status_code == 200, overview.text
+    assert overview.json()["counts"] == dict(expected)
+    assert overview.json()["backend"] == overview.json()["database"] == "healthy"
+    assert overview.json()["pgvector"] == "available"
+    assert overview.json()["ai"]["last_minute"] == 1 and overview.json()["ai"]["last_day"] == 2
+    listing = admin_call(workspace, "accounts", {"search": candidate["account_id"], "status": "active"}).json()
+    assert len(listing["items"]) == 1
+    assert set(listing["items"][0]) == {"id", "status", "created_at"}
+    assert admin_call(workspace, "accounts", {"search": str(actor)}).json()["items"] == []
+    with get_engine().connect() as owner:
+        candidate_count = owner.scalar(text("SELECT count(*) FROM user_accounts WHERE role='candidate'"))
+    first = admin_call(workspace, "accounts").json()
+    assert len(first["items"]) == min(20, candidate_count)
+    if first["has_more"]:
+        second = admin_call(workspace, "accounts", {"page": 2}).json()
+        assert len(second["items"]) == min(20, candidate_count - 20)
+        assert {row["id"] for row in first["items"]}.isdisjoint(row["id"] for row in second["items"])
+
+    with db_admin.begin() as db:
+        assert db.scalar(text("SELECT rolelens_private.admin_totals()")) is None
+        assert db.scalar(text("SELECT count(*) FROM jobs")) == 0
+        configure_account(db, workspace.accounts["a"])
+        assert db.scalar(text("SELECT rolelens_private.admin_totals()")) is None
+    forbidden = (
+        "SELECT notes FROM job_applications", "SELECT title FROM conversations",
+        "SELECT * FROM rolelens_v2_checkpoints.checkpoints", "SELECT google_subject FROM user_accounts",
+        "SELECT * FROM user_profiles", "SELECT * FROM saved_jobs", "SELECT * FROM preference_events",
+        "SELECT * FROM auth_sessions", "UPDATE user_accounts SET role='admin'",
+        "UPDATE admin_audit_events SET action='forged'", "DELETE FROM admin_audit_events",
+        "INSERT INTO admin_audit_events(action) VALUES ('forged')", "DELETE FROM jobs",
+    )
+    for statement in forbidden:
+        with pytest.raises(DBAPIError) as denied, db_admin.begin() as db:
+            configure_account(db, actor)
+            db.execute(text(statement))
+        assert denied.value.orig.sqlstate == "42501"
+
+    candidate_id = UUID(candidate["account_id"])
+    status_data = {"id": str(candidate_id), "status": "disabled"}
+    with pytest.raises(RuntimeError, match="rollback"), db_admin.begin() as db:
+        configure_account(db, actor)
+        assert db.scalar(text("SELECT rolelens_private.admin_candidate_status(:id, 'disabled')"), {"id": candidate_id})
+        raise RuntimeError("rollback")
+    assert workspace.personal("profile", candidate).status_code == 200
+    assert admin_call(workspace, "account-status", status_data | {"id": str(actor)}).status_code == 404
+    assert admin_call(workspace, "account-status", status_data | {"role": "admin"}).status_code == 422
+    for _ in range(2):
+        assert admin_call(workspace, "account-status", status_data).status_code == 200
+    assert workspace.personal("profile", candidate).status_code == 401
+    with pytest.raises(DBAPIError) as denied, account_auth._auth_engine().begin() as db:
+        db.execute(text("INSERT INTO auth_sessions(account_id, expires_at) VALUES (:id, now() + interval '1 hour')"),
+                   {"id": candidate_id})
+    assert denied.value.orig.sqlstate == "RL001"
+    assert admin_call(workspace, "account-status", status_data | {"status": "active"}).status_code == 200
+    assert workspace.personal("profile", candidate).status_code == 401
+    assert workspace.personal("profile", workspace.register_candidate(subject)).status_code == 200
+    events = admin_call(workspace, "audit").json()["items"]
+    actions = [event["action"] for event in events if event["target_account_id"] == str(candidate_id)]
+    assert sorted(actions) == ["account.disable", "account.reactivate"]
+    assert all(event["actor_account_id"] == str(actor) for event in events if event["target_account_id"] == str(candidate_id))
+
+
+@pytest.fixture
+def admin_catalog_slug(workspace):
+    slug = f"adminprobe{uuid4().hex[:10]}"
+    try:
+        yield slug
+    finally:
+        with get_engine().begin() as owner:
+            job = owner.scalar(text("SELECT id FROM jobs WHERE source='qa-board' AND source_job_id=:id"), {"id": slug})
+            if job is not None:
+                owner.execute(text("DELETE FROM saved_jobs WHERE job_id=:id"), {"id": job})
+                owner.execute(text("DELETE FROM job_applications WHERE job_id=:id"), {"id": job})
+                owner.execute(text("DELETE FROM jobs WHERE id=:id"), {"id": job})
+
+
+def test_admin_catalog_audit_embeddings_and_guest_isolation(workspace, admin_catalog_slug):
+    candidate = workspace.register_candidate()
+    slug = admin_catalog_slug
+    job_fields = {"source": "qa-board", "source_job_id": slug, "title": f"{slug} Engineer", "company": "QA Company",
+                  "description": "Python and PostgreSQL test role", "location": "Bengaluru", "work_mode": "Remote",
+                  "employment_type": "Full Time", "required_skills": ["Postgres", "python"],
+                  "preferred_skills": ["Docker"], "is_active": True}
+    audit_count = text("SELECT count(*) FROM admin_audit_events WHERE actor_account_id=:id AND action='job.create'")
+    actor = {"id": workspace.accounts["admin"]}
+    with get_engine().connect() as owner:
+        previous_creates = owner.scalar(audit_count, actor)
+    created = admin_call(workspace, "job-create", job_fields)
+    assert created.status_code == 200, created.text
+    job = created.json()
+    job_id = {"id": job["id"]}
+    bookmark = {"job_id": job["id"]}
+    assert job["required_skills"] == ["postgresql", "python"] and not job["is_synthetic"]
+    assert admin_call(workspace, "job-create", job_fields).status_code == 409
+    with get_engine().connect() as owner:
+        assert owner.scalar(audit_count, actor) == previous_creates + 1
+    assert workspace.personal("bookmarks/save", candidate, bookmark).status_code == 200
+    assert workspace.personal("applications/create", candidate, bookmark).status_code == 200
+    onnx = os.environ.get("ROLELENS_EMBEDDING_BACKEND") == "onnx" and os.environ.get("ROLELENS_ONNX_ARTIFACTS")
+    with get_engine().begin() as owner:
+        vector = [1.0] + [0.0] * (EMBEDDING_DIMENSION - 1)
+        owner.execute(text("UPDATE jobs SET embedding=CAST(:vector AS vector) WHERE id=:id"),
+                      {"vector": str(vector), "id": job["id"]})
+    updated = admin_call(workspace, "job-edit", job_fields | job_id | {"title": f"{slug} Backend Engineer"})
+    assert updated.status_code == 200, updated.text
+    with get_engine().connect() as owner:
+        assert owner.scalar(text("SELECT embedding IS NULL FROM jobs WHERE id=:id"), job_id)
+    if onnx:
+        embedded = admin_call(workspace, "job-embed", job_id)
+        assert embedded.status_code == 200, embedded.text
+        with get_engine().connect() as owner:
+            dimension, norm = owner.execute(text("SELECT vector_dims(embedding), vector_norm(embedding) FROM jobs WHERE id=:id"), job_id).one()
+        assert dimension == EMBEDDING_DIMENSION and norm == pytest.approx(1.0)
+        found = workspace.personal("recommendations", candidate, {"query": slug}).json()
+        assert any(row["job_id"] == job["id"] and row["title"] == updated.json()["title"] for row in found["results"])
+        demo = workspace.client.post("/api/demo/recommendations", json={"query": slug}, headers=workspace.demo)
+        assert demo.status_code == 200, demo.text
+        assert all(row["is_synthetic"] and row["job_id"] != job["id"] for row in demo.json()["results"])
+    with workspace.guest_engine.connect() as guest:
+        assert guest.scalar(text("SELECT count(*) FROM jobs WHERE id=:id"), job_id) == 0
+    page = admin_call(workspace, "jobs", {"search": slug, "active": True, "synthetic": False}).json()
+    assert [row["id"] for row in page["items"]] == [job["id"]]
+    assert admin_call(workspace, "jobs", {"search": slug, "synthetic": True}).json()["items"] == []
+    assert admin_call(workspace, "job-status", job_id | {"is_active": False}).status_code == 200
+    assert not workspace.personal("bookmarks/list", candidate, {}).json()["items"][0]["job"]["is_active"]
+    assert workspace.personal("applications/list", candidate, {}).json()["items"][0]["job_id"] == job["id"]
+    assert admin_call(workspace, "job-status", job_id | {"is_active": True}).status_code == 200
+    actions = {event["action"] for event in admin_call(workspace, "audit").json()["items"] if event["job_id"] == job["id"]}
+    expected = {"job.create", "job.edit", "job.activate", "job.deactivate"}
+    assert actions == (expected | {"job.embed"} if onnx else expected)
+    for action, data in (
+        ("overview", {}), ("accounts", {}), ("account-status", {"id": candidate["account_id"], "status": "disabled"}),
+        ("jobs", {}), ("job-create", job_fields), ("job-edit", job_fields | job_id),
+        ("job-status", job_id | {"is_active": False}), ("job-embed", job_id), ("audit", {}),
+    ):
+        assert admin_call(workspace, action, data, label="a").status_code == 403
+        assert admin_call(workspace, action, data, headers=workspace.demo).status_code == 404
+    assert workspace.client.post("/api/auth/internal/candidate/assistant/list", headers=workspace.service,
+                                 json={"payload": {"session_id": str(workspace.sessions["admin"])}, "data": {}}).status_code == 403
+    assert workspace.client.post("/api/auth/internal/candidate/applications/list", headers=workspace.service,
+                                 json={"payload": {"session_id": str(workspace.sessions["admin"])}, "data": {}}).status_code == 403

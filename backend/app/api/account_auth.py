@@ -10,7 +10,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, StringConstraints
 from sqlalchemy import create_engine, delete, func, insert, select, text
 from sqlalchemy.dialects.postgresql import insert as pg_insert
-from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.exc import DBAPIError, SQLAlchemyError
 
 from app.core.config import authentication_enabled, get_settings
 from app.models import AuthSession, UserAccount
@@ -18,7 +18,10 @@ from app.models import AuthSession, UserAccount
 GOOGLE_ISSUER = "https://accounts.google.com"
 AUTH_PREFIX = "/api/auth/internal"
 CANDIDATE_PREFIX = f"{AUTH_PREFIX}/candidate"
+ADMIN_PREFIX = f"{AUTH_PREFIX}/admin"
 _BODY_LIMITS = {
+    f"{ADMIN_PREFIX}/job-create": 150_000,
+    f"{ADMIN_PREFIX}/job-edit": 150_000,
     f"{CANDIDATE_PREFIX}/applications/create": 29_000,
     f"{CANDIDATE_PREFIX}/applications/edit": 29_000,
     f"{CANDIDATE_PREFIX}/bookmarks/status": 4096,
@@ -36,6 +39,8 @@ AUTH_PATHS = frozenset(
         "candidate/bookmarks/save", "candidate/bookmarks/remove", "candidate/bookmarks/list", "candidate/bookmarks/status",
         "candidate/applications/create", "candidate/applications/list", "candidate/applications/edit",
         "candidate/applications/delete", "candidate/applications/stats",
+        "admin/overview", "admin/accounts", "admin/account-status", "admin/jobs",
+        "admin/job-create", "admin/job-edit", "admin/job-status", "admin/job-embed", "admin/audit",
     )
 )
 
@@ -110,6 +115,10 @@ def register(identity: GoogleIdentity):
             ).returning(AuthSession.id, AuthSession.expires_at)).one()
             return AccountSession(account_id=account.id, role=account.role, session_id=session.id,
                                   expires_at=session.expires_at)
+    except DBAPIError as error:
+        if getattr(error.orig, "sqlstate", None) == "RL001":
+            raise HTTPException(403, "Account unavailable") from None
+        raise HTTPException(503, "Authentication database unavailable") from None
     except SQLAlchemyError:
         raise HTTPException(503, "Authentication database unavailable") from None
 

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { AuthAction } from "@/components/auth-actions";
 import { DashboardShell } from "@/components/dashboard-shell";
 import { ProfileOverview } from "@/components/profile-overview";
 import { getWorkspaceAccount } from "@/lib/auth";
@@ -34,14 +33,5 @@ export default async function AccountPage() {
     );
   }
 
-  return (
-    <main className="auth-page">
-      <h1>Your account</h1>
-      <p>You are signed in. Career tools are available through the guest demo.</p>
-      <div className="auth-actions">
-        <AuthAction logout />
-        <Link href="/">Explore as Guest</Link>
-      </div>
-    </main>
-  );
+  redirect("/admin");
 }

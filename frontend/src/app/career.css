@@ -236,6 +236,14 @@
 .bookmark-action { margin-block: .75rem; }
 .bookmark-action [aria-pressed="true"] { background: #e7efff; }
 .saved-job-description { white-space: pre-wrap; overflow-wrap: anywhere; }
+.admin-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .75rem; }
+.admin-metrics dt { color: var(--muted); font-size: .875rem; }
+.admin-metrics dd { font-size: 1.25rem; font-weight: 750; }
+.admin-row { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; justify-content: space-between; overflow-wrap: anywhere; }
+.admin-row > div { min-width: 0; }
+.admin-navigation [aria-pressed="true"] { background: #e7efff; }
+.tracker .admin-checkbox { display: flex; align-items: center; gap: .5rem; }
+.tracker .admin-checkbox input { width: auto; min-height: auto; }
 .tracker, .tracker-card { display: grid; gap: .85rem; min-width: 0; overflow-wrap: anywhere; }
 .tracker-stats, .tracker-filters { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem 1.25rem; }
 .tracker-stats dd { font-weight: 700; }

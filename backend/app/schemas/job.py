@@ -27,13 +27,11 @@ JobCategory = Literal[
 ]
 
 
-class SyntheticJobRecord(BaseModel):
+class JobRecord(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    source: Literal["rolelens-synthetic"]
+    source: ShortText
     source_job_id: ShortText
-    category: JobCategory
-    is_synthetic: Literal[True]
     title: ShortText
     company: ShortText
     description: Annotated[
@@ -52,6 +50,12 @@ class SyntheticJobRecord(BaseModel):
         if isinstance(value, str) and not value.strip():
             return None
         return value
+
+
+class SyntheticJobRecord(JobRecord):
+    source: Literal["rolelens-synthetic"]
+    category: JobCategory
+    is_synthetic: Literal[True]
 
 
 class JobQuery(BaseModel):
