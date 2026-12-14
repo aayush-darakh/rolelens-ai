@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { allowsPublicRequest, publicDemo } from "@/lib/demo-access";
+import { AUTH_WRITES } from "@/lib/auth-policy";
 
 export function proxy(request: NextRequest) {
   const mode = process.env.ROLELENS_PUBLIC_DEMO;
@@ -8,7 +9,8 @@ export function proxy(request: NextRequest) {
     return new NextResponse("Forbidden", { status: 403 });
   }
   const path = request.nextUrl.pathname;
-  if (path === "/_next/image" || (request.method === "POST" && !["/api/assistant", "/api/recommendations"].includes(path))) {
+  if (path === "/_next/image" || (request.method === "POST"
+      && !["/api/assistant", "/api/recommendations", ...AUTH_WRITES].includes(path))) {
     return new NextResponse("Forbidden", { status: 403 });
   }
   return NextResponse.next();

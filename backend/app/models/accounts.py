@@ -22,6 +22,18 @@ class UserAccount(TimestampMixin, Base):
     status: Mapped[str] = mapped_column(Text, server_default="active")
 
 
+class AuthSession(Base):
+    __tablename__ = "auth_sessions"
+    __table_args__ = (
+        Index("ix_auth_sessions_account_id", "account_id"),
+        Index("ix_auth_sessions_expires_at", "expires_at"),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, server_default=func.gen_random_uuid())
+    account_id: Mapped[UUID] = mapped_column(ForeignKey("user_accounts.id"))
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
 class SavedJob(Base):
     __tablename__ = "saved_jobs"
     __table_args__ = (Index("ix_saved_jobs_job_id", "job_id"),)

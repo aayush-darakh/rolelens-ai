@@ -1,0 +1,117 @@
+import os
+from datetime import datetime
+from functools import lru_cache
+from hmac import compare_digest
+from re import fullmatch
+from typing import Annotated, Literal
+from uuid import UUID
+
+from fastapi import APIRouter, Depends, HTTPException, Request
+from pydantic import BaseModel, ConfigDict, StringConstraints
+from sqlalchemy import create_engine, delete, func, insert, select, text
+from sqlalchemy.dialects.postgresql import insert as pg_insert
+from sqlalchemy.exc import SQLAlchemyError
+
+from app.core.config import get_settings
+from app.models import AuthSession, UserAccount
+
+GOOGLE_ISSUER = "https://accounts.google.com"
+AUTH_PREFIX = "/api/auth/internal"
+AUTH_PATHS = frozenset(f"{AUTH_PREFIX}/{action}" for action in ("register", "session", "revoke"))
+
+
+def accepts_service_request(request: Request) -> bool:
+    secret = os.environ.get("ROLELENS_AUTH_SERVICE_TOKEN", "")
+    if os.environ.get("ROLELENS_AUTH_ENABLED") != "1" or not fullmatch(r"[a-f0-9]{64}", secret):
+        return False
+    return compare_digest(request.headers.get("authorization", "").encode(), f"Bearer {secret}".encode())
+
+
+def require_service(request: Request) -> None:
+    if not accepts_service_request(request):
+        raise HTTPException(404, "Not found")
+    length = request.headers.get("content-length", "")
+    if not fullmatch(r"[0-9]{1,4}", length) or int(length) > 1024:
+        raise HTTPException(413, "Invalid request size")
+
+
+router = APIRouter(prefix=AUTH_PREFIX, include_in_schema=False, dependencies=[Depends(require_service)])
+
+
+@lru_cache(maxsize=1)
+def _auth_engine():
+    password = os.environ.get("ROLELENS_AUTH_DB_PASSWORD")
+    if not password:
+        raise HTTPException(503, "Authentication database unavailable")
+    url = get_settings().database_url.set(username="rolelens_account_auth", password=password)
+    return create_engine(
+        url, pool_pre_ping=True, pool_size=2, max_overflow=0, pool_timeout=4, hide_parameters=True,
+        connect_args={"connect_timeout": 5, "options": "-c statement_timeout=5000"},
+    )
+
+
+class GoogleIdentity(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    issuer: Literal["https://accounts.google.com"]
+    subject: Annotated[str, StringConstraints(min_length=1, max_length=255, pattern=r"^[!-~]+$")]
+
+
+class SessionRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    session_id: UUID
+
+
+class AccountSession(BaseModel):
+    account_id: UUID
+    role: Literal["candidate", "admin"]
+    session_id: UUID
+    expires_at: datetime
+
+
+@router.post("/register", response_model=AccountSession)
+def register(identity: GoogleIdentity):
+    try:
+        with _auth_engine().begin() as db:
+            db.execute(pg_insert(UserAccount).values(google_subject=identity.subject).on_conflict_do_nothing(
+                index_elements=[UserAccount.google_subject],
+            ))
+            account = db.execute(select(UserAccount.id, UserAccount.role, UserAccount.status).where(
+                UserAccount.google_subject == identity.subject,
+            )).one()
+            if account.status != "active":
+                raise HTTPException(403, "Account unavailable")
+            db.execute(delete(AuthSession).where(AuthSession.expires_at <= func.now()))
+            session = db.execute(insert(AuthSession).values(
+                account_id=account.id, expires_at=func.now() + text("interval '8 hours'"),
+            ).returning(AuthSession.id, AuthSession.expires_at)).one()
+            return AccountSession(account_id=account.id, role=account.role, session_id=session.id,
+                                  expires_at=session.expires_at)
+    except SQLAlchemyError:
+        raise HTTPException(503, "Authentication database unavailable") from None
+
+
+@router.post("/session", response_model=AccountSession)
+def session(request: SessionRequest):
+    try:
+        with _auth_engine().connect() as db:
+            row = db.execute(select(
+                AuthSession.account_id, UserAccount.role, AuthSession.id.label("session_id"), AuthSession.expires_at,
+            ).join(UserAccount, UserAccount.id == AuthSession.account_id).where(
+                AuthSession.id == request.session_id,
+                AuthSession.expires_at > func.now(),
+                UserAccount.status == "active",
+            )).mappings().one_or_none()
+    except SQLAlchemyError:
+        raise HTTPException(503, "Authentication database unavailable") from None
+    if row is None:
+        raise HTTPException(401, "Session unavailable")
+    return AccountSession.model_validate(row)
+
+
+@router.post("/revoke", status_code=204)
+def revoke(request: SessionRequest) -> None:
+    try:
+        with _auth_engine().begin() as db:
+            db.execute(delete(AuthSession).where(AuthSession.id == request.session_id))
+    except SQLAlchemyError:
+        raise HTTPException(503, "Authentication database unavailable") from None

@@ -1,0 +1,23 @@
+# RoleLens AI v2 Google authentication
+
+Auth.js handles Google OpenID Connect, including the authorization code exchange, state, PKCE, nonce, and CSRF checks. Next.js accepts the verified Google issuer and subject. FastAPI creates or retrieves the internal UUID by the unique Google subject in the Google-only account table. PostgreSQL supplies the candidate role on insert.
+
+The browser receives a Secure, HttpOnly, SameSite=Lax Auth.js cookie with an encrypted session reference. The session expires eight hours after issuance. Next.js verifies the session with FastAPI on protected requests. FastAPI checks the PostgreSQL expiry and current account status on every lookup. Sign-out revokes the server session during normal operation and clears the browser cookie. A revocation outage is logged and the record still expires at its original deadline. The account page verifies the session and links to the separate guest experience.
+
+Next.js sends a distinct bearer credential to the exact internal authentication endpoints over HTTPS in hosted mode. Native development allows HTTP to the loopback backend. Only the server's OAuth callback and decrypted session can supply identity to this service. The role is read from PostgreSQL. The auth database login can read selected account fields, insert a Google subject, and issue or delete sessions. Administration of existing accounts requires the migration owner or a separately trusted administrative identity. Role authorization for user data remains Step 3.
+
+## Isolated local setup
+
+1. Apply `alembic upgrade head` with the migration owner of your local v2 development database. Use an owner `psql` session connected to that database. Run `\i scripts/provision_account_auth.sql` from the backend directory, then run `\password rolelens_account_auth` and enter a separate strong password. The script initializes the dedicated login once per PostgreSQL instance. In another database on the same instance, reuse the login and apply the grants for that database using its migration owner.
+2. Set `ROLELENS_AUTH_ENABLED=1`, `ROLELENS_AUTH_DB_PASSWORD`, and `ROLELENS_AUTH_SERVICE_TOKEN` for FastAPI. Generate the service token with `python -c "import secrets; print(secrets.token_hex(32))"` and store it privately. The auth connection uses the application's PostgreSQL host, database, and TLS settings, with its own login and password.
+3. In the ignored `frontend/.env.local`, set `ROLELENS_AUTH_ENABLED=1`, `AUTH_URL=http://localhost:3000`, `BACKEND_BASE_URL=http://127.0.0.1:8000`, the same `ROLELENS_AUTH_SERVICE_TOKEN`, and `AUTH_GOOGLE_ID` and `AUTH_GOOGLE_SECRET` from Google. Generate an independent `AUTH_SECRET` with another invocation of the command above.
+4. Start FastAPI from `backend` with `.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000` against the isolated database. Start the frontend from `frontend` with `npm run dev` and open `http://localhost:3000/sign-in`. Use the literal `localhost` origin for the OAuth test and its Secure cookies. Complete login, check `/account`, sign out, and verify that a subsequent visit to `/account` redirects to sign-in. **Explore as Guest** opens the existing demo.
+
+## Google Cloud Console
+
+1. Select or create a project in **Google Auth Platform**. Configure **Branding** with the app name, support email, and developer contact. In **Audience**, choose **External** for outside accounts. While the app is in **Testing**, add the Google accounts that will perform the smoke test. In **Data Access**, use the standard `openid` and profile scopes.
+2. Open **Clients → Create client** and select **Web application**. For local development, add `http://localhost:3000` under **Authorized JavaScript origins** and `http://localhost:3000/api/auth/callback/google` under **Authorized redirect URIs**.
+3. For the future production release, create a separate web client with origin `https://rolelens-ai.vercel.app` and callback `https://rolelens-ai.vercel.app/api/auth/callback/google`. Complete Google's production consent and publishing requirements when that release is approved.
+4. Set the client ID and secret as `AUTH_GOOGLE_ID` and `AUTH_GOOGLE_SECRET` in the server's secret configuration. Hosted mode uses the exact HTTPS frontend origin for both `AUTH_URL` and `ROLELENS_PUBLIC_ORIGIN` and retains the public demo guard with `ROLELENS_PUBLIC_DEMO=1`. Use an HTTPS `BACKEND_BASE_URL` and keep PostgreSQL hostname verification enabled. Apply production settings only in a later approved deployment.
+
+[Auth.js Google provider](https://authjs.dev/getting-started/providers/google) · [Google OpenID Connect setup](https://developers.google.com/identity/openid-connect/openid-connect)

@@ -462,3 +462,37 @@ body {
   .dashboard-grid { gap: 1.5rem; margin-top: 1.5rem; }
   .feature-grid { grid-template-columns: minmax(0, 1fr); }
 }
+.header-session,
+.auth-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.auth-page {
+  max-width: 40rem;
+  margin: 10vh auto;
+  padding: 1.5rem;
+}
+
+.auth-page h1 {
+  font-size: 1.75rem;
+  font-weight: 650;
+}
+
+.auth-page > * + * {
+  margin-top: 1rem;
+}
+
+.auth-button {
+  padding: 0.65rem 1rem;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+}
+
+.header-session a,
+.auth-actions a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

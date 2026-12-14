@@ -23,6 +23,7 @@ from app.agent.service import get_chat_model
 from app.agent.state import AgentTurn
 from app.agent.tools import ToolContext, build_tools
 from app.api import DatabaseSession
+from app.api.account_auth import AUTH_PATHS, accepts_service_request
 from app.api.jobs import _search_errors
 from app.core.config import PUBLIC_DATABASE, PUBLIC_READER, get_settings
 from app.db.session import get_engine
@@ -85,6 +86,10 @@ def _token() -> bytes:
 async def authenticate(request: Request, call_next):
     if request.url.path == "/api/health" and request.method == "GET":
         return await call_next(request)
+    if request.url.path in AUTH_PATHS:
+        if request.method == "POST" and accepts_service_request(request):
+            return await call_next(request)
+        return JSONResponse({"detail": "Not found"}, status_code=404)
     token = _token()
     if len(token) < 32 or not compare_digest(request.headers.get("x-rolelens-demo-token", "").encode(), token):
         return JSONResponse({"detail": "Not found"}, status_code=404)
