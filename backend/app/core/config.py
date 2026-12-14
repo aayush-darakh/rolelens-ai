@@ -1,8 +1,10 @@
 import os
 from functools import cache
 from pathlib import Path
+from typing import Self
 
-from pydantic import Field, SecretStr
+from certifi import where as certifi_bundle
+from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import URL
 
@@ -38,8 +40,15 @@ class Settings(BaseSettings):
     postgres_sslmode: str | None = None
     postgres_sslrootcert: str | None = None
 
+    @model_validator(mode="after")
+    def validate_certificate_verification(self) -> Self:
+        if self.postgres_sslrootcert == "certifi" and self.postgres_sslmode != "verify-full":
+            raise ValueError("POSTGRES_SSLROOTCERT=certifi requires POSTGRES_SSLMODE=verify-full.")
+        return self
+
     @property
     def database_url(self) -> URL:
+        root_certificate = certifi_bundle() if self.postgres_sslrootcert == "certifi" else self.postgres_sslrootcert
         return URL.create(
             "postgresql+psycopg",
             username=self.postgres_user,
@@ -48,7 +57,7 @@ class Settings(BaseSettings):
             port=self.postgres_port,
             database=self.postgres_db,
             query={key: value for key, value in {
-                "sslmode": self.postgres_sslmode, "sslrootcert": self.postgres_sslrootcert,
+                "sslmode": self.postgres_sslmode, "sslrootcert": root_certificate,
             }.items() if value},
         )
 

@@ -1,6 +1,10 @@
 import os
 from unittest.mock import Mock
 
+import certifi
+import pytest
+from pydantic import ValidationError
+
 from app import docker_start
 from app.core.config import Settings
 from app.search.embeddings import EmbeddingError
@@ -15,6 +19,26 @@ def test_database_password_can_come_from_a_mounted_secret(tmp_path, monkeypatch)
     assert settings.database_url.port == 5432
     assert settings.database_url.password == "fixture-password"
     assert "fixture-password" not in str(settings.database_url)
+
+
+@pytest.mark.parametrize("root", ["certifi", "system", "/mounted/root.pem"])
+def test_database_tls_preserves_hostname_verification(root):
+    settings = Settings(
+        _env_file=None, postgres_password="fixture-password",
+        postgres_sslmode="verify-full", postgres_sslrootcert=root,
+    )
+    assert settings.database_url.query == {
+        "sslmode": "verify-full", "sslrootcert": certifi.where() if root == "certifi" else root,
+    }
+
+
+@pytest.mark.parametrize("mode", [None, "require", "verify-ca"])
+def test_certifi_requires_verify_full(mode):
+    with pytest.raises(ValidationError, match="requires POSTGRES_SSLMODE=verify-full"):
+        Settings(
+            _env_file=None, postgres_password="fixture-password",
+            postgres_sslmode=mode, postgres_sslrootcert="certifi",
+        )
 
 
 def test_container_warms_once_per_start_and_uses_offline_cache_on_restart(tmp_path, monkeypatch):

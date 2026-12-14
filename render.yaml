@@ -33,4 +33,4 @@ services:
       - key: POSTGRES_SSLMODE
         value: verify-full
       - key: POSTGRES_SSLROOTCERT
-        value: system
+        value: certifi

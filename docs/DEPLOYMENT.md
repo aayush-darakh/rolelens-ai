@@ -33,7 +33,7 @@ The final image passed a local Docker test limited to 0.1 CPU and 512 MB with no
    $env:POSTGRES_PORT = '5432'
    $env:POSTGRES_DB = 'rolelens_demo'
    $env:POSTGRES_SSLMODE = 'verify-full'
-   $env:POSTGRES_SSLROOTCERT = 'system'
+   $env:POSTGRES_SSLROOTCERT = 'certifi'
    $env:ROLELENS_PUBLIC_DEMO = '0'
    $env:ROLELENS_AGENT_DEMO_PROFILE_ID = [Guid]::NewGuid().ToString()
    $env:ROLELENS_DEMO_READER_PASSWORD = [Net.NetworkCredential]::new('', (Read-Host 'Separate reader password, at least 20 characters' -AsSecureString)).Password
@@ -58,7 +58,8 @@ The final image passed a local Docker test limited to 0.1 CPU and 512 MB with no
    | `ROLELENS_DEMO_SERVICE_TOKEN` | Random service token saved above |
    | `ROLELENS_LLM_API_KEY` | Dedicated Groq Free Plan key |
 
-3. Once the deploy is healthy, use the generated `https://<service>.onrender.com` base URL. Verify `GET /api/health` returns 200, direct `GET /api/demo/profile` returns 404, and `GET /api/health/db` returns 200 when you supply `x-rolelens-demo-token` in a private server-side request. Check Render's memory and CPU metrics during a warm search and after a cold start. [Render health checks](https://render.com/docs/health-checks)
+3. Confirm `POSTGRES_SSLMODE=verify-full` and `POSTGRES_SSLROOTCERT=certifi` in Render. This loads the CA bundle packaged with Python and keeps hostname verification enabled. For an existing service, save the environment changes and select **Manual Deploy → Deploy latest commit** on the `master` branch. Startup errors report the check stage, a fixed reason, and a SQLSTATE when PostgreSQL provides one. [PostgreSQL TLS verification](https://www.postgresql.org/docs/current/libpq-ssl.html) · [Render manual deploys](https://render.com/docs/deploys#manual-deploys)
+4. Once the deploy is healthy, use the generated `https://<service>.onrender.com` base URL. Verify `GET /api/health` returns 200, direct `GET /api/demo/profile` returns 404, and `GET /api/health/db` returns 200 when you supply `x-rolelens-demo-token` in a private server-side request. Check Render's memory and CPU metrics during a warm search and after a cold start. [Render health checks](https://render.com/docs/health-checks)
 
 ### 3. Vercel Hobby
 

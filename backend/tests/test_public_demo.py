@@ -1,10 +1,12 @@
 from collections import deque
 from time import monotonic
-from unittest.mock import Mock
+from unittest.mock import MagicMock, Mock
 from uuid import uuid4
 
 import pytest
 from fastapi.testclient import TestClient
+from psycopg import OperationalError as DriverError, errors
+from sqlalchemy.exc import OperationalError
 
 from app.agent.config import AgentSettings
 from app.agent.tools import ToolContext, build_tools
@@ -68,3 +70,52 @@ def test_public_startup_rejects_local_owner(monkeypatch):
     with pytest.raises(RuntimeError, match="dedicated database"):
         public_demo.check_database()
     engine.assert_not_called()
+
+
+@pytest.fixture
+def database_probe(monkeypatch):
+    profile_id = uuid4()
+    monkeypatch.setenv("ROLELENS_DEMO_SERVICE_TOKEN", TOKEN)
+    monkeypatch.setattr(public_demo, "get_agent_settings", lambda: AgentSettings.model_construct(demo_profile_id=profile_id))
+    monkeypatch.setattr(public_demo, "get_settings", lambda: Mock(postgres_db="rolelens_demo", postgres_user="rolelens_demo_reader"))
+    engine = MagicMock()
+    connection = engine.connect.return_value.__enter__.return_value
+    connection.scalar.return_value = True
+    connection.scalars.return_value.all.return_value = [profile_id]
+    monkeypatch.setattr(public_demo, "get_engine", lambda: engine)
+    return engine, connection
+
+
+@pytest.mark.parametrize(("stage", "error_type", "message", "reason", "sqlstate"), [
+    ("connect", DriverError, "SSL error: certificate verify failed", "tls_verification_failed", "-"),
+    ("connect", DriverError, "password authentication failed", "authentication_failed", "-"),
+    ("connect", errors.InvalidPassword, "authentication failure", "authentication_failed", "28P01"),
+    ("connect", DriverError, "could not translate host name", "dns_failed", "-"),
+    ("connect", DriverError, "connection refused", "connection_failed", "-"),
+    ("connect", DriverError, "timeout expired", "connection_timed_out", "-"),
+    ("reader_grants", errors.InsufficientPrivilege, "permission denied", "insufficient_privilege", "42501"),
+    ("profile_isolation", errors.UndefinedTable, "relation missing", "table_missing", "42P01"),
+])
+def test_public_startup_logs_safe_database_failure(database_probe, caplog, stage, error_type, message, reason, sqlstate):
+    engine, connection = database_probe
+    sensitive = "postgresql://account:fixture-secret@private-host/db"
+    error = OperationalError("private statement", {"token": TOKEN}, error_type(f"{message} {sensitive}"))
+    stage_calls = {"connect": engine.connect, "reader_grants": connection.scalar, "profile_isolation": connection.scalars}
+    stage_calls[stage].side_effect = error
+
+    with pytest.raises(RuntimeError, match="could not verify its database permissions") as failure:
+        public_demo.check_database()
+
+    assert f"stage={stage} reason={reason} sqlstate={sqlstate}" in caplog.text
+    assert sensitive not in caplog.text and TOKEN not in caplog.text and "private statement" not in caplog.text
+    assert failure.value.__suppress_context__ and all(record.exc_info is None for record in caplog.records)
+
+
+@pytest.mark.parametrize(("grants_valid", "stage"), [(False, "reader_grants"), (True, "profile_isolation")])
+def test_public_startup_still_rejects_invalid_grants_or_profile(database_probe, caplog, grants_valid, stage):
+    _, connection = database_probe
+    connection.scalar.return_value = grants_valid
+    connection.scalars.return_value.all.return_value = [uuid4()]
+    with pytest.raises(RuntimeError, match="grants or profile isolation are invalid"):
+        public_demo.check_database()
+    assert f"stage={stage} reason=check_failed" in caplog.text

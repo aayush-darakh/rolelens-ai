@@ -1,6 +1,8 @@
+import logging
 import os
 from collections import deque
 from hmac import compare_digest
+from re import fullmatch
 from threading import BoundedSemaphore
 from time import monotonic
 from typing import Annotated
@@ -12,7 +14,7 @@ from langchain_core.messages import HumanMessage
 from langsmith import tracing_context
 from pydantic import BaseModel, ConfigDict, StringConstraints
 from sqlalchemy import text
-from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.exc import DBAPIError, SQLAlchemyError
 from sqlalchemy.orm import sessionmaker
 
 from app.agent.config import GROQ_BASE_URL, GROQ_MODEL, get_agent_settings
@@ -29,6 +31,7 @@ from app.schemas.personalized import PersonalizedSearchRequest, RecommendationQu
 from app.services import personalized_service, profile_service
 
 router = APIRouter(prefix="/api/demo")
+logger = logging.getLogger(__name__)
 _inference = BoundedSemaphore(1)
 _model_requests: deque[float] = deque()
 _public_prompt = (
@@ -36,6 +39,43 @@ _public_prompt = (
     "or explain a job explicitly identified by UUID. For remote or internship searches keep those terms "
     "in the query. For a request to change data, do not call a tool. Never invent a UUID."
 )
+
+_database_error_reasons = {
+    "42501": "insufficient_privilege",
+    "3D000": "database_missing",
+    "42P01": "table_missing",
+    "57014": "query_cancelled",
+}
+_connection_error_markers = {
+    "tls_verification_failed": (
+        "certificate verify failed", "certificate verification failed", "root certificate", "server certificate",
+    ),
+    "tls_connection_failed": ("ssl error", "tls error", "ssl was required"),
+    "authentication_failed": ("password authentication failed", "no password supplied", "no pg_hba.conf entry"),
+    "dns_failed": ("could not translate host name", "name or service not known", "name resolution"),
+    "connection_timed_out": ("timeout expired", "connection timeout", "timed out"),
+}
+
+
+def _database_error_details(error: SQLAlchemyError, stage: str) -> tuple[str, str | None]:
+    driver_error = error.orig if isinstance(error, DBAPIError) else None
+    sqlstate = getattr(driver_error, "sqlstate", None)
+    if isinstance(sqlstate, str) and fullmatch(r"[0-9A-Z]{5}", sqlstate):
+        if sqlstate.startswith("28"):
+            return "authentication_failed", sqlstate
+        if sqlstate.startswith("08"):
+            return "connection_failed", sqlstate
+        return _database_error_reasons.get(sqlstate, "postgres_error"), sqlstate
+
+    if stage == "connect":
+        # libpq can fail before receiving a PostgreSQL SQLSTATE. Use its text
+        # only to select a fixed description, and never emit the text itself.
+        message = str(driver_error).casefold()
+        for reason, markers in _connection_error_markers.items():
+            if any(marker in message for marker in markers):
+                return reason, None
+        return "connection_failed", None
+    return "sql_error", None
 
 
 def _token() -> bytes:
@@ -56,13 +96,16 @@ async def authenticate(request: Request, call_next):
 
 
 def check_database() -> None:
-    if len(_token()) < 32 or get_agent_settings().demo_profile_id is None:
+    profile_id = get_agent_settings().demo_profile_id
+    if len(_token()) < 32 or profile_id is None:
         raise RuntimeError("Public demo requires a service token and a fictional profile UUID.")
     settings = get_settings()
     if (settings.postgres_db, settings.postgres_user) != (PUBLIC_DATABASE, PUBLIC_READER):
         raise RuntimeError("Public demo requires the dedicated database and reader role.")
+    stage = "connect"
     try:
         with get_engine().connect() as connection:
+            stage = "reader_grants"
             read_only = connection.scalar(text("""
                 SELECT current_user = 'rolelens_demo_reader' AND current_database() = 'rolelens_demo'
                     AND current_setting('transaction_read_only') = 'on'
@@ -76,11 +119,22 @@ def check_database() -> None:
                     AND row_security_active('public.jobs') AND row_security_active('public.user_profiles')
                 FROM pg_roles WHERE rolname = current_user
             """))
+            stage = "profile_isolation"
             profiles = connection.scalars(text("SELECT id FROM public.user_profiles LIMIT 2")).all()
-            if not read_only or profiles != [get_agent_settings().demo_profile_id]:
-                raise RuntimeError("Public demo database grants or profile isolation are invalid.")
-    except SQLAlchemyError:
+    except SQLAlchemyError as error:
+        reason, sqlstate = _database_error_details(error, stage)
+        logger.error(
+            "Public demo database startup failed: stage=%s reason=%s sqlstate=%s",
+            stage, reason, sqlstate or "-",
+        )
         raise RuntimeError("Public demo could not verify its database permissions.") from None
+
+    if not read_only or profiles != [profile_id]:
+        logger.error(
+            "Public demo database startup failed: stage=%s reason=check_failed",
+            "profile_isolation" if read_only else "reader_grants",
+        )
+        raise RuntimeError("Public demo database grants or profile isolation are invalid.")
 
 
 def _profile_id() -> UUID:
