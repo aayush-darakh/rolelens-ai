@@ -22,7 +22,7 @@ export function PreferenceHistory({ revision, personal = false }: { revision: nu
 
   const result = loaded?.revision === revision ? loaded.result : undefined;
   return (
-    <section id={personal ? "preference-history" : undefined} className="detail-card preference-history" aria-labelledby="history-title">
+    <section id={personal ? "preference-history" : undefined} className="detail-card preference-history settings-group" aria-labelledby="history-title">
       <h2 id="history-title" className="section-title">Preference History</h2>
       {!result ? <p className="muted-copy" role="status">Loading preference history…</p>
         : !result.ok ? <p className="muted-copy" role="alert">{result.error.message}</p>

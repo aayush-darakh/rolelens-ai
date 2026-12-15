@@ -1,4 +1,4 @@
-:where(.material-solid, .detail-card, .feature-card, .status-card) {
+:where(.material-solid, .detail-card, .status-card) {
   background-color: var(--material-solid);
   border: 1px solid var(--color-border);
   box-shadow: var(--elevation-1);

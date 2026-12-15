@@ -15,12 +15,12 @@ function RequiredSkills({ job }: { job: Recommendation }) {
   const evidence = job.explanation;
   return (
       <div className="skill-evidence">
-        <section>
+        <section className="matched-skills">
           <h4>Matched required skills</h4>
           <TagList items={evidence?.matched_required_skills} tone="green"
             empty={evidence?.matched_required_skills ? "No required skills matched." : "Skill evidence unavailable."} />
         </section>
-        <section>
+        <section className="missing-skills">
           <h4>Required skills not listed in your profile</h4>
           <TagList items={evidence?.required_skills_not_listed}
             empty={evidence?.required_skills_not_listed ? "None reported." : "Skill evidence unavailable."} />
@@ -77,26 +77,36 @@ export function RecommendationEvidence({ job, includeRequired = true }: { job: R
   </>;
 }
 
-export function RecommendationCard({ job, onExplain, personal = false }: {
-  job: Recommendation; onExplain?: (job: Recommendation) => void; personal?: boolean;
+export function RecommendationCard({ job, onExplain, personal = false, expanded = false }: {
+  job: Recommendation; onExplain?: (job: Recommendation) => void; personal?: boolean; expanded?: boolean;
 }) {
   const metadata = [job.is_synthetic && "Synthetic", job.location, job.work_mode && displayCategory(job.work_mode),
     job.employment_type && displayCategory(job.employment_type)].filter(Boolean);
   return (
-    <article className="detail-card recommendation-card">
+    <article className={`detail-card recommendation-card${expanded ? " recommendation-detail" : ""}`}>
       <div className="recommendation-heading">
-        <div><h3>{job.title}</h3><p>{job.company}</p></div>
+        <div>
+          {expanded && <p className="core-label">Rank <span className="technical-value">{job.rank}</span></p>}
+          <h3>{job.title}</h3><p>{job.company}</p>
+        </div>
         <span className="ranking-score"><span>Ranking score</span><strong>{job.ranking_score.toFixed(3)}</strong></span>
       </div>
       {metadata.length > 0 && <p className="job-metadata">{metadata.join(" · ")}</p>}
-      {job.explanation?.reasons?.[0] && <p className="job-reason">{job.explanation.reasons[0]}</p>}
-      <RequiredSkills job={job} />
-      {personal && <BookmarkButton key={job.job_id} jobId={job.job_id} title={job.title} />}
-      {personal && <TrackApplicationButton key={job.job_id + "-tracker"} jobId={job.job_id} title={job.title} />}
+      {personal && <div className="recommendation-actions">
+        <BookmarkButton key={job.job_id} jobId={job.job_id} title={job.title} />
+        <TrackApplicationButton key={job.job_id + "-tracker"} jobId={job.job_id} title={job.title} />
+      </div>}
+      {expanded ? <div className="recommendation-evidence">
+        <h4>Match evidence</h4>
+        <RecommendationEvidence job={job} />
+      </div> : <>
+        {job.explanation?.reasons?.[0] && <p className="job-reason">{job.explanation.reasons[0]}</p>}
+        <RequiredSkills job={job} />
+      </>}
       {onExplain ? (
         <button type="button" className="secondary-link assistant-explain" data-explain-action
           aria-label={`Explain ${job.title} at ${job.company}`} onClick={() => onExplain(job)}>Explain this match</button>
-      ) : (
+      ) : !expanded && (
         <details className="evidence-details">
           <summary>View match explanation</summary>
           <RecommendationEvidence job={job} includeRequired={false} />

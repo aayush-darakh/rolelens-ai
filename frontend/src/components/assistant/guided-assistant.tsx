@@ -73,7 +73,7 @@ export function GuidedAssistant({ readOnly = false, personal = false }: { readOn
   }
 
   return (
-    <div className="guided-layout">
+    <div className="guided-layout guided-workspace">
       <aside className="guided-sidebar" aria-label="Assistant controls">
         <section className="detail-card guided-actions" aria-labelledby="guided-actions-title">
           <h2 id="guided-actions-title" className="section-title">Guided actions</h2>
@@ -96,7 +96,7 @@ export function GuidedAssistant({ readOnly = false, personal = false }: { readOn
       <section className="guided-activity" aria-labelledby="guided-activity-title">
         <div className="detail-card guided-composer">
           <h2 id="guided-activity-title" className="section-title">Search for jobs</h2>
-          <form noValidate onSubmit={search} className="search-form">
+          <form noValidate onSubmit={search} className="search-form guided-search-form">
             <label htmlFor="guided-query">Job-search query</label>
             <textarea id="guided-query" ref={input} rows={2} value={query} required aria-invalid={Boolean(issue)}
               aria-describedby={issue ? "guided-query-error" : "guided-search-constraints"}

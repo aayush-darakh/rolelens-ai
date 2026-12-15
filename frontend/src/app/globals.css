@@ -69,7 +69,7 @@ body {
 
 .brand-ai { color: var(--accent); }
 
-.brand-icon, .hero-mark {
+.brand-icon {
   display: grid;
   flex: none;
   place-items: center;
@@ -115,96 +115,6 @@ body {
 .appearance-selector select { padding-inline: var(--space-8); }
 
 
-.hero {
-  isolation: isolate;
-  position: relative;
-  display: grid;
-  align-items: center;
-  min-height: 19.75rem;
-  border: 1px solid var(--color-info-border);
-  border-radius: var(--radius-panel);
-  background: linear-gradient(105deg, var(--color-elevated) 12%, var(--surface) 53%, var(--color-info-surface));
-}
-
-.hero-content {
-  z-index: 1;
-  padding: clamp(1.75rem, 4vw, 3.5rem);
-}
-
-.hero h1 {
-  max-width: 10.5em;
-  color: var(--ink);
-  font-size: var(--type-display);
-  font-weight: var(--weight-heading);
-  letter-spacing: -.062em;
-  line-height: 1.06;
-  text-wrap: balance;
-}
-
-.hero .primary-link { margin-block-start: var(--space-20); }
-
-.hero p {
-  max-width: 25rem;
-  margin-top: 1rem;
-  color: var(--muted);
-  line-height: 1.65;
-  text-wrap: pretty;
-}
-
-.hero-art {
-  position: absolute;
-  inset: 0 0 0 53%;
-  pointer-events: none;
-  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 23%, transparent) 1px, transparent 1.2px) 50% 50% / 17px 17px;
-  mask-image: linear-gradient(to right, transparent, #000 24%);
-}
-
-.orbit, .orbit-axis, .hero-mark {
-  position: absolute;
-  top: 50%;
-  left: 55%;
-  translate: -50% -50%;
-}
-
-.orbit {
-  aspect-ratio: 1;
-  border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
-  border-radius: 50%;
-}
-
-.orbit-outer { width: 22rem; }
-.orbit-middle { width: 16.5rem; background: color-mix(in srgb, var(--color-elevated) 24%, transparent); }
-.orbit-inner { width: 11.25rem; background: color-mix(in srgb, var(--color-elevated) 56%, transparent); border-color: color-mix(in srgb, var(--accent) 33%, transparent); }
-.orbit-axis { width: 23rem; height: 6.875rem; border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent); border-radius: 50%; rotate: -32deg; }
-
-.orbit-point {
-  position: absolute;
-  width: .6875rem;
-  height: .6875rem;
-  border: 2px solid var(--color-elevated);
-  border-radius: var(--radius-circle);
-  background: var(--accent);
-  box-shadow: 0 0 0 4px var(--color-selected);
-}
-
-.orbit-point-one { top: 23%; left: 68%; }
-.orbit-point-two { top: 74%; left: 31%; background: var(--color-selected-border); }
-.orbit-point-three { top: 71%; left: 80%; width: .5rem; height: .5rem; }
-
-.hero-mark {
-  width: 6rem;
-  height: 6rem;
-  border: 1px solid #3867ea;
-  border-radius: 1.875rem;
-  font-size: 3rem;
-  box-shadow: 0 12px 30px #2754ce35, inset 0 0 0 5px #ffffff13;
-}
-
-.dashboard-grid {
-  grid-template-columns: minmax(0, 2.15fr) minmax(16.75rem, 1fr);
-  gap: 1.375rem;
-  margin-top: 2rem;
-}
 
 .section-title {
   margin-bottom: .875rem;
@@ -214,43 +124,6 @@ body {
   line-height: var(--leading-heading);
 }
 
-.feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .875rem; }
-
-.feature-card, .status-card {
-  border-radius: var(--radius-section);
-}
-
-.feature-card { padding: 1.125rem; }
-
-.feature-icon {
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: .625rem;
-  background: var(--color-selected);
-  color: var(--color-selected-text);
-}
-
-.feature-card h3 {
-  margin-top: .8125rem;
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: -.015em;
-}
-
-.empty-state { margin-top: .375rem; color: var(--muted); line-height: 1.5; }
-
-.coming-soon {
-  padding: .1875rem .5rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--color-canvas);
-  color: var(--muted);
-  font-size: .75rem;
-  font-weight: 550;
-  white-space: nowrap;
-}
 
 .status-row {
   display: flex;
@@ -312,22 +185,7 @@ body {
   rotate: 35deg;
 }
 
-@media (max-width: 72rem) {
-  .dashboard-grid { grid-template-columns: minmax(0, 1fr); }
-  .hero-art { inset-inline-start: 56%; }
-}
 
-@media (max-width: 39rem) {
-  :root { --gutter: var(--space-16); }
-  .hero { min-height: 0; }
-  .hero-content { padding: 1.5rem; }
-  .hero h1 { max-width: 8.5em; text-wrap: unset; }
-  .hero-art { inset-inline-start: 62%; opacity: .42; }
-  .hero-mark, .orbit-point { display: none; }
-  .hero p { max-width: 21rem; }
-  .dashboard-grid { gap: 1.5rem; margin-top: 1.5rem; }
-  .feature-grid { grid-template-columns: minmax(0, 1fr); }
-}
 .auth-actions {
   display: flex;
   align-items: center;

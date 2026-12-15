@@ -10,7 +10,7 @@ import type { ProfileSave } from "@/types/profile";
 
 export function ProfileHeading({ children }: { children?: ReactNode }) {
   return (
-    <div className="page-heading">
+    <div className="page-heading settings-heading">
       <div><h1>Candidate Profile</h1><p>Manage the skills and preferences used in your recommendations.</p></div>
       {children}
     </div>

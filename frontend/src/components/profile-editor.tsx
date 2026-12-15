@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { Icon } from "@/components/icon";
 import { displayCategory } from "@/lib/display";
 import { diffProfile, employmentTypes, hardConstraintIssues, profileFields, toProfileDraft, validateProfileList, workModes } from "@/lib/profile-edit";
 import { requestProfile } from "@/lib/profile-request";
@@ -153,15 +154,15 @@ export function ProfileEditor({ profile, onCancel, onSaved, personal = false, on
     <form className="profile-editor" aria-label="Edit candidate profile" onSubmit={(event) => void save(event)}>
       <fieldset disabled={saving} className="profile-editor-fields">
         <legend className="sr-only">Profile preferences</legend>
-        <section className="detail-card" aria-labelledby="edit-background-title">
-          <h2 id="edit-background-title" className="section-title">Roles and skills</h2>
+        <section className="detail-card settings-group editor-group" aria-labelledby="edit-background-title">
+          <h2 id="edit-background-title" className="section-title settings-title"><Icon name="person" />Roles and skills</h2>
           <div className="profile-field-grid">
             <EditableList {...props("candidate_skills")} name="skill" placeholder="e.g. Docker" />
             <EditableList {...props("preferred_roles")} name="role" placeholder="e.g. Data Engineer" />
           </div>
         </section>
-        <section className="detail-card" aria-labelledby="edit-soft-title">
-          <h2 id="edit-soft-title" className="section-title">Soft preferences</h2>
+        <section className="detail-card settings-group editor-group" aria-labelledby="edit-soft-title">
+          <h2 id="edit-soft-title" className="section-title settings-title"><Icon name="briefcase" />Soft preferences</h2>
           <p className="muted-copy">Your preferences can be saved without excluding listings.</p>
           <div className="profile-field-grid">
             <EditableList {...props("location_preferences")} name="preferred location" placeholder="e.g. Bengaluru, India" />
@@ -169,8 +170,8 @@ export function ProfileEditor({ profile, onCancel, onSaved, personal = false, on
             <PreferenceOptions {...props("constraints.employment_types")} options={employmentTypes} empty="Leave all unchecked for no preference." />
           </div>
         </section>
-        {!onboarding && <section className="detail-card" aria-labelledby="edit-hard-title">
-          <h2 id="edit-hard-title" className="section-title">Hard constraints</h2>
+        {!onboarding && <section className="detail-card settings-group editor-group eligibility-group" aria-labelledby="edit-hard-title">
+          <h2 id="edit-hard-title" className="section-title settings-title"><Icon name="tracker" />Mandatory requirements</h2>
           <p className="muted-copy">Jobs must meet these requirements. When Remote and another mode are allowed, the location restriction applies to non-remote jobs.</p>
           <div className="profile-field-grid">
             <PreferenceOptions {...props("constraints.hard_constraints.work_modes")} options={workModes} empty="Leave all unchecked to allow any work mode." />
@@ -179,7 +180,7 @@ export function ProfileEditor({ profile, onCancel, onSaved, personal = false, on
           </div>
         </section>}
         {error && <div className="content-state content-state-error" role="alert">{error}</div>}
-        <div className="profile-actions profile-editor-actions">
+        <div className="profile-actions profile-editor-actions editor-action-bar">
           {onboarding ? <button className="refresh-button" type="button" onClick={() => void persist({})}>Skip for now</button>
             : <button className="refresh-button" type="button" onClick={onCancel}>Cancel</button>}
           <button className="primary-link profile-primary" type="submit">

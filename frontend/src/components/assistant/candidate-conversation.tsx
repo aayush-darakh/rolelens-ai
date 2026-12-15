@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { ConversationTurns, type Turn } from "@/components/assistant/conversation";
 import type { Recommendation } from "@/types/career";
 
@@ -29,6 +29,8 @@ export function CandidateConversation() {
   const [title, setTitle] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [historyExpanded, setHistoryExpanded] = useState(false);
+  const historyId = useId();
   const running = useRef(false);
 
   useEffect(() => {
@@ -111,28 +113,35 @@ export function CandidateConversation() {
     });
   }
 
-  return <div className="guided-layout candidate-conversations">
-    <aside className="detail-card guided-actions" aria-labelledby="saved-conversations">
-      <h2 id="saved-conversations" className="section-title">Conversations</h2>
-      <button className="button-tertiary guided-action" type="button" onClick={startNew} disabled={busy}>New conversation</button>
-      {listLoading ? <p className="muted-copy" role="status">Loading conversations…</p>
-        : !list.conversations.length && <p className="muted-copy">No saved conversations yet.</p>}
-      <ul className="conversation-list">
-        {list.conversations.map((conversation) =>
-          <li key={conversation.id}>
-            <button type="button" className="button-tertiary guided-action" aria-pressed={selected?.id === conversation.id}
-              disabled={busy} onClick={() => open(conversation)}>{conversation.title}</button>
-          </li>)}
-      </ul>
-      {list.next_cursor && <button className="secondary-link" type="button" disabled={busy}
-        onClick={() => void perform(async () => {
-          const page = await requestAssistant<ConversationPage>("list", { before: list.next_cursor });
-          setList({ conversations: [...list.conversations, ...page.conversations], next_cursor: page.next_cursor });
-        })}>Load more conversations</button>}
+  return <div id="ai-conversation" className="candidate-conversations conversation-workspace">
+    <aside className="detail-card conversation-history" aria-labelledby="saved-conversations" data-expanded={historyExpanded}>
+      <div className="history-toolbar">
+        <h2 id="saved-conversations" className="section-title">Conversations</h2>
+        <button className="secondary-link conversation-history-toggle" type="button" aria-controls={historyId}
+          aria-expanded={historyExpanded} onClick={() => setHistoryExpanded((expanded) => !expanded)}>History</button>
+        <button className="button-tertiary" type="button" onClick={startNew} disabled={busy}>New conversation</button>
+      </div>
+      <div id={historyId} className="conversation-history-content">
+        {listLoading ? <p className="muted-copy" role="status">Loading conversations…</p>
+          : !list.conversations.length && <p className="muted-copy">No saved conversations yet.</p>}
+        <ul className="conversation-list">
+          {list.conversations.map((conversation) =>
+            <li key={conversation.id}>
+              <button type="button" className="button-tertiary guided-action" aria-pressed={selected?.id === conversation.id}
+                disabled={busy} onClick={() => open(conversation)}>{conversation.title}</button>
+            </li>)}
+        </ul>
+        {list.next_cursor && <button className="secondary-link" type="button" disabled={busy}
+          onClick={() => void perform(async () => {
+            const page = await requestAssistant<ConversationPage>("list", { before: list.next_cursor });
+            setList({ conversations: [...list.conversations, ...page.conversations], next_cursor: page.next_cursor });
+          })}>Load more conversations</button>}
+      </div>
     </aside>
 
-    <section className="detail-card guided-composer" aria-labelledby="candidate-conversation-title">
+    <section className="detail-card guided-composer conversation-panel" aria-labelledby="candidate-conversation-title">
       <h2 id="candidate-conversation-title" className="section-title">AI Conversation Mode</h2>
+      <p className="conversation-disclosure muted-copy">AI Conversation Mode may send relevant messages and profile context to Groq. Guided Mode uses database search and ranking.</p>
       {selected && <div className="guided-composer-footer">
         <p>{selected.title}</p>
         <div className="profile-actions">
@@ -154,7 +163,7 @@ export function CandidateConversation() {
           setHistory({ messages: [...page.messages, ...history.messages], next_offset: page.next_offset });
         })}>Load earlier messages</button>}
       <ConversationTurns turns={history.messages} personal explain={(job) => send(`Explain why job ${job.job_id} matches my profile.`)} />
-      <form className="search-form" onSubmit={(event) => { event.preventDefault(); send(message.trim()); }}>
+      <form className="search-form material-frosted conversation-composer" onSubmit={(event) => { event.preventDefault(); send(message.trim()); }}>
         <label htmlFor="candidate-assistant-message">Message</label>
         <textarea id="candidate-assistant-message" rows={2} value={message} maxLength={500} required
           onChange={(event) => setMessage(event.target.value)} placeholder="Find remote Python internships" />

@@ -1,11 +1,11 @@
+import Link from "next/link";
 import { Suspense } from "react";
-import { DashboardCard } from "@/components/dashboard-card";
 import { DashboardShell } from "@/components/dashboard-shell";
 import { Icon } from "@/components/icon";
+import { OrbitArtwork } from "@/components/orbit-artwork";
 import { SystemStatus } from "@/components/system-status";
-import { workspaceAreas } from "@/lib/workspace";
 import { checkBackendHealth } from "@/lib/health";
-import { publicDemo } from "@/lib/demo-access";
+import { workspaceAreas } from "@/lib/workspace";
 
 export const dynamic = "force-dynamic";
 
@@ -16,42 +16,42 @@ async function LiveSystemStatus() {
 export default function Overview() {
   return (
     <DashboardShell page="/" title="Overview">
-          <section aria-labelledby="overview-title" className="hero overflow-hidden">
-            <div className="hero-content relative">
-              <h1 id="overview-title">Intelligent Career Discovery</h1>
-              <p>{publicDemo() ? "Search synthetic job listings and see why they match a fictional candidate profile."
-                : "Find relevant roles, shape your candidate profile, and understand what makes a job a good match."}</p>
-              <a className="primary-link" href="#workspace">
-                <Icon name="overview" />
-                Explore workspace
-              </a>
-            </div>
-            <div className="hero-art" aria-hidden="true">
-              <div className="orbit orbit-outer" />
-              <div className="orbit orbit-middle" />
-              <div className="orbit orbit-inner" />
-              <div className="orbit-axis" />
-              <div className="orbit-point orbit-point-one" />
-              <div className="orbit-point orbit-point-two" />
-              <div className="orbit-point orbit-point-three" />
-              <div className="hero-mark"><span className="lens-mark" /></div>
-            </div>
-          </section>
-
-          <div className="dashboard-grid grid items-start">
-            <section id="workspace" aria-labelledby="workspace-title">
-              <h2 id="workspace-title" className="section-title">Workspace areas</h2>
-              <div className="feature-grid grid">
-                {workspaceAreas.map((area) => <DashboardCard key={area.name} {...area} />)}
-              </div>
-            </section>
-            <Suspense fallback={<section aria-labelledby="system-title">
-              <h2 id="system-title" className="section-title">System status</h2>
-              <p className="content-state" role="status">Checking FastAPI and PostgreSQL health…</p>
-            </section>}>
-              <LiveSystemStatus />
-            </Suspense>
+      <section className="career-intro detail-card" aria-labelledby="overview-title">
+        <div className="career-intro-copy">
+          <p className="core-label">RoleLens AI · Career discovery</p>
+          <h1 id="overview-title">Find your next direction.</h1>
+          <p className="intro-lead">Explore roles through the lens of your skills. See what shaped each recommendation and where your experience fits.</p>
+          <div className="profile-actions intro-actions">
+            <Link className="primary-link" href="/recommendations" prefetch={false}><Icon name="briefcase" />Explore jobs</Link>
+            <Link className="secondary-link" href="/assistant" prefetch={false}>Career Assistant</Link>
           </div>
+          <p className="intro-demo"><strong>Synthetic demo</strong> · Explore a fictional candidate profile and sample listings.</p>
+        </div>
+        <OrbitArtwork />
+      </section>
+
+      <div className="overview-sections">
+        <section id="workspace" aria-labelledby="workspace-title">
+          <h2 id="workspace-title" className="section-title">Explore the workspace</h2>
+          <ul className="detail-card workspace-directory">
+            {workspaceAreas.map(({ name, href, icon, description }) => (
+              <li key={href}>
+                <Link href={href} prefetch={false}>
+                  <span className="directory-icon"><Icon name={icon} /></span>
+                  <span><strong>{name}</strong><span className="directory-description">{description}</span></span>
+                  <span className="directory-arrow" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <Suspense fallback={<section aria-labelledby="system-title">
+          <h2 id="system-title" className="section-title">System status</h2>
+          <p className="content-state" role="status">Checking FastAPI and PostgreSQL health…</p>
+        </section>}>
+          <LiveSystemStatus />
+        </Suspense>
+      </div>
     </DashboardShell>
   );
 }

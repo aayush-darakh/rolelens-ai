@@ -17,7 +17,7 @@ const databaseStatus = {
 
 export function SystemStatus({ health }: { health: DashboardHealth }) {
   return (
-    <section aria-labelledby="system-title">
+    <section className="workspace-system" aria-labelledby="system-title">
       <h2 id="system-title" className="section-title">System status</h2>
       <div className="status-card">
         <dl aria-live="polite">

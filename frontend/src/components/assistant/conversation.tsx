@@ -11,10 +11,14 @@ export function ConversationTurns({ turns, explain, personal = false }: {
   turns: Turn[]; explain: (job: Recommendation) => void; personal?: boolean;
 }) {
   return <ol className="conversation-turns" aria-live="polite">
-    {turns.map((turn, index) => <li key={index}>
-      <strong>{turn.role === "user" ? "You" : "RoleLens"}</strong>
-      <p>{turn.content}</p>
-      {turn.jobs?.map((job) => <RecommendationCard key={job.job_id} job={job} personal={personal} onExplain={() => explain(job)} />)}
+    {turns.map((turn, index) => <li key={index} data-speaker={turn.role}>
+      <div className="message-bubble">
+        <strong>{turn.role === "user" ? "You" : "RoleLens"}</strong>
+        <p>{turn.content}</p>
+      </div>
+      {!!turn.jobs?.length && <div className="message-jobs">
+        {turn.jobs.map((job) => <RecommendationCard key={job.job_id} job={job} personal={personal} onExplain={() => explain(job)} />)}
+      </div>}
     </li>)}
   </ol>;
 }
@@ -78,23 +82,26 @@ export function Conversation({ readOnly }: { readOnly: boolean }) {
     setMessage("");
   }
 
-  return <section className="detail-card guided-composer" aria-labelledby="conversation-mode-title">
+  return <section id="ai-conversation" className="detail-card guided-composer conversation-panel" aria-labelledby="conversation-mode-title">
     <h2 id="conversation-mode-title">AI Conversation Mode</h2>
-    {readOnly && <p className="muted-copy">Search synthetic jobs, view the fictional profile or explain a recommendation. Messages are processed by Groq and are kept on this page only.</p>}
+    <p className="conversation-disclosure muted-copy">{readOnly
+      ? "Search synthetic jobs, view the fictional profile or explain a recommendation. Messages are processed by Groq and are kept on this page only."
+      : "AI Conversation Mode sends your message and relevant context to Groq. Guided Mode uses database search and ranking."}</p>
     <ConversationTurns turns={turns} explain={(job) => void send(`Explain why job ${job.job_id} matches the profile.`)} />
-    <form className="search-form" onSubmit={submit}>
+    <form className="search-form material-frosted conversation-composer" onSubmit={submit}>
       <label htmlFor="conversation-message">Message</label>
       <textarea id="conversation-message" rows={2} value={message} maxLength={readOnly ? 500 : 2000} required
         onChange={(event) => setMessage(event.target.value)} placeholder="Find Python backend internships" />
       {error && <p className="field-error" role="alert">{error}</p>}
       <div className="guided-composer-footer">
         <button className="primary-link search-submit" type="submit" disabled={busy}>{busy ? "Working…" : "Send"}</button>
-        <button className="secondary-link" type="button" disabled={busy} onClick={() => {
+        <button className="button-tertiary" type="button" disabled={busy} onClick={() => {
           thread.current = null;
           if (!readOnly) sessionStorage.removeItem(storageKey);
           setTurns([]);
           setError("");
         }}>New conversation</button>
+        {busy && <p role="status">Waiting for a reply…</p>}
       </div>
     </form>
   </section>;

@@ -10,11 +10,13 @@ export default async function OnboardingPage() {
   if (result.ok && result.data.onboarded) redirect("/account");
   return (
     <DashboardShell page="/account/onboarding" title="Profile setup">
-      <div className="page-heading">
-        <div><h1>Set up your candidate profile</h1><p>Add any skills or job preferences you already know. You can update them later.</p></div>
+      <div className="onboarding-workspace">
+        <div className="page-heading onboarding-heading">
+          <div><h1>Set up your candidate profile</h1><p>Add any skills or job preferences you already know. You can update them later.</p></div>
+        </div>
+        {result.ok ? <CandidateOnboarding profile={result.data.profile} />
+          : <p className="content-state content-state-error" role="alert">{result.error.message}</p>}
       </div>
-      {result.ok ? <CandidateOnboarding profile={result.data.profile} />
-        : <p className="content-state content-state-error" role="alert">{result.error.message}</p>}
     </DashboardShell>
   );
 }

@@ -26,8 +26,10 @@ export function GuidedTurnView({ turn, explain, personal = false }: {
         </>}
         {reply.kind === "profile" && <>
           <p className="guided-summary" role="status">Here is your saved candidate profile.</p>
-          <ProfileOverview profile={reply.profile} />
-          <Link className="secondary-link guided-profile-link" href="/profile?edit=1" prefetch={false}>Edit Candidate Profile</Link>
+          <ProfileOverview profile={reply.profile} headingLevel={3} />
+          <Link className="secondary-link guided-profile-link" href={personal ? "/account/profile" : "/profile?edit=1"} prefetch={false}>
+            {personal ? "View Candidate Profile" : "Edit Candidate Profile"}
+          </Link>
         </>}
         {reply.kind === "explanation" && (
           <section className="detail-card guided-evidence">

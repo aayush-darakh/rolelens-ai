@@ -10,6 +10,7 @@ const paths = {
   tracker: "M8 5H5v15h14V5h-3m-8-2h8v4H8zM9 13l2 2 4-4",
   more: "M5 12h.01M12 12h.01M19 12h.01",
   sidebar: "M3 5h18v14H3zM9 5v14m-3-9h.01m0 4h.01",
+  search: "M16 16l4 4M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z",
 } as const;
 
 export type IconName = keyof typeof paths;

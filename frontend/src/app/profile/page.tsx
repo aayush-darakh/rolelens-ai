@@ -24,7 +24,7 @@ async function ProfileSnapshot({ searchParams }: { searchParams: PageProps<"/pro
   </>;
 
   if (guestProfileReadOnly()) return <>
-    <div className="page-heading"><div><h1>Candidate Profile</h1><p>Fictional profile used to rank recommendations.</p></div></div>
+    <div className="page-heading settings-heading"><div><h1>Candidate Profile</h1><p>Fictional profile used to rank recommendations.</p></div></div>
     <ProfileOverview profile={result.data} />
   </>;
   return <ProfileWorkspace initialProfile={result.data} initiallyEditing={(await searchParams).edit === "1"} />;
