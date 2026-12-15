@@ -50,7 +50,7 @@ export function RecommendationEvidence({ job, includeRequired = true }: { job: R
             {role ? <>
               <p>{role.preferred_role ?? "No preferred-role match was reported."}</p>
               {!!role.matched_title_terms?.length && <p className="muted-copy">Matched title terms {role.matched_title_terms.join(", ")}</p>}
-              {role.score !== undefined && <p className="muted-copy">Role alignment score {role.score.toFixed(3)}</p>}
+              {role.score !== undefined && <p className="muted-copy">Role alignment score <span className="technical-value">{role.score.toFixed(3)}</span></p>}
             </> : <p className="muted-copy">Role evidence unavailable.</p>}
           </section>
           <section>

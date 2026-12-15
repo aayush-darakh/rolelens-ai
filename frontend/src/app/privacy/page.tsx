@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AppearanceSelector } from "@/components/appearance-selector";
 
 export default function PrivacyNoticePage() {
   return <main className="auth-page">
@@ -11,5 +12,6 @@ export default function PrivacyNoticePage() {
     <p>Account deletion removes your personal records from the active database. Shared jobs remain available.
       Required audit events are retained with your account references removed. Copies may remain in backups until the backups expire.</p>
     <div className="auth-actions"><Link href="/account/privacy">Manage account privacy</Link><Link href="/">Return to RoleLens</Link></div>
+    <AppearanceSelector />
   </main>;
 }

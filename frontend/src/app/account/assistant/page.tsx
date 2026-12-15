@@ -10,7 +10,7 @@ export default async function CandidateAssistantPage() {
   return (
     <DashboardShell page="/account/assistant" title="Career Assistant">
       <div className="page-heading">
-        <div><h1>Career Assistant</h1><p>Find matching jobs, ask follow-up questions, and manage your preferences.</p></div>
+        <div><h1 className="editorial-heading">Career Assistant</h1><p>Find matching jobs, ask follow-up questions, and manage your preferences.</p></div>
         {result.ok && <a className="secondary-link" href="#candidate-guided">Go to Guided Mode</a>}
       </div>
       {result.ok ? <>

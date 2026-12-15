@@ -48,7 +48,7 @@ function WorkspaceNavigation({ active }: { active: WorkspacePage }) {
 
 export function Sidebar({ active }: { active: WorkspacePage }) {
   return (
-    <aside className="sidebar">
+    <aside className="sidebar material-frosted">
       <div className="brand-row">
         <Link className="brand" href={active === "/admin" ? "/admin" : active.startsWith("/account") ? "/account" : "/"} prefetch={false}>
           <span className="brand-icon" aria-hidden="true"><span className="lens-mark" /></span>

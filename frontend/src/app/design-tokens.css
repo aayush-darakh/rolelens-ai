@@ -1,0 +1,140 @@
+:root {
+  color-scheme: light dark;
+
+  /* Porcelain / Midnight Titanium. System follows the browser's used color scheme. */
+  --color-canvas: light-dark(#eef1f5, #0d1118);
+  --color-surface: light-dark(#fafbfd, #171d26);
+  --color-elevated: light-dark(#fff, #222a35);
+  --color-text: light-dark(#18212f, #f1f5fa);
+  --color-text-secondary: light-dark(#596579, #a7b3c4);
+  --color-text-muted: light-dark(#606c7f, #8e9db1);
+  --color-border: light-dark(#dce2e9, #303a47);
+  --color-control-border: light-dark(#7c899c, #6b7d93);
+
+  --color-accent: light-dark(#2468d8, #83b4ff);
+  --color-on-accent: light-dark(#fff, #0d1118);
+  --color-accent-hover: light-dark(#1d56b7, #a0c6ff);
+  --color-accent-pressed: light-dark(#174795, #73a6f1);
+  --color-link: light-dark(#174fae, #9bc3ff);
+  --color-hover: light-dark(#e9eef7, #263141);
+  --color-pressed: light-dark(#dce5f4, #333f51);
+  --color-selected: light-dark(#e3ebfc, #243753);
+  --color-selected-hover: light-dark(#d8e5fc, #2b4262);
+  --color-selected-text: light-dark(#194a9c, #b7d3ff);
+  --color-selected-border: light-dark(#526eaa, #81a3d5);
+  --color-focus: light-dark(#174fae, #a7ccff);
+  --color-disabled-text: light-dark(#606c7f, #8e9db1);
+  --color-disabled-surface: light-dark(#e9edf3, #252d38);
+
+  --color-success: light-dark(#187a59, #69d2aa);
+  --color-success-surface: light-dark(#eaf8f1, #1a322c);
+  --color-success-border: light-dark(#bbddce, #365b50);
+  --color-warning: light-dark(#7d4c12, #f7c77e);
+  --color-warning-surface: light-dark(#fff1df, #382c1d);
+  --color-danger: light-dark(#a13c2a, #ffb4a5);
+  --color-danger-surface: light-dark(#fff0eb, #3f2526);
+  --color-danger-border: light-dark(#ecc9c0, #704544);
+  --color-info: light-dark(#234e94, #b3d0ff);
+  --color-info-surface: light-dark(#edf3ff, #202f46);
+  --color-info-border: light-dark(#cddcf4, #394e6a);
+
+  --color-field: var(--color-elevated);
+  --color-placeholder: var(--color-text-muted);
+  --color-loading: light-dark(#e8edf4, #252e3a);
+  --color-skeleton-highlight: light-dark(#f6f8fb, #303b49);
+  --color-overlay: light-dark(#15213573, #03060bb3);
+  --color-chart-track: light-dark(#e4eaf4, #2b3648);
+  --color-chart-keyword: light-dark(#4b6fc2, #8bb1ff);
+  --color-chart-semantic: light-dark(#227c8c, #60c3c5);
+  --color-chart-hybrid: light-dark(#4f54ca, #b3a4ff);
+
+  --material-solid: var(--color-surface);
+  --material-frosted-opaque: var(--color-elevated);
+  --material-clear-opaque: var(--color-elevated);
+  --material-frosted: color-mix(in srgb, var(--material-frosted-opaque) 94%, transparent);
+  --material-clear: color-mix(in srgb, var(--material-clear-opaque) 88%, transparent);
+  --material-highlight: light-dark(#fffc, #ffffff10);
+  --blur-control: 12px;
+  --blur-navigation: 18px;
+  --blur-dialog: 24px;
+  --saturation-glass: 1.15;
+
+  --elevation-1: 0 1px 3px light-dark(#18212f0d, #0004);
+  --elevation-2: 0 4px 12px light-dark(#18212f18, #0006);
+  --elevation-3: 0 8px 24px light-dark(#18212f20, #0008);
+
+  --space-4: .25rem;
+  --space-8: .5rem;
+  --space-12: .75rem;
+  --space-16: 1rem;
+  --space-20: 1.25rem;
+  --space-24: 1.5rem;
+  --space-32: 2rem;
+  --space-40: 2.5rem;
+  --space-48: 3rem;
+  --space-64: 4rem;
+
+  --radius-panel: 1.75rem;
+  --radius-section: 1.25rem;
+  --radius-job: 1.125rem;
+  --radius-dialog: 1.75rem;
+  --radius-menu: .75rem;
+  --radius-control: .75rem;
+  --radius-capsule: 999px;
+  --radius-circle: 50%;
+
+  --type-caption: .8125rem;
+  --type-label: .875rem;
+  --type-body: 1rem;
+  --type-title: 1.25rem;
+  --type-heading: clamp(2rem, 4.25vw, 3.125rem);
+  --type-display: clamp(2.375rem, 4.1vw, 4rem);
+  --type-editorial: clamp(2.125rem, 4vw, 3.25rem);
+  --leading-tight: 1.12;
+  --leading-heading: 1.35;
+  --leading-body: 1.5;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 650;
+  --weight-bold: 700;
+  --weight-heading: 750;
+
+  --duration-press: 120ms;
+  --duration-hover: 150ms;
+  --duration-navigation: 300ms;
+  --duration-page: 240ms;
+  --duration-sidebar: 300ms;
+  --duration-popover: 210ms;
+  --duration-sheet: 350ms;
+  --duration-appearance: 240ms;
+  --duration-message: 220ms;
+  --ease-standard: cubic-bezier(.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(.16, 1, .3, 1);
+  --ease-exit: cubic-bezier(.4, 0, 1, 1);
+
+  /* Compatibility aliases for the existing frontend. */
+  --background: var(--color-canvas);
+  --surface: var(--material-solid);
+  --ink: var(--color-text);
+  --muted: var(--color-text-secondary);
+  --line: var(--color-border);
+  --accent: var(--color-accent);
+  --accent-deep: var(--color-link);
+}
+
+:root[data-appearance="light"] { color-scheme: light; }
+:root[data-appearance="dark"] { color-scheme: dark; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-press: 0ms;
+    --duration-hover: 0ms;
+    --duration-navigation: 0ms;
+    --duration-page: 0ms;
+    --duration-sidebar: 0ms;
+    --duration-popover: 0ms;
+    --duration-sheet: 0ms;
+    --duration-appearance: 0ms;
+    --duration-message: 0ms;
+  }
+}

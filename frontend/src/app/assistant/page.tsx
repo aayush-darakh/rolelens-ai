@@ -14,7 +14,7 @@ export default async function CareerAssistantPage() {
   return (
     <DashboardShell page="/assistant" title="Career Assistant">
       <div className="page-heading">
-        <div><h1>Career Assistant</h1><p>Find matching jobs, explore the evidence behind each result, and use your saved profile.</p></div>
+        <div><h1 className="editorial-heading">Career Assistant</h1><p>Find matching jobs, explore the evidence behind each result, and use your saved profile.</p></div>
       </div>
       {local ? <>
         <Conversation readOnly={readOnly} />
