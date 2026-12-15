@@ -2,19 +2,19 @@
 
 ## One-line description
 
-RoleLens AI is a local career recommendation platform that combines keyword and semantic search with saved eligibility rules and explainable ranking.
+RoleLens AI is a deployed career recommendation and application-tracking demo with hybrid search, explainable ranking, and private candidate workspaces.
 
 ## Recruiter summary
 
-RoleLens AI helps a fictional candidate explore a synthetic job catalog by combining full-text search and local semantic embeddings. A saved profile supplies skills, role preferences, and mandatory requirements. Search filters ineligible jobs before ranking and explains why each recommendation appeared. The dashboard supports profile editing, change history, deterministic guided actions, and an evaluation view. On 24 covered synthetic queries, hybrid retrieval achieved mean nDCG@5 of 0.852, compared with 0.808 for keyword search. Four additional queries exposed catalog gaps. The Dockerized project runs locally, and its provisional relevance judgments require independent review. Live LLM conversations are disabled.
+RoleLens AI helps candidates explore a synthetic job catalog and organize their search. It filters ineligible jobs before ranking and explains each recommendation using profile and skill evidence. Google sign-in opens private profiles, bookmarks, tracked applications, and assistant conversations. Guests can try search with a fictional profile. On 24 covered synthetic queries, hybrid retrieval achieved mean nDCG@5 of 0.852 compared with 0.808 for keyword search. Four additional queries exposed catalog gaps. [Live demo](https://rolelens-ai.vercel.app/)
 
 ## Technical overview
 
-Next.js validates local browser requests and attaches the configured fictional profile identity before calling FastAPI. PostgreSQL stores job records, profile preferences, change history, and pgvector embeddings. The lexical channel uses `ts_rank` on weighted full-text matches. The semantic channel computes exact cosine distance on 384-dimensional vectors generated using a pinned CPU MiniLM model. Both channels apply mandatory predicates before taking up to 40 candidates each. Reciprocal Rank Fusion combines their rank positions, then a deterministic reranker adds required-skill coverage, preferred-skill coverage, and role overlap. API responses include the visible scoring components and eligibility evidence.
+Next.js forwards server-validated requests to FastAPI. Guest traffic uses the fictional profile. Authenticated requests resolve a revocable session and set transaction-local ownership for PostgreSQL row-level security. Weighted full-text search and cosine similarity over 384-dimensional MiniLM embeddings share eligibility filters. Reciprocal Rank Fusion combines their rankings, then a deterministic reranker adds required-skill, preferred-skill, and role-match evidence.
 
-Profile writes and change events commit together. Guided Mode calls the existing search and profile routes and explains returned evidence. A separate LangGraph path validates tool calls, scopes conversations to a profile and conversation pair, and persists checkpoints in PostgreSQL. Mocked provider responses verified tool and checkpoint behavior. The local app runs without live provider calls.
+Profile writes and change events commit together. Guided Mode uses deterministic search and profile operations. The Groq-backed LangGraph assistant validates tool calls and persists private candidate conversations in PostgreSQL. Separate database roles scope guest, candidate, checkpoint, and administrator access.
 
-An offline benchmark compares the three retrieval methods using 28 queries and 316 provisional judgments. Quality aggregates cover the 24 queries with known relevant jobs. The stored report also records failures, four coverage gaps, and nine constraint cases with zero observed violations. FastAPI serves this artifact to Insights. Release QA separately measured a warmed median of 80.70 ms for personalized HTTP requests to the local Docker stack. These measurements describe a small synthetic corpus. Docker Compose preserves the database and model cache, and the local demo requires access controls, least-privilege credentials, and advisory remediation before public deployment.
+An offline benchmark compares the three retrieval methods using 28 queries and 316 provisional judgments. The stored report records ranking failures, four coverage gaps, and nine constraint cases with zero observed violations. Insights displays the same artifact. [Evaluation methodology](EVALUATION.md) · [V2 release verification](DEPLOYMENT.md#local-verification)
 
 ## GitHub metadata draft
 
@@ -31,6 +31,4 @@ An offline benchmark compares the three retrieval methods using 28 queries and 3
 
 ## Limitations and roadmap
 
-The catalog and active demo identity are fictional. Labels are provisional, and the small corpus cannot establish hiring success or production capacity. Live chat provider access is deferred. The running app has a local-only trust model, and image advisories remain open.
-
-Priorities are user authentication and per-profile authorization, least-privilege database access, and remediation of applicable image advisories. Follow-on work can add a real job data source, human-reviewed evaluation labels, and optional live provider testing. Public deployment follows the security and operational work. [Publication checklist](GITHUB_PUBLISH_CHECKLIST.md)
+The catalog and guest profile are fictional. The provisional benchmark labels need independent review. The hosted backend is subject to free-tier cold starts, the AI assistant is rate-limited, and Google OAuth branding verification is pending. [Operating limits](DEPLOYMENT.md#free-tier-operating-limits)

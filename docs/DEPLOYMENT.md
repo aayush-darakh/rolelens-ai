@@ -1,8 +1,8 @@
 # Free-tier deployment
 
-The [public portfolio site](https://rolelens-ai.vercel.app) runs the v1 guest demo. The v2 release on `feature/rolelens-v2` adds Google sign-in and private workspaces. Use the upgrade procedure after release approval. The original guest setup is retained below for a fresh v1 deployment.
+The [public portfolio site](https://rolelens-ai.vercel.app) runs v2 from `master`, with public Google registration and the original read-only guest workspace. The production database is at Alembic revision `0010`. The upgrade and rollback steps below document the v1-to-v2 cutover. The final section records the original v1 setup.
 
-## Upgrade the live v1 demo to v2
+## Upgrade a v1 demo to v2
 
 ### 1. Back up Neon and rehearse restoration
 
@@ -91,7 +91,7 @@ A separate run warmed the image at one CPU, then used one-tenth of a CPU and 512
 
 The December 14, 2026 release scan found zero affected Python distributions across 100 packages. Full and production-only npm audits found no vulnerabilities after targeted updates to the development lockfile dependencies `cross-spawn` and `minimatch`. Gitleaks found no secrets in the tracked history or staged changes. Docker Scout reported one high-severity finding, CVE-2026-148636, and zero critical findings. Debian tracks the CVE against Perl source packages. The affected `CPAN::Meta::YAML` module is absent from the delivered runtime, and the application never invokes Perl. [Debian security tracker](https://security-tracker.debian.org/tracker/CVE-2026-148636)
 
-Local sign-in tests use synthetic Google identities and Auth.js cookies. Complete the real Google sign-in and hosted cold-start checks before opening authentication to the public. Review the new image scans at release time since upstream package advisories and base images can change.
+Local automated sign-in tests use synthetic Google identities and Auth.js cookies. The production rollout also verified real Google sign-in, guest recommendations after the schema upgrade, and administrator promotion with session revocation and audit logging. Hosted cold-start latency varies, and future releases still need image advisory and recovery checks. Google OAuth branding verification is pending.
 
 ## Original v1 guest deployment
 

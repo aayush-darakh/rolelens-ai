@@ -1,4 +1,6 @@
-# RoleLens AI release readiness
+# RoleLens AI local demo release-readiness record
+
+This record describes the earlier local-demo release checks. See the [v2 deployment and verification notes](DEPLOYMENT.md) for the live application's current security model and release results.
 
 QA took place on 22 November 2026 using Docker Desktop on Windows and Linux amd64 containers. RoleLens AI is a career recommendation demo for a fixed fictional profile. It uses a synthetic job catalog to show search, personalized ranking, preference history, and retrieval evaluation.
 

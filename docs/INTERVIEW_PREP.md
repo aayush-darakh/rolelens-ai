@@ -126,6 +126,6 @@ Tests supply mocked chat-model or provider responses and exercise graph routing,
 
 I would start with a representative workload and profile tokenization, query encoding, SQL plans, and database I/O. For vectors, I would test approximate indexes such as HNSW against exact results and measure filtered recall, especially when constraints are selective. I would evaluate incremental embedding workers, backpressure, and cache policies, and compare p95 under realistic concurrency. The current exact-search system and 200 synthetic jobs give me a correctness baseline. Production capacity remains unmeasured.
 
-### 29. What prevents public deployment today?
+### 29. How did you move from a local demo to a public multi-user release?
 
-The service uses one fictional identity and lacks multi-user authentication and per-resource authorization. The local database role is more privileged than a public app requires. A release also needs secure sessions, transport and proxy configuration, rate limits, monitoring, and remediation of applicable image advisories. The assembled backend image still needs a complete scan. Sharing source after owner approval is separate from exposing the running service. [Recorded readiness blockers](RELEASE_READINESS.md#public-deployment-requirements)
+The public release separates a read-only guest identity from Google-authenticated workspaces. FastAPI verifies revocable sessions, and PostgreSQL applies row-level policies under restricted runtime roles. The production migration preserved the existing catalog and guest profile. For more traffic, I would first measure cold starts, database capacity, and provider limits under realistic concurrency. [Authorization design](V2_AUTHORIZATION.md) · [Deployment and verification](DEPLOYMENT.md)

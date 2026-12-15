@@ -1,6 +1,6 @@
 # RoleLens AI GitHub publication checklist
 
-Use this checklist to approve a future **source-code release**. The current demo runs on loopback with a configured fictional identity. Publishing source on GitHub and deploying the running application are separate decisions. [Recorded release boundaries](RELEASE_READINESS.md#public-deployment-requirements)
+This historical checklist records the controls used to prepare the first public source release. For current hosting and verification, see the [v2 deployment runbook](DEPLOYMENT.md).
 
 ## Owner review before first publication
 
@@ -28,6 +28,6 @@ git diff --check
 git diff --cached --name-status
 ```
 
-## Keep the running demo local
+## Original deployment criteria
 
-Public interactive deployment remains blocked until the app has authentication, profile and conversation authorization, least-privilege database access, secure transport and sessions, and validated image advisory remediation. The project also needs appropriate monitoring and limits for public traffic. Source publication does not change these requirements. [Complete public deployment checklist](RELEASE_READINESS.md#public-deployment-requirements)
+The original launch criteria covered authentication, ownership checks, least-privilege database access, secure transport and sessions, and image advisory review. [Original release-readiness record](RELEASE_READINESS.md#public-deployment-requirements) · [Current v2 authorization](V2_AUTHORIZATION.md)

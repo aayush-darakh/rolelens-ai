@@ -1,6 +1,6 @@
 # RoleLens AI frontend
 
-**Intelligent Career Discovery** is a local dashboard for the RoleLens AI career recommendation project. It uses Next.js App Router, React, TypeScript, Tailwind CSS, and ESLint. Node.js 26 and npm 11 were used for local verification.
+RoleLens AI uses Next.js App Router, React, TypeScript, Tailwind CSS, and Auth.js for the live guest and signed-in workspaces. This guide covers the local fictional demo routes. For the candidate and administrator workspaces, see [v2 authentication](../docs/V2_AUTH.md) and [authorization](../docs/V2_AUTHORIZATION.md). Node.js 26 and npm 11 were used for local verification.
 
 ## Local setup
 
@@ -60,11 +60,11 @@ Open **Career Assistant** from the dashboard to use four guided actions.
 
 The assistant separates its action timeline, shared job and profile components, and same-origin client requests. Profile and recommendation requests keep the existing localhost and origin checks. Guided Mode uses deterministic retrieval, including local embeddings, and handles a failed or empty search without clearing earlier turns. Its activity exists in the current page state. LangGraph checkpoint storage is reserved for the backend's live agent conversations.
 
-**AI Conversation Mode** is informational until an LLM provider is configured. A future integration can add a separate server-side adapter for `POST /api/agent/chat`. That adapter would attach the server-selected `profile_id`, send `message` and an optional `conversation_id`, and handle `assistant_response`, current `tools_invoked`, structured results, and safe errors. The returned conversation UUID can resume a LangGraph conversation through the backend. This milestone sends only profile and recommendation requests.
+**AI Conversation Mode** uses a server-side route to call the matching FastAPI assistant. Configure Groq on FastAPI as described in the [local demo setup](../docs/LOCAL_DEMO.md). The hosted guest path offers read-only tool calls. Signed-in candidates use the [private assistant](../docs/V2_AUTHORIZATION.md#candidate-assistant) with their own conversation history.
 
 ## Local demo boundary
 
-The profile and recommendation features are for a single fictional demo. Use the supplied localhost bindings and keep both servers off public networks. The frontend checks the local host and rejects cross-origin search requests. It has no user authentication and must not be exposed publicly or placed behind a proxy that rewrites public traffic as localhost. Keep real candidate data out of this setup.
+This local configuration uses a fictional profile and localhost bindings. Keep it on loopback. The public deployment uses a configured origin and separate guest and authenticated FastAPI routes. [Deployment configuration](../docs/DEPLOYMENT.md)
 
 ## Development commands
 
