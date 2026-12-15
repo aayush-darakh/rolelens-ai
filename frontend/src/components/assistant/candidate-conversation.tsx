@@ -114,13 +114,13 @@ export function CandidateConversation() {
   return <div className="guided-layout candidate-conversations">
     <aside className="detail-card guided-actions" aria-labelledby="saved-conversations">
       <h2 id="saved-conversations" className="section-title">Conversations</h2>
-      <button className="guided-action" type="button" onClick={startNew} disabled={busy}>New conversation</button>
+      <button className="button-tertiary guided-action" type="button" onClick={startNew} disabled={busy}>New conversation</button>
       {listLoading ? <p className="muted-copy" role="status">Loading conversations…</p>
         : !list.conversations.length && <p className="muted-copy">No saved conversations yet.</p>}
       <ul className="conversation-list">
         {list.conversations.map((conversation) =>
           <li key={conversation.id}>
-            <button type="button" className="guided-action" aria-pressed={selected?.id === conversation.id}
+            <button type="button" className="button-tertiary guided-action" aria-pressed={selected?.id === conversation.id}
               disabled={busy} onClick={() => open(conversation)}>{conversation.title}</button>
           </li>)}
       </ul>
@@ -137,7 +137,7 @@ export function CandidateConversation() {
         <p>{selected.title}</p>
         <div className="profile-actions">
           <button type="button" className="secondary-link" disabled={busy} onClick={() => setTitle(selected.title)}>Rename</button>
-          <button type="button" className="secondary-link" disabled={busy} onClick={remove}>Delete</button>
+          <button type="button" className="button-danger" disabled={busy} onClick={remove}>Delete</button>
         </div>
       </div>}
       {title !== null && <form className="search-form" onSubmit={rename}>

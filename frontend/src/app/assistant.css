@@ -18,26 +18,18 @@
 .guided-sidebar { display: grid; gap: 1rem; }
 .guided-actions { padding: 1rem; }
 .guided-actions .section-title { margin: 0 0 .625rem .25rem; }
-.guided-action {
-  display: flex;
-  width: 100%;
-  min-height: 2.875rem;
-  align-items: center;
-  gap: .625rem;
-  padding: .5rem .625rem;
-  border-radius: .5rem;
-  color: var(--accent-deep);
-  font-size: .9rem;
-  font-weight: 650;
-  text-align: left;
-  cursor: pointer;
-}
-.guided-action + .guided-action { margin-top: .25rem; }
-.guided-action:not(:disabled):hover { background: var(--color-hover); }
-.guided-action:disabled { color: var(--color-disabled-text); cursor: default; }
+.guided-action.button-tertiary { width: 100%; justify-content: start; text-align: start; }
+.guided-action + .guided-action { margin-top: var(--space-4); }
 .guided-unavailable h2 { margin-bottom: .375rem; font-weight: 700; }
 .guided-unavailable p { font-size: .875rem; }
 .guided-activity { min-width: 0; }
+.guided-composer > h2 {
+  margin-bottom: var(--space-8);
+  font-size: var(--type-title);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-heading);
+}
+.guided-composer > form { margin-block-start: var(--space-12); }
 .guided-composer label { font-size: .875rem; }
 .guided-composer-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .625rem; margin-top: .75rem; }
 .guided-composer-footer p { font-size: .875rem; }

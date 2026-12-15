@@ -42,7 +42,7 @@ function EditableList({ field, values, update, issue, placeholder, name }: Field
         {values.map((value) => (
           <li className="value-tag value-tag-blue" key={value}>
             <span>{value}</span>
-            <button type="button" className="remove-tag" aria-label={`Remove ${name} ${value}`}
+            <button type="button" className="icon-button remove-tag" aria-label={`Remove ${name} ${value}`}
               onClick={() => { setError(""); update(values.filter((item) => item !== value)); }}>
               <span aria-hidden="true">×</span>
             </button>

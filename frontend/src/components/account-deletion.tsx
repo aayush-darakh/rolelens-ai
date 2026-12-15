@@ -42,7 +42,7 @@ export function AccountDeletion({ accountId }: { accountId: string }) {
       <label htmlFor="delete-confirmation">Type {confirmation} to confirm</label>
       <input id="delete-confirmation" value={value} maxLength={17} onChange={(event) => setValue(event.target.value)}
         required autoComplete="off" disabled={busy} />
-      <button type="submit" className="secondary-link" disabled={busy || value !== confirmation}>
+      <button type="submit" className="button-danger" disabled={busy || value !== confirmation}>
         {busy ? "Deleting…" : "Delete account permanently"}
       </button>
       {error && <p className="field-error" role="alert">{error}</p>}

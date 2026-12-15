@@ -1,0 +1,128 @@
+:is(.primary-link, .secondary-link, .refresh-button, .auth-button, .button-tertiary, .button-danger, .icon-button) {
+  --button-fill: var(--surface);
+  --button-ink: var(--color-link);
+  --button-border: var(--color-control-border);
+  --button-hover: var(--color-hover);
+  --button-pressed: var(--color-pressed);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  min-block-size: 2.75rem;
+  max-inline-size: 100%;
+  padding: .5rem var(--space-12);
+  border: 1px solid var(--button-border);
+  border-radius: var(--radius-control);
+  background-color: var(--button-fill);
+  color: var(--button-ink);
+  font-size: var(--type-label);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-heading);
+  text-align: center;
+  cursor: pointer;
+  transition: transform var(--duration-hover) var(--ease-standard);
+}
+
+.primary-link {
+  --button-fill: var(--color-accent);
+  --button-ink: var(--color-on-accent);
+  --button-border: transparent;
+  --button-hover: var(--color-accent-hover);
+  --button-pressed: var(--color-accent-pressed);
+  box-shadow: var(--elevation-1);
+}
+
+.button-tertiary, .icon-button { --button-fill: transparent; --button-border: transparent; }
+.button-danger {
+  --button-fill: var(--color-danger-surface);
+  --button-ink: var(--color-danger);
+  --button-border: var(--color-danger);
+  --button-hover: color-mix(in srgb, var(--color-danger-surface), var(--color-danger) 7%);
+  --button-pressed: color-mix(in srgb, var(--color-danger-surface), var(--color-danger) 12%);
+}
+
+.icon-button {
+  --button-ink: currentColor;
+  aspect-ratio: 1;
+  flex: none;
+  padding: 0;
+  border-radius: var(--radius-circle);
+}
+
+:is(.primary-link, .secondary-link, .refresh-button, .auth-button, .button-tertiary, .button-danger, .icon-button):hover:not(:disabled) {
+  background-color: var(--button-hover);
+}
+
+:is(.primary-link, .secondary-link, .refresh-button, .auth-button, .button-tertiary, .button-danger, .icon-button):active:not(:disabled) {
+  background-color: var(--button-pressed);
+  transform: translateY(1px);
+  transition-duration: var(--duration-press);
+}
+
+:is(.primary-link, .secondary-link, .refresh-button, .auth-button, .button-tertiary, .button-danger, .icon-button):disabled {
+  background-color: var(--color-disabled-surface);
+  color: var(--color-disabled-text);
+  border-color: transparent;
+  box-shadow: none;
+  cursor: default;
+}
+
+:is(.search-submit, .profile-primary, .refresh-button):disabled { cursor: wait; }
+
+:where(input:not([type="checkbox"], [type="radio"], [type="hidden"]), select, textarea) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding: .5rem var(--space-12);
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-control);
+  background-color: var(--color-field);
+  color: var(--ink);
+  line-height: var(--leading-body);
+}
+
+:where(select):not(:disabled) { cursor: pointer; }
+:where(textarea) { resize: vertical; }
+:where(input, textarea)::placeholder { color: var(--color-placeholder); }
+:where(input, select, textarea)[aria-invalid="true"] { border-color: var(--color-danger); }
+:where(input, select, textarea):disabled { background-color: var(--color-disabled-surface); color: var(--color-disabled-text); }
+
+:where(input[type="checkbox"], input[type="radio"]) {
+  appearance: auto;
+  inline-size: 1rem;
+  block-size: 1rem;
+  flex: none;
+  accent-color: var(--accent);
+}
+
+:is(.search-form, .tracker) :where(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+  display: block;
+  inline-size: 100%;
+  margin-block-start: var(--space-4);
+}
+
+:is(.evidence-details, .exclusion-audit) > summary {
+  min-block-size: 2.75rem;
+  padding-block: var(--space-8);
+  color: var(--color-link);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+:is(.evidence-details, .exclusion-audit) > summary:hover { text-decoration: underline; text-underline-offset: .18em; }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.primary-link, .secondary-link, .refresh-button, .auth-button, .button-tertiary, .button-danger, .icon-button):active:not(:disabled) {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  :is(.primary-link, .secondary-link, .refresh-button, .auth-button, .button-tertiary, .button-danger, .icon-button) {
+    border-color: ButtonText;
+  }
+
+  :is(.primary-link, .secondary-link, .refresh-button, .auth-button, .button-tertiary, .button-danger, .icon-button):disabled {
+    border-color: GrayText;
+  }
+}

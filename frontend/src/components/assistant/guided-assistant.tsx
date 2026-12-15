@@ -77,17 +77,17 @@ export function GuidedAssistant({ readOnly = false, personal = false }: { readOn
       <aside className="guided-sidebar" aria-label="Assistant controls">
         <section className="detail-card guided-actions" aria-labelledby="guided-actions-title">
           <h2 id="guided-actions-title" className="section-title">Guided actions</h2>
-          <button className="guided-action" type="button" onClick={() => input.current?.focus()}>
+          <button className="button-tertiary guided-action" type="button" onClick={() => input.current?.focus()}>
             <Icon name="briefcase" />Find Matching Jobs
           </button>
-          <button className="guided-action" type="button" onClick={showProfile} disabled={pending}>
+          <button className="button-tertiary guided-action" type="button" onClick={showProfile} disabled={pending}>
             <Icon name="person" />Show My Profile
           </button>
-          <button className="guided-action" type="button" disabled={latestSearch === undefined}
+          <button className="button-tertiary guided-action" type="button" disabled={latestSearch === undefined}
             onClick={() => document.querySelector<HTMLButtonElement>(`#guided-turn-${latestSearch} [data-explain-action]`)?.focus()}>
             <Icon name="chart" />Explain a Recommendation
           </button>
-          {!readOnly && <Link className="guided-action" href={personal ? "/account/profile" : "/profile?edit=1"} prefetch={false}>
+          {!readOnly && <Link className="button-tertiary guided-action" href={personal ? "/account/profile" : "/profile?edit=1"} prefetch={false}>
             <Icon name="overview" />Manage Preferences
           </Link>}
         </section>

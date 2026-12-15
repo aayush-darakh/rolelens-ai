@@ -292,7 +292,7 @@ export function AdminDashboard() {
   return <div className="tracker">
     <nav className="admin-navigation profile-actions" aria-label="Administration">
       {(Object.keys(panels) as (keyof typeof panels)[]).map((name) => <button key={name} type="button"
-        className="secondary-link" aria-pressed={panel === name} onClick={() => setPanel(name)}>{name}</button>)}
+        className="button-tertiary" aria-pressed={panel === name} onClick={() => setPanel(name)}>{name}</button>)}
     </nav>
     <Panel />
   </div>;
