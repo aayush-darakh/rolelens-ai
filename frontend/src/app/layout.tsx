@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import "./controls.css";
 import "./career.css";
 import "./assistant.css";
 import "./insights.css";
+import "./shell.css";
 
 const geistSans = localFont({
   src: "./fonts/Geist-Variable.woff2",
@@ -33,6 +34,8 @@ export const metadata: Metadata = {
   title: "Overview | RoleLens AI",
   description: "RoleLens AI — Intelligent Career Discovery",
 };
+
+export const viewport: Viewport = { viewportFit: "cover", interactiveWidget: "resizes-content" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
