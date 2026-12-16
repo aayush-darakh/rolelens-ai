@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { accountDisplay, accountInitials } from "../src/lib/account-display.ts";
+import { accountDisplay, accountInitials, accountNameClaims } from "../src/lib/account-display.ts";
 
 test("toolbar identity retains only available display claims", () => {
   const picture = "https://lh3.googleusercontent.com/a/sample";
@@ -17,4 +17,13 @@ test("toolbar identity rejects malformed fields and untrusted photo hosts", () =
   });
   assert.equal(accountDisplay({ picture: "http://lh3.googleusercontent.com/a" }).picture, undefined);
   assert.equal(accountDisplay({ picture: "https://lh3.googleusercontent.com@evil.example/a" }).picture, undefined);
+});
+
+test("Google name parts use provider claims and do not infer a surname", () => {
+  assert.deepEqual(accountNameClaims({ name: "Sam Rivera", given_name: " Sam " }), {
+    given_name: "Sam", family_name: undefined,
+  });
+  assert.deepEqual(accountNameClaims({ given_name: "美咲", family_name: "佐藤" }), {
+    given_name: "美咲", family_name: "佐藤",
+  });
 });

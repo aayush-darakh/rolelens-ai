@@ -1,13 +1,14 @@
 import os
-from datetime import datetime
+from datetime import UTC, date, datetime
 from functools import lru_cache
 from hmac import compare_digest
 from re import fullmatch
 from typing import Annotated, Literal
+from unicodedata import category
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Request
-from pydantic import BaseModel, ConfigDict, StringConstraints
+from pydantic import BaseModel, ConfigDict, StringConstraints, field_validator
 from sqlalchemy import create_engine, delete, func, insert, select, text
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.exc import DBAPIError, SQLAlchemyError
@@ -20,6 +21,7 @@ AUTH_PREFIX = "/api/auth/internal"
 CANDIDATE_PREFIX = f"{AUTH_PREFIX}/candidate"
 ADMIN_PREFIX = f"{AUTH_PREFIX}/admin"
 _BODY_LIMITS = {
+    f"{AUTH_PREFIX}/account/details/update": 2048,
     f"{ADMIN_PREFIX}/job-create": 150_000,
     f"{ADMIN_PREFIX}/job-edit": 150_000,
     f"{CANDIDATE_PREFIX}/applications/create": 29_000,
@@ -33,6 +35,7 @@ _BODY_LIMITS = {
 AUTH_PATHS = frozenset(
     f"{AUTH_PREFIX}/{action}" for action in (
         "register", "session", "revoke", "access/candidate", "access/admin",
+        "account/details", "account/details/update",
         "candidate/profile", "candidate/profile/update", "candidate/history", "candidate/recommendations",
         "candidate/account-delete",
         "candidate/assistant/list", "candidate/assistant/history", "candidate/assistant/chat",
@@ -98,6 +101,73 @@ class AccountSession(BaseModel):
     role: Literal["candidate", "admin"]
     session_id: UUID
     expires_at: datetime
+
+
+class PersonalDetails(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    first_name: str | None
+    surname: str | None
+    birthdate: date | None
+
+    @field_validator("first_name", "surname")
+    @classmethod
+    def validate_name(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        name = value.strip()
+        if len(name) > 80 or any(category(character) in {"Cc", "Cs"} for character in name):
+            raise ValueError("Enter a name of up to 80 characters without control characters.")
+        return name or None
+
+    @field_validator("birthdate", mode="before")
+    @classmethod
+    def validate_birthdate(cls, value: object) -> date | None:
+        if value is None:
+            return None
+        if not isinstance(value, str) or not fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
+            raise ValueError("Enter a valid date in YYYY-MM-DD format.")
+        birthdate = date.fromisoformat(value)
+        if birthdate > datetime.now(UTC).date():
+            raise ValueError("Date of birth cannot be in the future.")
+        return birthdate
+
+
+class DetailsUpdate(SessionRequest):
+    details: PersonalDetails
+
+
+class OwnAccountDetails(BaseModel):
+    registered_at: datetime
+    has_details: bool
+    first_name: str | None
+    surname: str | None
+    birthdate: date | None
+
+
+@router.post("/account/details", response_model=OwnAccountDetails)
+def read_details(request: SessionRequest):
+    try:
+        with _auth_engine().connect() as db:
+            row = db.execute(text("SELECT * FROM rolelens_private.read_account_details(:session)"),
+                             {"session": request.session_id}).mappings().one_or_none()
+    except SQLAlchemyError:
+        raise HTTPException(503, "Account settings unavailable") from None
+    if row is None:
+        raise HTTPException(401, "Session unavailable")
+    return OwnAccountDetails.model_validate(row)
+
+
+@router.post("/account/details/update", status_code=204)
+def write_details(request: DetailsUpdate) -> None:
+    try:
+        with _auth_engine().begin() as db:
+            updated = db.scalar(text(
+                "SELECT rolelens_private.write_account_details(:session, :first_name, :surname, :birthdate)"
+            ), {"session": request.session_id, **request.details.model_dump()})
+            if not updated:
+                raise HTTPException(401, "Session unavailable")
+    except SQLAlchemyError:
+        raise HTTPException(503, "Account settings unavailable") from None
 
 
 @router.post("/register", response_model=AccountSession)

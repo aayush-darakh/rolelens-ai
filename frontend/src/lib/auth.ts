@@ -4,13 +4,14 @@ import { headers } from "next/headers";
 import NextAuth from "next-auth";
 import { getToken } from "next-auth/jwt";
 import Google from "next-auth/providers/google";
-import { accountDisplay } from "@/lib/account-display";
+import { accountDisplay, accountNameClaims } from "@/lib/account-display";
 import { allowsAuthRequest, authConfig, verifiedGoogleIdentity } from "@/lib/auth-policy";
 
 type Account = { id: string; role: "candidate" | "admin" };
 type AccountSession = { account_id: string; role: Account["role"]; session_id: string; expires_at: string };
 type AuthConfig = NonNullable<ReturnType<typeof authConfig>>;
 type AccountAction = "register" | "session" | "revoke" | "access/candidate" | "access/admin"
+  | "account/details" | "account/details/update"
   | `candidate/${"profile" | "profile/update" | "history" | "recommendations"}`
   | "candidate/account-delete"
   | `candidate/assistant/${"list" | "history" | "chat" | "rename" | "delete"}`
@@ -62,7 +63,7 @@ export function createAuthentication(config: AuthConfig) {
     providers: [Google({
       clientId: config.googleId, clientSecret: config.googleSecret,
       checks: ["state", "pkce", "nonce"],
-      authorization: { params: { scope: "openid profile" } },
+      authorization: { params: { scope: "openid profile email" } },
     })],
     pages: { signIn: "/sign-in", error: "/sign-in" },
     // Auth.js errors can carry provider responses. Emit only fixed log messages.
@@ -81,7 +82,7 @@ export function createAuthentication(config: AuthConfig) {
         }
         if (!current) return null;
         return { sid: current.session_id, accountId: current.account_id, role: current.role, expiresAt: current.expires_at,
-          ...accountDisplay(account ? profile : token) };
+          ...accountDisplay(account ? profile : token), ...accountNameClaims(account ? profile : token) };
       },
       session({ token }) {
         if (typeof token.accountId !== "string" || (token.role !== "candidate" && token.role !== "admin")
@@ -124,7 +125,10 @@ export async function getSessionReference(incoming: Pick<Headers, "get">, method
   return session && { config: session.config, sessionId: session.sessionId };
 }
 
-export const getToolbarIdentity = cache(async () => accountDisplay((await readSessionToken(await headers(), "GET"))?.token));
+export const getToolbarIdentity = cache(async () => {
+  const token = (await readSessionToken(await headers(), "GET"))?.token;
+  return { ...accountDisplay(token), ...accountNameClaims(token) };
+});
 
 export async function getWorkspaceAccount(): Promise<Account | null> {
   const session = await getSessionReference(await headers());

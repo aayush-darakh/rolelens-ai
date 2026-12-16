@@ -891,6 +891,37 @@ def test_admin_catalog_audit_embeddings_and_guest_isolation(workspace, admin_cat
                                  json={"payload": {"session_id": str(workspace.sessions["admin"])}, "data": {}}).status_code == 403
 
 
+def test_own_account_details_use_restricted_roles_and_the_session_owner(workspace):
+    base = "/api/auth/internal/account/details"
+    candidate = {"session_id": str(workspace.sessions["a"])}
+    other = {"session_id": workspace.register_candidate()["session_id"]}
+    admin = {"session_id": str(workspace.sessions["admin"])}
+    details = {"first_name": "Renée", "surname": None, "birthdate": None}
+    assert workspace.client.post(base, json=candidate, headers=workspace.demo).status_code == 404
+    assert workspace.client.post(base, json=candidate | {"account_id": str(workspace.accounts["b"])},
+                                 headers=workspace.service).status_code == 422
+    assert workspace.client.post(base + "/update", json=candidate | {"details": details, "account_id": str(workspace.accounts["b"])},
+                                 headers=workspace.service).status_code == 422
+    for session in (candidate, admin):
+        assert workspace.client.post(base + "/update", json=session | {"details": details},
+                                     headers=workspace.service).status_code == 204
+        own = workspace.client.post(base, json=session, headers=workspace.service).json()
+        assert own["first_name"] == "Renée" and own["has_details"]
+    assert workspace.client.post(base, json=other, headers=workspace.service).json()["first_name"] is None
+    for label in ("disabled", "expired"):
+        request = {"session_id": str(workspace.sessions[label])}
+        assert workspace.client.post(base, json=request, headers=workspace.service).status_code == 401
+        assert workspace.client.post(base + "/update", json=request | {"details": details},
+                                     headers=workspace.service).status_code == 401
+    with account_auth._auth_engine().connect() as db:
+        assert not db.scalar(text("SELECT has_table_privilege(current_user, 'public.account_details', 'SELECT')"))
+        assert not db.scalar(text("SELECT has_table_privilege(current_user, 'public.account_details', 'UPDATE')"))
+    with runtime_engine("rolelens_admin_runtime").connect() as db:
+        assert not db.scalar(text("SELECT has_table_privilege(current_user, 'public.account_details', 'SELECT')"))
+        assert not db.scalar(text("SELECT has_function_privilege(current_user, "
+                                  "'rolelens_private.read_account_details(uuid)', 'EXECUTE')"))
+
+
 def test_account_erasure_requires_recent_session_and_removes_only_owned_data(workspace):
     subject = f"erasure-{uuid4()}"
     candidate = workspace.register_candidate(subject)
@@ -900,6 +931,10 @@ def test_account_erasure_requires_recent_session_and_removes_only_owned_data(wor
     confirmation = {"confirmation": "DELETE MY ACCOUNT"}
     job = {"job_id": str(workspace.job)}
     for account in (candidate, other):
+        assert workspace.client.post("/api/auth/internal/account/details/update", headers=workspace.service,
+                                     json={"session_id": account["session_id"], "details": {
+                                         "first_name": "Fixture", "surname": None, "birthdate": "2000-01-01",
+                                     }}).status_code == 204
         assert workspace.personal("profile/update", account, {"candidate_skills": ["Python"]}).status_code == 200
         assert workspace.personal("bookmarks/save", account, job).status_code == 200
         assert workspace.personal("applications/create", account, job).status_code == 200
@@ -946,7 +981,8 @@ def test_account_erasure_requires_recent_session_and_removes_only_owned_data(wor
     assert workspace.personal("profile", other).status_code == 200
     with get_engine().connect() as db:
         tables = {"user_accounts": "id", "auth_sessions": "account_id", "user_profiles": "account_id",
-                  "saved_jobs": "account_id", "job_applications": "account_id", "conversations": "account_id"}
+                  "saved_jobs": "account_id", "job_applications": "account_id", "conversations": "account_id",
+                  "account_details": "account_id"}
         for table, key in tables.items():
             assert db.scalar(text(f"SELECT count(*) FROM {table} WHERE {key}=:id"), {"id": account_id}) == 0
             assert db.scalar(text(f"SELECT count(*) FROM {table} WHERE {key}=:id"), {"id": other_id}) > 0

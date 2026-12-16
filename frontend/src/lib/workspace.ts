@@ -2,7 +2,7 @@ import type { IconName } from "@/components/icon";
 
 export type WorkspacePage = "/" | "/recommendations" | "/profile" | "/assistant" | "/insights"
   | "/account" | "/account/onboarding" | "/account/profile" | "/account/recommendations" | "/account/assistant"
-  | "/account/saved" | "/account/applications" | "/account/privacy" | "/admin";
+  | "/account/saved" | "/account/applications" | "/account/privacy" | "/account/settings" | "/admin";
 
 export type WorkspaceArea = {
   name: string;
@@ -82,8 +82,8 @@ const adminNavigation: WorkspaceNavigation = {
   more: [],
 };
 
-export function getWorkspaceNavigation(page: WorkspacePage) {
-  if (page === "/admin") return adminNavigation;
+export function getWorkspaceNavigation(page: WorkspacePage, accountRole?: "candidate" | "admin") {
+  if (page === "/admin" || accountRole === "admin") return adminNavigation;
   if (page === "/account" || page.startsWith("/account/")) return candidateNavigation;
   return guestNavigation;
 }

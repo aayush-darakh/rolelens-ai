@@ -8,6 +8,13 @@ export function accountDisplay(value: { name?: unknown; email?: unknown; picture
   };
 }
 
+export function accountNameClaims(value: Record<string, unknown> | undefined) {
+  return {
+    given_name: textClaim(value?.given_name, 80),
+    family_name: textClaim(value?.family_name, 80),
+  };
+}
+
 function textClaim(value: unknown, limit: number) {
   if (typeof value !== "string") return undefined;
   const text = value.trim();

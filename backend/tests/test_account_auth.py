@@ -72,3 +72,38 @@ def test_account_auth_rejects_disabled_accounts_and_expired_sessions(auth_client
                           {"id": UUID(current["account_id"])})
     assert post(auth_client, "session", {"session_id": current["session_id"]}).status_code == 401
     assert post(auth_client, "register", GOOGLE).status_code == 403
+
+
+def test_personal_details_validate_and_persist_across_sessions(auth_client, db_connection):
+    current = post(auth_client, "register", GOOGLE).json()
+    session = {"session_id": current["session_id"]}
+    read = "account/details"
+    write = "account/details/update"
+    existing = post(auth_client, read, session).json()
+    assert existing["registered_at"]
+    assert {key: existing[key] for key in ("has_details", "first_name", "surname", "birthdate")} == {
+        "has_details": False, "first_name": None, "surname": None, "birthdate": None,
+    }
+    details = {"first_name": "  Zoë 李  ", "surname": None, "birthdate": "2000-02-29"}
+    for invalid in (
+        {"role": "admin"}, {"status": "active"}, {"email": "private@example.test"},
+        {"google_subject": "another-account"}, {"first_name": "é" * 81},
+        {"surname": "line\nbreak"}, {"birthdate": "2001-02-29"}, {"birthdate": "2999-01-01"},
+        {"birthdate": 0}, {"birthdate": "01/02/2000"},
+    ):
+        assert post(auth_client, write, session | {"details": details | invalid}).status_code == 422
+    assert post(auth_client, write, session | {"details": details}).status_code == 204
+    renewed = post(auth_client, "register", GOOGLE).json()
+    next_session = {"session_id": renewed["session_id"]}
+    assert post(auth_client, read, next_session).json() == (
+        existing | details | {"first_name": "Zoë 李", "has_details": True}
+    )
+    assert post(auth_client, write, next_session | {"details": dict.fromkeys(details)}).status_code == 204
+    assert post(auth_client, read, session).json() == existing | {"has_details": True}
+    assert post(auth_client, "revoke", session).status_code == 204
+    assert post(auth_client, read, session).status_code == 401
+    assert post(auth_client, write, session | {"details": details}).status_code == 401
+    db_connection.execute(text("UPDATE user_accounts SET status = 'disabled' WHERE id = :id"),
+                          {"id": UUID(current["account_id"])})
+    assert post(auth_client, read, next_session).status_code == 401
+    assert post(auth_client, write, next_session | {"details": details}).status_code == 401

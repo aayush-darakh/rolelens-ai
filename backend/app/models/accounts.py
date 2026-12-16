@@ -1,7 +1,7 @@
 from datetime import date, datetime
 from uuid import UUID
 
-from sqlalchemy import CheckConstraint, Date, DateTime, ForeignKey, Index, Text, UniqueConstraint, Uuid, func, text
+from sqlalchemy import CheckConstraint, Date, DateTime, ForeignKey, Index, String, Text, UniqueConstraint, Uuid, func, text
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -33,6 +33,15 @@ class AuthSession(Base):
     account_id: Mapped[UUID] = mapped_column(ForeignKey("user_accounts.id"))
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     issued_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class AccountDetails(Base):
+    __tablename__ = "account_details"
+
+    account_id: Mapped[UUID] = mapped_column(ForeignKey("user_accounts.id", ondelete="CASCADE"), primary_key=True)
+    first_name: Mapped[str | None] = mapped_column(String(80))
+    surname: Mapped[str | None] = mapped_column(String(80))
+    birthdate: Mapped[date | None] = mapped_column(Date)
 
 
 class SavedJob(Base):

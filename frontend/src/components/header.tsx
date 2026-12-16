@@ -8,6 +8,7 @@ import { ShellPopover } from "@/components/shell-popover";
 import { WorkspaceBrand } from "@/components/sidebar";
 import { SidebarToggle } from "@/components/sidebar-collapse";
 import { accountInitials } from "@/lib/account-display";
+import { getOwnAccountDetails, personalDisplayName } from "@/lib/account-settings";
 import { getCurrentAccount, getToolbarIdentity } from "@/lib/auth";
 import { authConfig } from "@/lib/auth-policy";
 import { publicDemo } from "@/lib/demo-access";
@@ -28,14 +29,18 @@ const breadcrumbNames: Partial<Record<WorkspacePage, string>> = {
   "/insights": "Insights",
 };
 
-export async function Header({ active, title }: { active: WorkspacePage; title: string }) {
-  const { role, primary } = getWorkspaceNavigation(active);
+export async function Header({ active, title, accountRole: settingsRole }: {
+  active: WorkspacePage; title: string; accountRole?: "candidate" | "admin";
+}) {
+  const { role, primary } = getWorkspaceNavigation(active, settingsRole);
   const configured = role === "guest" && authConfig();
   const account = configured ? await getCurrentAccount() : null;
   const accountRole = role === "guest" ? account?.role : role;
   const accountLabel = accountRole === "admin" ? "Administrator" : accountRole === "candidate" ? "Candidate" : "Guest";
-  const identity = accountRole ? await getToolbarIdentity() : undefined;
-  const displayName = identity?.name ?? accountLabel;
+  const [identity, details] = accountRole
+    ? await Promise.all([getToolbarIdentity(), getOwnAccountDetails()])
+    : [undefined, undefined];
+  const displayName = personalDisplayName(identity, details?.data) ?? accountLabel;
   const avatar = accountRole
     ? <AccountAvatar initials={accountInitials(displayName)} picture={identity?.picture} />
     : <span className="account-avatar" aria-hidden="true"><Icon name="person" /></span>;
@@ -49,7 +54,7 @@ export async function Header({ active, title }: { active: WorkspacePage; title: 
           <nav aria-label="Breadcrumb" className="breadcrumbs">
             <span className="breadcrumb-root">{workspaceNames[role]}</span>
             <span aria-hidden="true" className="breadcrumb-divider">/</span>
-            {role === "admin" ? <AdminBreadcrumb /> : <span className="breadcrumb-current" aria-current="page">{breadcrumbNames[active] ?? title}</span>}
+            {active === "/admin" ? <AdminBreadcrumb /> : <span className="breadcrumb-current" aria-current="page">{breadcrumbNames[active] ?? title}</span>}
           </nav>
           {role === "guest" && <p className="environment-label">{publicDemo() ? "Read-only demo" : "Local development"}</p>}
         </div>
@@ -67,19 +72,17 @@ export async function Header({ active, title }: { active: WorkspacePage; title: 
             <div>
               <strong>{displayName}</strong>
               {identity?.email && <span>{identity.email}</span>}
-              {identity?.name && <span>{accountLabel}</span>}
+              {displayName !== accountLabel && <span>{accountLabel}</span>}
             </div>
           </div>
           <div className="account-section">
-            {accountRole === "candidate" && <>
-              <Link className="button-tertiary" href="/account" prefetch={false}><Icon name="overview" />My account</Link>
-              <Link className="button-tertiary" href="/account/profile" prefetch={false}><Icon name="person" />Profile</Link>
-              <Link className="button-tertiary" href="/account/privacy" prefetch={false}><Icon name="shield" />Account privacy</Link>
+            {accountRole ? <>
+              <Link className="button-tertiary" href="/account/settings" prefetch={false}><Icon name="person" />My account</Link>
+              <Link className="button-tertiary" href="/account/privacy" prefetch={false}><Icon name="shield" />Privacy &amp; security</Link>
+            </> : <>
+              {configured && <Link className="button-tertiary" href="/sign-in" prefetch={false}><Icon name="person" />Sign in</Link>}
+              <Link className="button-tertiary" href="/privacy" prefetch={false}><Icon name="shield" />Privacy notice</Link>
             </>}
-            {accountRole === "admin" && <Link className="button-tertiary" href="/admin" prefetch={false}><Icon name="overview" />Admin dashboard</Link>}
-            {!accountRole && configured && <Link className="button-tertiary" href="/sign-in" prefetch={false}><Icon name="person" />Sign in</Link>}
-            <Link className="button-tertiary" href="/privacy" prefetch={false}><Icon name="shield" />Privacy notice</Link>
-            {role !== "guest" && <Link className="button-tertiary" href="/" prefetch={false}><Icon name="overview" />Explore as Guest</Link>}
           </div>
           {accountRole && <>
             <div className="account-section">

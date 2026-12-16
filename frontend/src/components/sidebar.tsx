@@ -30,8 +30,10 @@ export function WorkspaceBrand({ home, compact = false }: { home: WorkspacePage;
   );
 }
 
-export function Sidebar({ active }: { active: WorkspacePage }) {
-  const { primary, more, role } = getWorkspaceNavigation(active);
+type NavigationProps = { active: WorkspacePage; accountRole?: "candidate" | "admin" };
+
+export function Sidebar({ active, accountRole }: NavigationProps) {
+  const { primary, more, role } = getWorkspaceNavigation(active, accountRole);
   return (
     <aside id="workspace-sidebar" className="workspace-sidebar material-frosted">
       <div className="brand-row">
@@ -48,8 +50,8 @@ export function Sidebar({ active }: { active: WorkspacePage }) {
   );
 }
 
-export function MobileNavigation({ active }: { active: WorkspacePage }) {
-  const { primary, more, role } = getWorkspaceNavigation(active);
+export function MobileNavigation({ active, accountRole }: NavigationProps) {
+  const { primary, more, role } = getWorkspaceNavigation(active, accountRole);
   const inMore = more.some(({ href }) => getWorkspaceCurrent(active, href));
   return (
     <nav className="mobile-dock material-frosted" data-workspace={role} aria-label="Workspace">

@@ -11,9 +11,8 @@ export default async function AccountPrivacyPage() {
   if (!authConfig()) notFound();
   const account = await getWorkspaceAccount();
   if (!account) redirect("/sign-in?reason=session");
-  if (account.role !== "candidate") redirect("/admin");
-  return <DashboardShell page="/account/privacy" title="Account Privacy">
-    <div className="page-heading"><h1>Account privacy</h1><Link href="/privacy" className="secondary-link">Read the privacy notice</Link></div>
-    <AccountDeletion accountId={account.id} />
+  return <DashboardShell page="/account/privacy" title="Privacy & security" accountRole={account.role}>
+    <div className="page-heading"><h1>Privacy &amp; security</h1><Link href="/privacy" className="secondary-link">Read the privacy notice</Link></div>
+    {account.role === "candidate" && <AccountDeletion accountId={account.id} />}
   </DashboardShell>;
 }

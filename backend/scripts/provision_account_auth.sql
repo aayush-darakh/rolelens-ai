@@ -8,4 +8,5 @@ GRANT SELECT (id, google_subject, role, status), INSERT (google_subject)
     ON public.user_accounts TO rolelens_account_auth;
 GRANT SELECT, DELETE ON public.auth_sessions TO rolelens_account_auth;
 GRANT INSERT (account_id, expires_at) ON public.auth_sessions TO rolelens_account_auth;
+\ir grant_account_details.sql
 COMMIT;

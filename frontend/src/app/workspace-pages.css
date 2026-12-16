@@ -92,6 +92,22 @@
 .deletion-confirmation { display: grid; justify-items: start; gap: var(--space-8); padding-block-start: var(--space-12); border-block-start: 1px solid var(--line); }
 .deletion-confirmation input { max-inline-size: 24rem; font-family: var(--font-geist-mono); }
 
+.personal-settings { display: grid; gap: var(--space-16); max-inline-size: 48rem; }
+.personal-settings-panel { display: grid; gap: var(--space-12); min-inline-size: 0; }
+.personal-settings-panel .section-title { margin: 0; }
+.personal-settings-identity { display: flex; align-items: center; gap: var(--space-12); min-inline-size: 0; overflow-wrap: anywhere; }
+.personal-settings-identity .account-avatar { inline-size: 3rem; block-size: 3rem; }
+.personal-settings-identity dt { color: var(--muted); font-size: var(--type-caption); }
+.personal-settings-identity dd { font-weight: var(--weight-semibold); }
+.personal-settings-list > div { display: grid; grid-template-columns: minmax(7rem, 1fr) minmax(0, 1.3fr); gap: var(--space-8); padding-block: var(--space-8); border-block-start: 1px solid var(--line); }
+.personal-settings-list dt { font-weight: var(--weight-medium); }
+.personal-settings-list dd { color: var(--muted); overflow-wrap: anywhere; }
+.personal-settings-fields { display: grid; min-inline-size: 0; gap: var(--space-12); }
+.personal-settings-fields input { max-inline-size: 23rem; }
+@media (max-width: 25rem) {
+  .personal-settings-list > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+}
+
 @media (min-width: 64rem) {
   .saved-records .workspace-record { grid-template-columns: minmax(0, 1.3fr) minmax(9rem, .65fr) auto; align-items: center; }
   .saved-records .record-details { grid-column: 1 / -1; }
