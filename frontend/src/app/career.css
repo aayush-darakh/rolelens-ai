@@ -168,7 +168,7 @@
   .page-heading { flex-wrap: wrap; }
   .recommendation-grid, .profile-field-grid { grid-template-columns: minmax(0, 1fr); }
 }
-.bookmark-action { margin-block: .75rem; }
+.bookmark-action { margin-block: var(--space-12); }
 .admin-navigation {
   gap: var(--space-4);
   padding: var(--space-4);
@@ -190,7 +190,7 @@
 .admin-row { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; justify-content: space-between; overflow-wrap: anywhere; }
 .admin-row > div { min-width: 0; }
 .tracker .admin-checkbox { display: flex; align-items: center; gap: .5rem; }
-.tracker, .tracker-card { display: grid; gap: .85rem; min-width: 0; overflow-wrap: anywhere; }
+.tracker { display: grid; gap: var(--space-12); min-width: 0; overflow-wrap: anywhere; }
 .tracker-stats, .tracker-filters { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem 1.25rem; }
 .tracker-stats dd { font-weight: 700; }
 .tracker-stats dt { color: var(--muted); font-size: .875rem; }

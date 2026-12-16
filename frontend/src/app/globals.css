@@ -35,14 +35,6 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-:is(.page-heading, .auth-page) .editorial-heading {
-  font-family: var(--font-instrument-serif);
-  font-size: var(--type-editorial);
-  font-weight: var(--weight-regular);
-  line-height: var(--leading-tight);
-  letter-spacing: 0;
-}
-
 .skip-link {
   position: fixed;
   z-index: 10;
@@ -73,15 +65,12 @@ body {
   display: grid;
   flex: none;
   place-items: center;
-  background: linear-gradient(145deg, #3872fe, #244dd2 80%);
-  color: #fff;
-}
-
-.brand-icon {
   width: 2.375rem;
   height: 2.375rem;
   border-radius: .75rem;
+  background: linear-gradient(145deg, #3872fe, #244dd2 80%);
   box-shadow: 0 3px 7px #1f48bc29;
+  color: #fff;
   font-size: 1.15rem;
 }
 
@@ -185,30 +174,6 @@ body {
   rotate: 35deg;
 }
 
-
-.auth-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.auth-page {
-  max-width: 40rem;
-  margin: 10vh auto;
-  padding: 1.5rem;
-}
-
-.auth-page h1 {
-  font-size: 1.75rem;
-  font-weight: 650;
-}
-
-.auth-page > * + * {
-  margin-top: 1rem;
-}
-
-.auth-actions a { text-decoration: underline; text-underline-offset: .2em; }
 
 @media (forced-colors: active) {
   :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {

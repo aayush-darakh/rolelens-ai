@@ -18,6 +18,8 @@
   --glass-blur: var(--blur-control);
 }
 
+:where(.material-frosted) .material-clear { --glass-filter: none; }
+
 :is(.material-frosted, .material-clear) {
   background-color: var(--glass-opaque);
   box-shadow: var(--glass-elevation, none);
@@ -27,11 +29,11 @@
   @media (not (prefers-reduced-transparency: reduce)) and (not (forced-colors: active)) {
     :is(.material-frosted, .material-clear) {
       background-color: var(--glass-enhanced);
-      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--saturation-glass));
-      backdrop-filter: blur(var(--glass-blur)) saturate(var(--saturation-glass));
+      -webkit-backdrop-filter: var(--glass-filter, blur(var(--glass-blur)) saturate(var(--saturation-glass)));
+      backdrop-filter: var(--glass-filter, blur(var(--glass-blur)) saturate(var(--saturation-glass)));
       box-shadow:
-        inset 0 1px var(--material-highlight),
-        inset 0 0 0 1px color-mix(in srgb, var(--material-highlight) 35%, transparent),
+        inset 1px 1px 0 var(--material-highlight),
+        inset 0 0 0 1px color-mix(in srgb, var(--material-highlight) 25%, transparent),
         var(--glass-elevation, 0 0 transparent);
     }
   }
