@@ -1,44 +1,84 @@
 import Link from "next/link";
-import { AppearanceSelector } from "@/components/appearance-selector";
+import { AdminBreadcrumb } from "@/components/admin-panel";
+import { AppearanceChoices } from "@/components/appearance-selector";
 import { AuthAction } from "@/components/auth-actions";
+import { Icon } from "@/components/icon";
 import { ShellPopover } from "@/components/shell-popover";
 import { WorkspaceBrand } from "@/components/sidebar";
+import { SidebarToggle } from "@/components/sidebar-collapse";
 import { getCurrentAccount } from "@/lib/auth";
 import { authConfig } from "@/lib/auth-policy";
 import { publicDemo } from "@/lib/demo-access";
 import { getWorkspaceNavigation, type WorkspacePage } from "@/lib/workspace";
 
+const workspaceNames = {
+  guest: "Guest Workspace",
+  candidate: "Candidate Workspace",
+  admin: "Administrator Workspace",
+} as const;
+
+const breadcrumbNames: Partial<Record<WorkspacePage, string>> = {
+  "/recommendations": "Discover",
+  "/account/recommendations": "Discover",
+  "/profile": "Profile",
+  "/account/profile": "Profile",
+  "/account/applications": "Applications",
+  "/insights": "Insights",
+};
+
 export async function Header({ active, title }: { active: WorkspacePage; title: string }) {
   const { role, primary } = getWorkspaceNavigation(active);
-  const personal = role !== "guest";
-  const configured = personal ? null : authConfig();
+  const configured = role === "guest" && authConfig();
   const account = configured ? await getCurrentAccount() : null;
-  return (
-    <header className="topbar material-frosted">
-      <div className="topbar-content">
+  const accountRole = role === "guest" ? account?.role : role;
+  const accountLabel = accountRole === "admin" ? "Administrator" : accountRole === "candidate" ? "Candidate" : "Guest";
+  const avatar = <span className="account-avatar" aria-hidden="true">
+    {accountRole ? accountLabel[0] : <Icon name="person" />}
+  </span>;
+
+  return <header className="topbar material-frosted">
+    <div className="topbar-content">
+      <div className="toolbar-leading">
+        <SidebarToggle />
         <WorkspaceBrand home={primary[0].href} compact />
         <div className="toolbar-context">
-          <p className="breadcrumbs"><span className="breadcrumb-root">Workspace</span><span aria-hidden="true">/</span>{title}</p>
-          {!personal && <p className="environment-label">{publicDemo() ? "Read-only demo" : "Local development"}</p>}
-        </div>
-        <div className="toolbar-actions">
-          <AppearanceSelector />
-          {personal ? (
-            <ShellPopover variant="account" label="Account">
-              <Link className="button-tertiary" href="/account" prefetch={false}>My account</Link>
-              {role === "candidate" && <Link className="button-tertiary" href="/account/privacy" prefetch={false}>Account privacy</Link>}
-              <Link className="button-tertiary" href="/privacy" prefetch={false}>Privacy notice</Link>
-              <Link className="button-tertiary" href="/" prefetch={false}>Explore as Guest</Link>
-              <AuthAction logout />
-            </ShellPopover>
-          ) : <div className="guest-toolbar-links">
-            {configured && <Link className="button-tertiary" href={account ? "/account" : "/sign-in"} prefetch={false}>
-              {account ? "My account" : "Sign in"}
-            </Link>}
-            <Link href="/privacy" className="button-tertiary">Privacy</Link>
-          </div>}
+          <nav aria-label="Breadcrumb" className="breadcrumbs">
+            <span className="breadcrumb-root">{workspaceNames[role]}</span>
+            <span aria-hidden="true" className="breadcrumb-divider">/</span>
+            {role === "admin" ? <AdminBreadcrumb /> : <span className="breadcrumb-current" aria-current="page">{breadcrumbNames[active] ?? title}</span>}
+          </nav>
+          {role === "guest" && <p className="environment-label">{publicDemo() ? "Read-only demo" : "Local development"}</p>}
         </div>
       </div>
-    </header>
-  );
+      <div className="toolbar-actions">
+        <ShellPopover variant="appearance" label="Appearance" triggerContent={<>
+          <Icon name="sun" /><span className="toolbar-trigger-label">Appearance</span><Icon name="chevron" />
+        </>}>
+          <AppearanceChoices />
+        </ShellPopover>
+        <ShellPopover variant="account" label={accountRole ? `${accountLabel} account` : "Guest account and links"}
+          triggerContent={<>{avatar}<span className="toolbar-trigger-label">{accountLabel}</span><Icon name="chevron" /></>}>
+          <div className="account-identity">{avatar}<strong>{accountLabel}</strong></div>
+          <div className="account-section">
+            {accountRole === "candidate" && <>
+              <Link className="button-tertiary" href="/account" prefetch={false}><Icon name="overview" />My account</Link>
+              <Link className="button-tertiary" href="/account/profile" prefetch={false}><Icon name="person" />Profile</Link>
+              <Link className="button-tertiary" href="/account/privacy" prefetch={false}><Icon name="shield" />Account privacy</Link>
+            </>}
+            {accountRole === "admin" && <Link className="button-tertiary" href="/admin" prefetch={false}><Icon name="overview" />Admin dashboard</Link>}
+            {!accountRole && configured && <Link className="button-tertiary" href="/sign-in" prefetch={false}><Icon name="person" />Sign in</Link>}
+            <Link className="button-tertiary" href="/privacy" prefetch={false}><Icon name="shield" />Privacy notice</Link>
+            {role !== "guest" && <Link className="button-tertiary" href="/" prefetch={false}><Icon name="overview" />Explore as Guest</Link>}
+          </div>
+          {accountRole && <>
+            <div className="account-section">
+              <p className="account-section-label">Appearance</p>
+              <AppearanceChoices />
+            </div>
+            <div className="account-section"><AuthAction logout /></div>
+          </>}
+        </ShellPopover>
+      </div>
+    </div>
+  </header>;
 }

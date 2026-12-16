@@ -2,6 +2,7 @@
 
 import { signIn, signOut } from "next-auth/react";
 import { useState } from "react";
+import { Icon } from "@/components/icon";
 
 export function AuthAction({ logout = false, reauthenticate = false }: { logout?: boolean; reauthenticate?: boolean }) {
   const [busy, setBusy] = useState(false);
@@ -23,6 +24,7 @@ export function AuthAction({ logout = false, reauthenticate = false }: { logout?
   return (
     <>
       <button type="button" className="auth-button" onClick={run} disabled={busy}>
+        {logout && <Icon name="logout" />}
         {busy ? "Please wait…" : logout ? "Sign out" : reauthenticate ? "Sign in again with Google" : "Sign in with Google"}
       </button>
       {failed && <p role="alert">Authentication is unavailable. Try again.</p>}

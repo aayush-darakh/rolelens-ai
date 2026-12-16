@@ -3,28 +3,33 @@
 import { useId, type ReactNode } from "react";
 import { Icon } from "@/components/icon";
 
-export function ShellPopover({ variant, label, selected = false, children }: {
-  variant: "more" | "account";
+export function ShellPopover({ variant, label, selected = false, triggerContent, children }: {
+  variant: "more" | "account" | "appearance";
   label: string;
   selected?: boolean;
+  triggerContent?: ReactNode;
   children: ReactNode;
 }) {
   const id = useId();
   const trigger = variant === "more"
     ? `nav-item dock-more${selected ? " nav-active material-clear" : ""}`
-    : "button-tertiary account-trigger";
-  const popover = variant === "more" ? "mobile-overflow" : "account-popover";
+    : `button-tertiary toolbar-trigger ${variant}-trigger material-clear`;
+  const popover = variant === "more" ? "mobile-overflow" : `toolbar-popover ${variant}-popover`;
 
   return (
     <>
-      <button type="button" className={trigger} popoverTarget={id} aria-controls={id}
+      <button type="button" className={trigger} popoverTarget={id} aria-controls={id} aria-label={label}
         onClick={(event) => event.currentTarget.focus()}>
-        <Icon name={variant === "more" ? "more" : "person"} />
-        <span>{label}</span>
+        {triggerContent ?? <><Icon name="more" /><span>{label}</span></>}
       </button>
       <div id={id} popover="auto" className={`workspace-popover ${popover} material-frosted material-frosted-dialog`}
         onToggle={(event) => {
-          if (event.newState === "open") event.currentTarget.querySelector<HTMLElement>("a[href], button:not(:disabled)")?.focus();
+          if (event.newState === "open") {
+            const first = variant === "appearance"
+              ? event.currentTarget.querySelector<HTMLElement>('button[aria-pressed="true"]:not(:disabled)')
+              : event.currentTarget.querySelector<HTMLElement>("a[href], button:not(:disabled)");
+            first?.focus();
+          }
         }}
         onClick={(event) => {
           // Leave the popover open if a link is being opened in another tab.

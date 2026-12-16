@@ -11,6 +11,12 @@ const paths = {
   more: "M5 12h.01M12 12h.01M19 12h.01",
   sidebar: "M3 5h18v14H3zM9 5v14m-3-9h.01m0 4h.01",
   search: "M16 16l4 4M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z",
+  chevron: "m6 9 6 6 6-6",
+  sun: "M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5m-2.5 7a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Z",
+  moon: "M20.5 15.4A9 9 0 0 1 8.6 3.5 9 9 0 1 0 20.5 15.4Z",
+  display: "M3 4h18v13H3zM8 21h8m-4-4v4",
+  shield: "M12 3 4 6v5c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6z",
+  logout: "M10 4H4v16h6m-1-8h11m-4-4 4 4-4 4",
 } as const;
 
 export type IconName = keyof typeof paths;

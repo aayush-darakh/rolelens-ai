@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { DashboardShell } from "@/components/dashboard-shell";
 import { Icon } from "@/components/icon";
+import { OrbitArtwork } from "@/components/orbit-artwork";
 import { ProfileOverview } from "@/components/profile-overview";
 import { getWorkspaceAccount } from "@/lib/auth";
 import { authConfig } from "@/lib/auth-policy";
@@ -21,22 +22,26 @@ export default async function AccountPage() {
       <DashboardShell page="/account" title="Overview">
         <section className="detail-card candidate-intro" aria-labelledby="candidate-overview-title">
           <div>
-            <p className="core-label">Candidate workspace</p>
             <h1 id="candidate-overview-title">Your career workspace</h1>
             <p className="muted-copy">Review the skills, preferences and eligibility requirements that shape your matches.</p>
+            <Link className="primary-link" href="/account/recommendations" prefetch={false}><Icon name="briefcase" />Find jobs</Link>
           </div>
-          <Link className="primary-link" href="/account/recommendations" prefetch={false}><Icon name="briefcase" />Find jobs</Link>
+          <OrbitArtwork />
         </section>
-        {result.ok ? <section className="candidate-snapshot" aria-labelledby="snapshot-title">
-          <div className="core-section-header">
+        <div className="candidate-workspace-columns">
+          {result.ok ? <section className="candidate-snapshot" aria-labelledby="snapshot-title">
             <h2 id="snapshot-title" className="section-title">Your profile at a glance</h2>
-            <div className="profile-actions">
-              <Link className="secondary-link" href="/account/profile" prefetch={false}>Edit Candidate Profile</Link>
-              <Link className="button-tertiary" href="/account/profile#preference-history" prefetch={false}>Preference History</Link>
-            </div>
-          </div>
-          <ProfileOverview profile={result.data.profile} headingLevel={3} />
-        </section> : <p className="content-state content-state-error" role="alert">{result.error.message}</p>}
+            <ProfileOverview profile={result.data.profile} headingLevel={3} />
+          </section> : <p className="content-state content-state-error" role="alert">{result.error.message}</p>}
+          <aside className="detail-card candidate-shortcuts" aria-labelledby="candidate-shortcuts-title">
+            <h2 id="candidate-shortcuts-title" className="section-title">Quick actions</h2>
+            <nav aria-labelledby="candidate-shortcuts-title">
+              <Link className="button-tertiary" href="/account/profile" prefetch={false}><Icon name="person" />Edit Candidate Profile</Link>
+              <Link className="button-tertiary" href="/account/profile#preference-history" prefetch={false}><Icon name="chart" />Preference History</Link>
+              <Link className="button-tertiary" href="/account/assistant" prefetch={false}><Icon name="chat" />Career Assistant</Link>
+            </nav>
+          </aside>
+        </div>
       </DashboardShell>
     );
   }

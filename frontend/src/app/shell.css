@@ -28,9 +28,9 @@
 .brand-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: start;
   gap: var(--space-4);
-  padding: var(--space-12);
+  padding: var(--space-12) var(--space-16);
 }
 
 .brand { min-block-size: 2.75rem; border-radius: var(--radius-control); }
@@ -127,14 +127,20 @@
   padding: var(--space-4) var(--space-12) var(--space-4) var(--space-16);
 }
 
-.toolbar-context { min-inline-size: 0; }
-.breadcrumbs { font-size: var(--type-label); font-weight: var(--weight-semibold); overflow-wrap: anywhere; }
-.breadcrumbs span { color: var(--muted); font-weight: var(--weight-regular); margin-inline-end: var(--space-8); }
+.toolbar-leading, .toolbar-actions, .breadcrumbs { display: flex; align-items: center; gap: var(--space-8); }
+.toolbar-leading, .toolbar-context, .breadcrumb-current { min-inline-size: 0; }
+.toolbar-leading .sidebar-toggle { flex: none; }
+.breadcrumbs { font-size: var(--type-label); white-space: nowrap; }
+.breadcrumb-root, .breadcrumb-divider { color: var(--muted); }
+.breadcrumb-current { overflow: hidden; font-weight: var(--weight-semibold); text-overflow: ellipsis; }
 .environment-label { color: var(--muted); font-size: var(--type-caption); }
-.toolbar-actions, .guest-toolbar-links { display: flex; align-items: center; gap: var(--space-8); }
-.appearance-selector { flex: none; }
-.toolbar-actions .appearance-selector select { min-inline-size: 5.25rem; }
-.account-trigger { anchor-name: --workspace-account; }
+.toolbar-actions { flex: none; }
+.toolbar-trigger.button-tertiary { border-radius: var(--radius-capsule); padding-inline: var(--space-12); }
+.toolbar-trigger .icon:last-child { inline-size: .875rem; block-size: .875rem; }
+.appearance-trigger { anchor-name: --workspace-appearance; }
+.account-trigger { anchor-name: --workspace-account; margin-inline-start: var(--space-8); position: relative; }
+.account-trigger::before { position: absolute; inset-block: 25%; inset-inline-start: calc(-1 * var(--space-8) - 1px); border-inline-start: 1px solid var(--line); content: ""; }
+.account-avatar { display: inline-grid; flex: none; place-items: center; inline-size: 1.875rem; block-size: 1.875rem; border-radius: 50%; background: var(--color-selected); color: var(--color-selected-text); font-size: var(--type-label); font-weight: var(--weight-bold); }
 
 .workspace-popover {
   --glass-elevation: var(--elevation-3);
@@ -156,21 +162,37 @@
   from { opacity: 0; transform: translateY(.25rem); }
 }
 
-.account-popover {
-  inset: max(4.375rem, env(safe-area-inset-top, 0px)) max(1rem, env(safe-area-inset-right, 0px)) auto auto;
-  inline-size: min(14rem, calc(100vw - 2rem));
+.toolbar-popover {
+  inset: calc(4.375rem + env(safe-area-inset-top, 0px)) max(1rem, env(safe-area-inset-right, 0px)) auto auto;
+  inline-size: min(17.5rem, calc(100vw - max(1rem, env(safe-area-inset-right, 0px)) - max(1rem, env(safe-area-inset-left, 0px))));
+  max-block-size: min(35rem, calc(100dvh - 6rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)));
 }
 
-.account-popover:popover-open { display: grid; gap: var(--space-4); }
-.account-popover :is(.button-tertiary, .auth-button) { justify-content: start; text-align: start; }
-.account-popover .auth-button { margin-block-start: var(--space-4); }
+.appearance-popover { inline-size: 11rem; }
+.toolbar-popover:popover-open, .account-section, .appearance-choices { display: grid; gap: var(--space-4); }
+.account-identity { display: flex; align-items: center; gap: var(--space-8); padding: var(--space-8); }
+.account-section { padding-block-start: var(--space-4); border-block-start: 1px solid var(--line); }
+.account-section-label { padding: var(--space-4) var(--space-8) 0; color: var(--muted); font-size: var(--type-caption); }
+.toolbar-popover :is(.button-tertiary, .auth-button) { justify-content: start; text-align: start; }
+.appearance-choices .button-tertiary { border-radius: var(--radius-capsule); }
+.appearance-choices [aria-pressed="true"] {
+  --button-fill: var(--color-selected);
+  --button-ink: var(--color-selected-text);
+  --button-hover: var(--color-selected-hover);
+  --button-border: var(--color-selected-border);
+}
+
+@media (forced-colors: active) {
+  .appearance-choices [aria-pressed="true"] { text-decoration: underline; }
+}
 
 @supports (top: anchor(bottom)) {
-  .account-popover {
-    position-anchor: --workspace-account;
+  .account-popover { position-anchor: --workspace-account; }
+  .appearance-popover { position-anchor: --workspace-appearance; }
+  .toolbar-popover {
     inset: auto;
     top: calc(anchor(bottom) + var(--space-8));
-    right: anchor(right);
+    right: max(anchor(right), env(safe-area-inset-right, 0px), var(--space-8));
     position-try-fallbacks: flip-block;
   }
 }
@@ -186,6 +208,11 @@
 @media (44rem <= width < 70rem) {
   .app-shell { --sidebar-width: var(--rail-width); }
   .sidebar-toggle.icon-button { display: none; }
+}
+
+@media (width < 58rem) {
+  .toolbar-trigger-label, .toolbar-trigger .icon:last-child { display: none; }
+  .toolbar-trigger.button-tertiary { justify-content: center; min-inline-size: 2.75rem; padding-inline: var(--space-4); }
 }
 
 @media (width >= 44rem) {
@@ -207,17 +234,13 @@
   html:has(.app-shell) { scroll-padding-block-end: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
   .workspace-sidebar { display: none; }
   .toolbar-brand { display: inline-flex; }
+  .toolbar-brand .brand-wordmark, .toolbar-leading .sidebar-toggle { display: none; }
   .topbar { position: relative; inset-block-start: auto; border-width: 0 0 1px; border-radius: 0; }
-  .topbar-content {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    padding: var(--space-8) var(--space-12);
-  }
-  .toolbar-context { text-align: end; }
-  .breadcrumbs span { display: none; }
-  .toolbar-actions { grid-column: 1 / -1; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); }
-  .guest-toolbar-links { gap: var(--space-4); }
-  .guest-toolbar-links .button-tertiary { padding-inline: var(--space-8); }
+  .topbar-content { gap: var(--space-4); padding: var(--space-4) var(--space-12); }
+  .breadcrumbs { display: grid; gap: 0; }
+  .breadcrumb-root { overflow: hidden; font-size: var(--type-caption); text-overflow: ellipsis; }
+  .breadcrumb-divider, .toolbar-context .environment-label { display: none; }
+  .toolbar-actions { gap: var(--space-4); }
   .content { padding: var(--space-20) var(--space-16) calc(var(--dock-height) + var(--dock-bottom) + var(--space-24)); }
 
   .mobile-dock {

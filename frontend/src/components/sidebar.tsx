@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Icon } from "@/components/icon";
 import { ShellPopover } from "@/components/shell-popover";
-import { SidebarToggle } from "@/components/sidebar-collapse";
 import { getWorkspaceCurrent, getWorkspaceNavigation, type WorkspacePage } from "@/lib/workspace";
 
 type Destination = ReturnType<typeof getWorkspaceNavigation>["primary"][number];
@@ -37,7 +36,6 @@ export function Sidebar({ active }: { active: WorkspacePage }) {
     <aside id="workspace-sidebar" className="workspace-sidebar material-frosted">
       <div className="brand-row">
         <WorkspaceBrand home={primary[0].href} />
-        <SidebarToggle />
       </div>
       <nav className="sidebar-navigation" aria-label="Workspace">
         <ul className="nav-list"><WorkspaceLinks destinations={primary} active={active} /></ul>

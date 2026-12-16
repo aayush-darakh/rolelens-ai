@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useAdminPanel } from "@/components/admin-panel";
 import { StatusIndicator } from "@/components/status-indicator";
 import { adminRequest, type AdminAction } from "@/lib/admin";
 import { displayCategory } from "@/lib/display";
@@ -312,7 +313,7 @@ function AuditHistory() {
 const panels = { Overview: AdminOverview, Users: Accounts, Jobs: Catalog, Audit: AuditHistory };
 
 export function AdminDashboard() {
-  const [panel, setPanel] = useState<keyof typeof panels>("Overview");
+  const { panel, setPanel } = useAdminPanel();
   const Panel = panels[panel];
   return <div className="tracker operations-workspace admin-workspace">
     <nav className="admin-navigation profile-actions" aria-label="Administration">
