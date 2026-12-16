@@ -80,20 +80,24 @@
 .workspace-system .status-actions > p { margin-inline: 0; }
 .workspace-system .refresh-button { min-block-size: 2.75rem; }
 
-.candidate-intro { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: center; gap: var(--space-16); padding: clamp(var(--space-16), 3vw, var(--space-32)); }
+.candidate-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26%); align-items: center; gap: var(--space-12); padding: var(--space-12) var(--space-4) var(--space-16); }
 .candidate-intro h1 { margin-block-end: var(--space-8); font-family: var(--font-instrument-serif); font-size: var(--type-editorial); font-weight: var(--weight-regular); line-height: var(--leading-tight); }
 .candidate-intro .primary-link { margin-block-start: var(--space-16); }
-.candidate-intro .orbit-artwork { inline-size: min(100%, 20rem); justify-self: center; }
-.candidate-workspace-columns { display: grid; gap: var(--space-16); align-items: start; margin-block-start: var(--space-24); }
+.candidate-intro .orbit-artwork { inline-size: min(100%, 12rem); justify-self: center; }
+.candidate-workspace-columns, .candidate-workspace-main, .candidate-context { display: grid; gap: var(--space-16); min-inline-size: 0; align-items: start; }
 .candidate-snapshot { min-inline-size: 0; }
 .candidate-snapshot > .section-title { margin-block-end: var(--space-12); }
-.candidate-shortcuts nav { display: grid; gap: var(--space-4); margin-block-start: var(--space-8); }
+.candidate-shortcuts nav { display: grid; gap: var(--space-4); }
 .candidate-shortcuts a { justify-content: start; text-align: start; }
+.candidate-shortcuts > a { margin-block-start: var(--space-4); }
 @media (min-width: 78rem) {
-  .candidate-workspace-columns { grid-template-columns: minmax(0, 3fr) minmax(13.5rem, 1fr); }
+  .candidate-workspace-columns { grid-template-columns: minmax(0, 2.35fr) minmax(15rem, 1fr); }
+}
+@container profile-settings (min-width: 41rem) {
+  .candidate-snapshot .profile-settings-columns { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
 }
 @media (max-width: 35rem) {
-  .candidate-intro { grid-template-columns: minmax(0, 1fr); position: relative; isolation: isolate; overflow: hidden; }
+  .candidate-intro { grid-template-columns: minmax(0, 1fr); position: relative; isolation: isolate; }
   .candidate-intro .orbit-artwork { position: absolute; inset: var(--space-8) calc(-1 * var(--space-12)) auto auto; inline-size: 48%; opacity: .24; z-index: -1; }
 }
 .core-section-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-8) var(--space-16); margin-block-end: var(--space-12); }
