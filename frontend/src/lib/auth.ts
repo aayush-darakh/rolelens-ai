@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import NextAuth from "next-auth";
 import { getToken } from "next-auth/jwt";
 import Google from "next-auth/providers/google";
+import { accountDisplay } from "@/lib/account-display";
 import { allowsAuthRequest, authConfig, verifiedGoogleIdentity } from "@/lib/auth-policy";
 
 type Account = { id: string; role: "candidate" | "admin" };
@@ -79,7 +80,8 @@ export function createAuthentication(config: AuthConfig) {
           if (current?.session_id !== token.sid) return null;
         }
         if (!current) return null;
-        return { sid: current.session_id, accountId: current.account_id, role: current.role, expiresAt: current.expires_at };
+        return { sid: current.session_id, accountId: current.account_id, role: current.role, expiresAt: current.expires_at,
+          ...accountDisplay(account ? profile : token) };
       },
       session({ token }) {
         if (typeof token.accountId !== "string" || (token.role !== "candidate" && token.role !== "admin")
@@ -104,7 +106,7 @@ export const getCurrentAccount = cache(async () => {
   return (await createAuthentication(config).auth())?.account ?? null;
 });
 
-export async function getSessionReference(incoming: Pick<Headers, "get">, method = "GET") {
+async function readSessionToken(incoming: Pick<Headers, "get">, method: string) {
   const config = authConfig();
   if (!config || !allowsAuthRequest(incoming, config.origin, method)) return null;
 
@@ -114,8 +116,15 @@ export async function getSessionReference(incoming: Pick<Headers, "get">, method
     secret: config.secret, secureCookie: true,
   });
   if (typeof token?.sid !== "string" || !uuid.test(token.sid)) return null;
-  return { config, sessionId: token.sid };
+  return { config, sessionId: token.sid, token };
 }
+
+export async function getSessionReference(incoming: Pick<Headers, "get">, method = "GET") {
+  const session = await readSessionToken(incoming, method);
+  return session && { config: session.config, sessionId: session.sessionId };
+}
+
+export const getToolbarIdentity = cache(async () => accountDisplay((await readSessionToken(await headers(), "GET"))?.token));
 
 export async function getWorkspaceAccount(): Promise<Account | null> {
   const session = await getSessionReference(await headers());

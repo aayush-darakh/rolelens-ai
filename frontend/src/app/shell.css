@@ -140,7 +140,9 @@
 .appearance-trigger { anchor-name: --workspace-appearance; }
 .account-trigger { anchor-name: --workspace-account; margin-inline-start: var(--space-8); position: relative; }
 .account-trigger::before { position: absolute; inset-block: 25%; inset-inline-start: calc(-1 * var(--space-8) - 1px); border-inline-start: 1px solid var(--line); content: ""; }
-.account-avatar { display: inline-grid; flex: none; place-items: center; inline-size: 1.875rem; block-size: 1.875rem; border-radius: 50%; background: var(--color-selected); color: var(--color-selected-text); font-size: var(--type-label); font-weight: var(--weight-bold); }
+.account-avatar { position: relative; display: inline-grid; flex: none; place-items: center; inline-size: 1.875rem; block-size: 1.875rem; overflow: hidden; border-radius: 50%; background: var(--color-selected); color: var(--color-selected-text); font-size: var(--type-label); font-weight: var(--weight-bold); }
+.account-avatar img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.account-trigger .toolbar-trigger-label { overflow: hidden; max-inline-size: 9rem; text-overflow: ellipsis; white-space: nowrap; }
 
 .workspace-popover {
   --glass-elevation: var(--elevation-3);
@@ -170,7 +172,9 @@
 
 .appearance-popover { inline-size: 11rem; }
 .toolbar-popover:popover-open, .account-section, .appearance-choices { display: grid; gap: var(--space-4); }
-.account-identity { display: flex; align-items: center; gap: var(--space-8); padding: var(--space-8); }
+.toolbar-account-identity { display: flex; align-items: center; gap: var(--space-8); padding: var(--space-8); overflow-wrap: anywhere; }
+.toolbar-account-identity > div { display: grid; min-inline-size: 0; }
+.toolbar-account-identity > div > span { color: var(--muted); font-size: var(--type-caption); }
 .account-section { padding-block-start: var(--space-4); border-block-start: 1px solid var(--line); }
 .account-section-label { padding: var(--space-4) var(--space-8) 0; color: var(--muted); font-size: var(--type-caption); }
 .toolbar-popover :is(.button-tertiary, .auth-button) { justify-content: start; text-align: start; }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AccountAvatar } from "@/components/account-avatar";
 import { AdminBreadcrumb } from "@/components/admin-panel";
 import { AppearanceChoices } from "@/components/appearance-selector";
 import { AuthAction } from "@/components/auth-actions";
@@ -6,7 +7,8 @@ import { Icon } from "@/components/icon";
 import { ShellPopover } from "@/components/shell-popover";
 import { WorkspaceBrand } from "@/components/sidebar";
 import { SidebarToggle } from "@/components/sidebar-collapse";
-import { getCurrentAccount } from "@/lib/auth";
+import { accountInitials } from "@/lib/account-display";
+import { getCurrentAccount, getToolbarIdentity } from "@/lib/auth";
 import { authConfig } from "@/lib/auth-policy";
 import { publicDemo } from "@/lib/demo-access";
 import { getWorkspaceNavigation, type WorkspacePage } from "@/lib/workspace";
@@ -32,9 +34,11 @@ export async function Header({ active, title }: { active: WorkspacePage; title: 
   const account = configured ? await getCurrentAccount() : null;
   const accountRole = role === "guest" ? account?.role : role;
   const accountLabel = accountRole === "admin" ? "Administrator" : accountRole === "candidate" ? "Candidate" : "Guest";
-  const avatar = <span className="account-avatar" aria-hidden="true">
-    {accountRole ? accountLabel[0] : <Icon name="person" />}
-  </span>;
+  const identity = accountRole ? await getToolbarIdentity() : undefined;
+  const displayName = identity?.name ?? accountLabel;
+  const avatar = accountRole
+    ? <AccountAvatar initials={accountInitials(displayName)} picture={identity?.picture} />
+    : <span className="account-avatar" aria-hidden="true"><Icon name="person" /></span>;
 
   return <header className="topbar material-frosted">
     <div className="topbar-content">
@@ -56,9 +60,16 @@ export async function Header({ active, title }: { active: WorkspacePage; title: 
         </>}>
           <AppearanceChoices />
         </ShellPopover>
-        <ShellPopover variant="account" label={accountRole ? `${accountLabel} account` : "Guest account and links"}
-          triggerContent={<>{avatar}<span className="toolbar-trigger-label">{accountLabel}</span><Icon name="chevron" /></>}>
-          <div className="account-identity">{avatar}<strong>{accountLabel}</strong></div>
+        <ShellPopover variant="account" label={accountRole ? `${displayName} account` : "Guest account and links"}
+          triggerContent={<>{avatar}<span className="toolbar-trigger-label">{displayName}</span><Icon name="chevron" /></>}>
+          <div className="toolbar-account-identity">
+            {avatar}
+            <div>
+              <strong>{displayName}</strong>
+              {identity?.email && <span>{identity.email}</span>}
+              {identity?.name && <span>{accountLabel}</span>}
+            </div>
+          </div>
           <div className="account-section">
             {accountRole === "candidate" && <>
               <Link className="button-tertiary" href="/account" prefetch={false}><Icon name="overview" />My account</Link>
