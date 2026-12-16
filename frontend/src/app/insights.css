@@ -1,10 +1,12 @@
 .insights-dashboard .demo-notice { margin-bottom: 1rem; }
-.insights-overview { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .875rem; }
-.insights-overview .detail-card { padding: 1rem 1.125rem; }
+.insights-overview { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 0; padding: 0; }
+.insights-overview > div { min-inline-size: 0; padding: var(--space-16); }
+.insights-overview > div + div { border-inline-start: 1px solid var(--line); }
 .insights-overview dt, .constraint-summary dt { color: var(--muted); font-size: .875rem; font-weight: 650; }
 .insights-overview dd { margin: .375rem 0 0; font-size: 1.75rem; font-weight: 750; line-height: 1.2; letter-spacing: -.035em; }
 .insights-overview dd p { margin-top: .375rem; color: var(--muted); font-size: .8125rem; font-weight: 450; letter-spacing: 0; line-height: 1.45; }
 .insights-overview .insights-date dd { font-size: 1.0625rem; line-height: 1.45; letter-spacing: 0; }
+.insights-overview dd { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .insights-section { margin-top: 1.75rem; }
 .insights-section h3 { margin-bottom: .375rem; font-size: 1rem; font-weight: 700; }
 .insights-section-description { margin-bottom: .875rem; }
@@ -14,6 +16,8 @@
 .insights-table-scroll:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .insights-table { width: 100%; min-width: 36rem; border-collapse: collapse; text-align: left; font-size: .8125rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .insights-table th, .insights-table td { padding: .625rem .375rem; border-bottom: 1px solid var(--line); }
+.insights-table tr > :first-child { position: sticky; inset-inline-start: 0; background: var(--surface); padding-inline: var(--space-8); }
+.insights-table thead tr > :first-child { background: var(--color-canvas); }
 .insights-table thead { background: var(--color-canvas); color: var(--muted); }
 .insights-table tbody th { font-weight: 700; }
 .insights-table td, .insights-chart strong, .constraint-summary dd {
@@ -46,11 +50,17 @@
 .insights-provenance { display: grid; gap: .5rem 1rem; grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: .75rem; }
 .insights-provenance dt { font-weight: 650; }
 .insights-provenance dd { overflow-wrap: anywhere; color: var(--muted); font-size: .875rem; }
+.insights-definitions { display: grid; gap: var(--space-8); color: var(--muted); font-size: var(--type-label); }
+.insights-definitions dt { color: var(--ink); font-weight: var(--weight-semibold); }
 @media (max-width: 78rem) { .insights-comparison { grid-template-columns: minmax(0,1fr); } }
-@media (max-width: 63rem) { .insights-overview { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 63rem) {
+  .insights-overview { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .insights-overview > div:nth-child(3) { border-inline-start: 0; }
+  .insights-overview > div:nth-child(n+3) { border-block-start: 1px solid var(--line); }
+}
 @media (max-width: 39rem) {
   .insights-examples, .insights-provenance { grid-template-columns: minmax(0,1fr); }
   .constraint-summary { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .insights-overview .detail-card { padding: .875rem; }
+  .insights-overview > div { padding: var(--space-12); }
   .insights-table { min-width: 35rem; }
 }

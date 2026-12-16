@@ -2,6 +2,12 @@ import { metricNames, retrievalMethods, type EvaluationReport } from "@/lib/eval
 
 const methodLabels = { keyword: "Keyword", semantic: "Semantic", hybrid: "Hybrid RRF" };
 const metricLabels = { precision_at_5: "Precision@5", recall_at_10: "Recall@10", ndcg_at_5: "nDCG@5", mrr_at_10: "MRR@10" };
+const metricDefinitions = {
+  precision_at_5: "The share of the first five positions filled by relevant jobs.",
+  recall_at_10: "The share of all known relevant jobs retrieved in the first ten results.",
+  ndcg_at_5: "Graded relevance in the first five results, weighted toward the top and normalized against ideal ordering.",
+  mrr_at_10: "Mean reciprocal rank of the first relevant result, with zero when none appears in the first ten.",
+};
 const date = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" });
 
 function score(value: number | null) { return value === null ? "Unavailable" : value.toFixed(3); }
@@ -28,7 +34,13 @@ function RetrievalComparison({ report }: { report: EvaluationReport }) {
               })}</tbody>
             </table>
           </div>
-          <p className="muted-copy insights-caption">In-process calls with the local embedding model warmed.</p>
+          <p className="muted-copy insights-caption">Scroll the table to view all metrics and latency samples. Timings are in-process with the local embedding model warmed.</p>
+          <details className="evidence-details">
+            <summary>Metric definitions</summary>
+            <dl className="insights-definitions">
+              {metricNames.map((metric) => <div key={metric}><dt>{metricLabels[metric]}</dt><dd>{metricDefinitions[metric]}</dd></div>)}
+            </dl>
+          </details>
         </div>
         <figure className="detail-card insights-chart">
           <figcaption><h3>Ranking quality</h3><p className="muted-copy">Mean nDCG@5, on a 0–1 scale.</p></figcaption>
@@ -110,11 +122,11 @@ export function EvaluationDashboard({ report }: { report: EvaluationReport }) {
   const p = report.provenance;
   return <div className="insights-dashboard">
     <p className="demo-notice"><strong>Provisional relevance labels.</strong> Codex judged this synthetic catalog. Independent human review is required.</p>
-    <dl className="insights-overview" aria-label="Benchmark overview">
-      <div className="detail-card"><dt>Evaluated queries</dt><dd>{report.query_count}<p>{report.scored_query_count} scored · {report.analysis.coverage_gaps.length} coverage gaps</p></dd></div>
-      <div className="detail-card"><dt>Active jobs</dt><dd>{report.corpus.active_jobs}<p>{report.corpus.total_jobs} total synthetic listings</p></dd></div>
-      <div className="detail-card"><dt>Constraint pass rate</dt><dd>{percentage(report.constraints.executed ? report.constraints.passed / report.constraints.executed : null)}<p>{report.constraints.passed} of {report.constraints.executed} scenarios passed</p></dd></div>
-      <div className="detail-card insights-date"><dt>Report generated</dt><dd><time dateTime={report.generated_at}>{date.format(new Date(report.generated_at))} IST</time><p>Stored benchmark report</p></dd></div>
+    <dl className="detail-card insights-overview" aria-label="Benchmark overview">
+      <div><dt>Evaluated queries</dt><dd>{report.query_count}<p>{report.scored_query_count} scored · {report.analysis.coverage_gaps.length} coverage gaps</p></dd></div>
+      <div><dt>Active jobs</dt><dd>{report.corpus.active_jobs}<p>{report.corpus.total_jobs} total synthetic listings</p></dd></div>
+      <div><dt>Constraint pass rate</dt><dd>{percentage(report.constraints.executed ? report.constraints.passed / report.constraints.executed : null)}<p>{report.constraints.passed} of {report.constraints.executed} scenarios passed</p></dd></div>
+      <div className="insights-date"><dt>Report generated</dt><dd><time dateTime={report.generated_at}>{date.format(new Date(report.generated_at))} IST</time></dd></div>
     </dl>
     <RetrievalComparison report={report} />
     <FailureAnalysis report={report} />

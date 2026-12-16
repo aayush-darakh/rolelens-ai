@@ -9,7 +9,7 @@ export default async function SavedJobsPage() {
   const result = await loadCandidateProfile();
   return <DashboardShell page="/account/saved" title="Saved Jobs">
     <div className="page-heading">
-      <h1>Saved Jobs</h1>
+      <div><h1>Saved Jobs</h1><p>Review bookmarked roles and decide which opportunities to track.</p></div>
       <Link href="/account/recommendations" className="secondary-link" prefetch={false}>Browse recommendations</Link>
     </div>
     {result.ok ? <SavedJobs /> : <p className="content-state content-state-error" role="alert">{result.error.message}</p>}

@@ -33,7 +33,7 @@ function ApplicationForm({ entry, busy, cancel, save }: {
     save(fields);
   }
 
-  return <form className="detail-card profile-editor" onSubmit={submit}>
+  return <form className="detail-card profile-editor workspace-editor" onSubmit={submit}>
     <h2 className="section-title">{entry ? "Edit application" : "Add external opportunity"}</h2>
     <fieldset className="profile-editor-fields" disabled={busy}>
       <div className="profile-field-grid">
@@ -118,15 +118,15 @@ export function ApplicationTracker() {
     }
   }
 
-  return <div className="tracker">
-    <section className="detail-card" aria-labelledby="application-summary">
+  return <div className="tracker operations-workspace">
+    <section className="detail-card workspace-summary" aria-labelledby="application-summary">
       <h2 className="section-title" id="application-summary">Summary</h2>
-      <dl className="tracker-stats">
+      <dl className="tracker-stats metric-strip">
         <div><dt>Total</dt><dd>{data ? Object.values(stats).reduce((sum, value) => sum + value, 0) : "—"}</dd></div>
         {statuses.map((status) => <div key={status}><dt>{statusLabel(status)}</dt><dd>{data ? stats[status] ?? 0 : "—"}</dd></div>)}
       </dl>
     </section>
-    <form className="detail-card search-form" onSubmit={(event) => {
+    <form className="detail-card search-form workspace-filters" onSubmit={(event) => {
       event.preventDefault();
       if (page !== 1 || query.trim() !== search) {
         setPage(1);
@@ -153,37 +153,39 @@ export function ApplicationTracker() {
         editor ? "edit" : "create", editor ? { id: editor.id, ...fields } : fields,
         () => { setEditor(undefined); if (!editor) setPage(1); },
       )} />}
-    {loading && <p role="status">Loading applications…</p>}
+    {loading && <p className="content-state workspace-loading" role="status">Loading applications…</p>}
     {!loading && data?.items.length === 0 && <p className="content-state">
       {search || filter ? "No applications match these filters." : "No applications yet. Add an external opportunity or track a catalog job."}
     </p>}
-    {data && <div className="recommendation-grid">
+    {!!data?.items.length && <div className="detail-card workspace-records application-records">
       {data.items.map((entry) => {
         const url = safeLink(entry.external_url);
-        return <article className="detail-card tracker-card" key={entry.id}>
-          <h2 className="section-title">{entry.title}</h2>
-          <p>{entry.company}</p>
-          <p className="job-metadata">{entry.job_id ? entry.is_synthetic ? "Synthetic catalog job" : "Catalog job" : "External opportunity"}</p>
-          <label className="profile-field">Status<select aria-label={`Status for ${entry.title}`} value={entry.status} disabled={busy || loading}
+        return <article className="workspace-record application-record" key={entry.id}>
+          <div>
+            <h2 className="record-title">{entry.title}</h2>
+            <p className="muted-copy">{entry.company}</p>
+            <p className="record-meta">{entry.job_id ? entry.is_synthetic ? "Synthetic catalog job" : "Catalog job" : "External opportunity"}</p>
+          </div>
+          <label className="profile-field application-status">Status<select data-status={entry.status} aria-label={`Status for ${entry.title}`} value={entry.status} disabled={busy || loading}
             onChange={(event) => void change("edit", { id: entry.id, status: event.target.value })}><StatusOptions /></select></label>
-          <dl className="tracker-stats">
-            <div><dt>Applied</dt><dd>{entry.applied_on ?? "—"}</dd></div>
-            <div><dt>Deadline</dt><dd>{entry.deadline ?? "—"}</dd></div>
-            <div><dt>Next assessment or interview</dt><dd>{entry.next_event_on ?? "—"}</dd></div>
+          <dl className="tracker-stats record-dates">
+            <div><dt>Applied</dt><dd>{entry.applied_on ? <time dateTime={entry.applied_on}>{entry.applied_on}</time> : "—"}</dd></div>
+            <div><dt>Deadline</dt><dd>{entry.deadline ? <time dateTime={entry.deadline}>{entry.deadline}</time> : "—"}</dd></div>
+            <div><dt>Next assessment or interview</dt><dd>{entry.next_event_on ? <time dateTime={entry.next_event_on}>{entry.next_event_on}</time> : "—"}</dd></div>
           </dl>
-          {url && <a className="secondary-link" href={url} target="_blank" rel="noopener noreferrer">Open application website</a>}
-          {entry.notes && <details className="evidence-details"><summary>Personal notes</summary><p className="saved-job-description">{entry.notes}</p></details>}
-          <div className="profile-actions">
+          <div className="profile-actions record-actions">
+            {url && <a className="button-tertiary" href={url} target="_blank" rel="noopener noreferrer">Open application website</a>}
             <button type="button" className="secondary-link" disabled={busy || loading} onClick={() => setEditor(entry)}>Edit</button>
-            <button type="button" className="secondary-link" disabled={busy || loading} onClick={() => {
+            <button type="button" className="button-danger" disabled={busy || loading} onClick={() => {
               if (window.confirm(`Delete the application for ${entry.title}?`)) void change("delete", { id: entry.id },
                 () => { if (editor?.id === entry.id) setEditor(undefined); });
             }}>Delete</button>
           </div>
+          {entry.notes && <details className="evidence-details record-details"><summary>Personal notes</summary><p className="saved-job-description">{entry.notes}</p></details>}
         </article>;
       })}
     </div>}
-    {data && (data.total > data.page_size || page > 1) && <nav className="profile-actions" aria-label="Application pages">
+    {data && (data.total > data.page_size || page > 1) && <nav className="profile-actions workspace-pager" aria-label="Application pages">
       <button className="secondary-link" type="button" disabled={page === 1 || loading || busy}
         onClick={() => { setPage((value) => value - 1); refresh(); }}>Previous</button>
       <span>Page {page}</span>

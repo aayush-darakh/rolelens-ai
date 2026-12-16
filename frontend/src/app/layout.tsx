@@ -7,6 +7,7 @@ import "./assistant.css";
 import "./insights.css";
 import "./shell.css";
 import "./core-pages.css";
+import "./workspace-pages.css";
 
 const geistSans = localFont({
   src: "./fonts/Geist-Variable.woff2",
